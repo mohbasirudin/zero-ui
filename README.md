@@ -349,9 +349,9 @@ Column(
       defaultValue: 'comfortable',
       onChanged: (val) {},
       children: const [
-        ShadRadioGroupItem<String>(value: 'default', label: Text('Default')),
-        ShadRadioGroupItem<String>(value: 'comfortable', label: Text('Comfortable')),
-        ShadRadioGroupItem<String>(value: 'compact', label: Text('Compact')),
+        ShadRadioGroupItem<String>(value: 'default', label: 'Default'),
+        ShadRadioGroupItem<String>(value: 'comfortable', label: 'Comfortable'),
+        ShadRadioGroupItem<String>(value: 'compact', label: 'Compact'),
       ],
     ),
     const SizedBox(height: 12),

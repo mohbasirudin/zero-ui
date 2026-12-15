@@ -417,10 +417,13 @@ class _ShadNavigationMenuState extends State<ShadNavigationMenu> {
         (widget.viewport && activeVal != null) ? contentMap[activeVal] : null;
 
     Widget body = widget.child ??
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: widget.children!,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: widget.children!,
+          ),
         );
 
     final scope = _ShadNavigationMenuScope(
@@ -529,11 +532,14 @@ class ShadNavigationMenuList extends StatelessWidget {
       );
     }
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: mainAxisAlignment,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: spaced,
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: mainAxisAlignment,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: spaced,
+      ),
     );
   }
 }

@@ -512,18 +512,20 @@ class ShadButton extends StatelessWidget {
               : (child ?? leading ?? trailing ?? const SizedBox.shrink());
         } else {
           final effectiveLeading = loading ? spinner : leading;
-          final items = <Widget>[
-            ?effectiveLeading,
-            ?child,
-            ?trailing,
-          ];
           final spacedItems = <Widget>[];
-          for (var i = 0; i < items.length; i++) {
-            if (i > 0) {
+          void addSlot(Widget slot, {bool flexible = false}) {
+            if (spacedItems.isNotEmpty) {
               spacedItems.add(SizedBox(width: style.gap));
             }
-            spacedItems.add(items[i]);
+            spacedItems.add(
+              flexible ? Flexible(fit: FlexFit.loose, child: slot) : slot,
+            );
           }
+
+          if (effectiveLeading != null) addSlot(effectiveLeading);
+          if (child != null) addSlot(child!, flexible: child is! Flexible);
+          if (trailing != null) addSlot(trailing!);
+
           content = Row(
             mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,

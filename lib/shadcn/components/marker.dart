@@ -244,7 +244,13 @@ class ShadMarker extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           spacing: effectiveGap,
-          children: rawItems,
+          children: [
+            for (final item in rawItems)
+              if (item is! ShadMarkerIcon && item is! Flexible)
+                Flexible(fit: FlexFit.loose, child: item)
+              else
+                item,
+          ],
         );
       }
 
