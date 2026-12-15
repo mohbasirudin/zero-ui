@@ -1,5 +1,6 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+/// Zero-dependency reusable Flutter UI widget library.
+///
+/// Re-exports the modular shadcn/ui widget collection stored in `lib/shadcn/`.
+library;
+
+export 'shadcn/shadcn.dart';
