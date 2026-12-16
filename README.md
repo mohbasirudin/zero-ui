@@ -15,10 +15,13 @@ Built strictly on `package:flutter/widgets.dart` with **no external runtime pack
 - **RTL-Ready Out of the Box** — Logical directional padding, corner merging, icon mirroring, and `ShadDirectionProvider`.
 - **Clean Modular Structure** — All shadcn widgets are isolated under `lib/shadcn/` so additional widget collections can live cleanly alongside them.
 
+> **Full Component Guide:** Looking for detailed descriptions, public APIs, and runnable usage snippets for **every single widget**? Read **[how_to_use.md](how_to_use.md)**!
+
 ---
 
 ## Table of Contents
 
+- [Full 66-Component & Utility Guide (`how_to_use.md`)](how_to_use.md)
 - [Getting Started](#getting-started)
 - [Theming & App Setup](#theming--app-setup)
 - [Tutorials by Category](#tutorials-by-category)
@@ -896,6 +899,8 @@ ShadQuestionnaire(
 ---
 
 ## Complete 66-Component Reference
+
+> For step-by-step descriptions, constructor APIs, enums, keyboard/RTL notes, and examples for every component and utility below, see **[how_to_use.md](how_to_use.md)**.
 
 | Component | Source File | Primary Exports |
 | --- | --- | --- |
