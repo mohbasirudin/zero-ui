@@ -40,9 +40,9 @@ class ShadTextarea extends StatefulWidget {
     this.scrollController,
     this.semanticLabel,
   }) : assert(
-          controller == null || initialValue == null,
-          'Cannot provide both a controller and an initialValue.',
-        );
+         controller == null || initialValue == null,
+         'Cannot provide both a controller and an initialValue.',
+       );
 
   /// Optional external controller for managing the text value.
   final TextEditingController? controller;
@@ -153,8 +153,9 @@ class _ShadTextareaState extends State<ShadTextarea> {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.controller != widget.controller) {
-      (oldWidget.controller ?? _internalController)
-          ?.removeListener(_handleTextChange);
+      (oldWidget.controller ?? _internalController)?.removeListener(
+        _handleTextChange,
+      );
       if (oldWidget.controller == null && widget.controller != null) {
         _internalController?.dispose();
         _internalController = null;
@@ -165,8 +166,9 @@ class _ShadTextareaState extends State<ShadTextarea> {
     }
 
     if (oldWidget.focusNode != widget.focusNode) {
-      (oldWidget.focusNode ?? _internalFocusNode)
-          ?.removeListener(_handleFocusChange);
+      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
+        _handleFocusChange,
+      );
       if (oldWidget.focusNode == null && widget.focusNode != null) {
         _internalFocusNode?.dispose();
         _internalFocusNode = null;
@@ -226,14 +228,17 @@ class _ShadTextareaState extends State<ShadTextarea> {
     final c = theme.colors;
     final isDark = theme.brightness == Brightness.dark;
     final effectiveDirection =
-        widget.textDirection ?? Directionality.maybeOf(context) ?? TextDirection.ltr;
+        widget.textDirection ??
+        Directionality.maybeOf(context) ??
+        TextDirection.ltr;
 
     final baseStyle = theme.typography.resolve(
       theme.typography.body,
       color: c.foreground,
     );
-    final effectiveStyle =
-        widget.style != null ? baseStyle.merge(widget.style) : baseStyle;
+    final effectiveStyle = widget.style != null
+        ? baseStyle.merge(widget.style)
+        : baseStyle;
 
     final basePlaceholderStyle = theme.typography.resolve(
       theme.typography.body,
@@ -245,23 +250,24 @@ class _ShadTextareaState extends State<ShadTextarea> {
 
     final effectiveMinLines =
         (widget.maxLines != null &&
-                widget.minLines != null &&
-                widget.minLines! > widget.maxLines!)
-            ? widget.maxLines
-            : widget.minLines;
+            widget.minLines != null &&
+            widget.minLines! > widget.maxLines!)
+        ? widget.maxLines
+        : widget.minLines;
 
     final List<TextInputFormatter>? effectiveFormatters =
         (widget.maxLength != null || widget.inputFormatters != null)
-            ? <TextInputFormatter>[
-                if (widget.maxLength != null)
-                  LengthLimitingTextInputFormatter(widget.maxLength),
-                ...?widget.inputFormatters,
-              ]
-            : null;
+        ? <TextInputFormatter>[
+            if (widget.maxLength != null)
+              LengthLimitingTextInputFormatter(widget.maxLength),
+            ...?widget.inputFormatters,
+          ]
+        : null;
 
     final effectiveBorderRadius =
         widget.borderRadius ?? theme.radii.borderRadiusMd;
-    final effectivePadding = widget.padding ??
+    final effectivePadding =
+        widget.padding ??
         const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0);
 
     final Color borderColor;
@@ -281,7 +287,9 @@ class _ShadTextareaState extends State<ShadTextarea> {
       );
     } else {
       decoration = BoxDecoration(
-        color: isDark ? c.input.withValues(alpha: 0.3) : const Color(0x00000000),
+        color: isDark
+            ? c.input.withValues(alpha: 0.3)
+            : const Color(0x00000000),
         borderRadius: effectiveBorderRadius,
         border: Border.all(color: borderColor, width: 1.0),
         boxShadow: shadFocusRingShadows(
@@ -359,18 +367,12 @@ class _ShadTextareaState extends State<ShadTextarea> {
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: widget.disabled ? null : _handleContainerTap,
-        child: IgnorePointer(
-          ignoring: widget.disabled,
-          child: box,
-        ),
+        child: IgnorePointer(ignoring: widget.disabled, child: box),
       ),
     );
 
     if (widget.textDirection != null) {
-      box = Directionality(
-        textDirection: widget.textDirection!,
-        child: box,
-      );
+      box = Directionality(textDirection: widget.textDirection!, child: box);
     }
 
     return Semantics(

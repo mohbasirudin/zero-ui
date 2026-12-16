@@ -44,7 +44,7 @@ class ShadInteractive extends StatefulWidget {
   });
 
   final Widget Function(BuildContext context, ShadInteractiveState state)
-      builder;
+  builder;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final GestureTapDownCallback? onSecondaryTapDown;
@@ -81,11 +81,12 @@ class _ShadInteractiveState extends State<ShadInteractive> {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveCursor = widget.cursor ??
+    final effectiveCursor =
+        widget.cursor ??
         (_isInteractive
             ? (widget.onTap != null
-                ? SystemMouseCursors.click
-                : MouseCursor.defer)
+                  ? SystemMouseCursors.click
+                  : MouseCursor.defer)
             : SystemMouseCursors.basic);
 
     final state = ShadInteractiveState(
@@ -104,8 +105,9 @@ class _ShadInteractiveState extends State<ShadInteractive> {
       onSecondaryTapDown: _isInteractive ? widget.onSecondaryTapDown : null,
       onTapDown: _isInteractive ? (_) => setState(() => _pressed = true) : null,
       onTapUp: _isInteractive ? (_) => setState(() => _pressed = false) : null,
-      onTapCancel:
-          _isInteractive ? () => setState(() => _pressed = false) : null,
+      onTapCancel: _isInteractive
+          ? () => setState(() => _pressed = false)
+          : null,
       child: child,
     );
 
@@ -177,10 +179,6 @@ List<BoxShadow>? shadFocusRingShadows(
       : theme.colors.ring.withValues(alpha: 0.5);
   return [
     ...?baseShadows,
-    BoxShadow(
-      color: ringColor,
-      spreadRadius: 3.0,
-      blurRadius: 0.0,
-    ),
+    BoxShadow(color: ringColor, spreadRadius: 3.0, blurRadius: 0.0),
   ];
 }

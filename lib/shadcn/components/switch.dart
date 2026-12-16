@@ -4,10 +4,7 @@ import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 
 /// Size presets for [ShadSwitch], matching shadcn/ui `Switch`.
-enum ShadSwitchSize {
-  sm,
-  defaultSize,
-}
+enum ShadSwitchSize { sm, defaultSize }
 
 /// A toggle switch control allowing the user to switch between checked and
 /// unchecked states, matching the shadcn/ui `Switch` component.
@@ -122,17 +119,19 @@ class _ShadSwitchState extends State<ShadSwitch> {
     final trackColor = isChecked
         ? (widget.activeColor ?? c.primary)
         : (widget.inactiveColor ??
-            (isDark ? c.input.withValues(alpha: 0.8) : c.input));
+              (isDark ? c.input.withValues(alpha: 0.8) : c.input));
 
-    final resolvedThumbColor = widget.thumbColor ??
+    final resolvedThumbColor =
+        widget.thumbColor ??
         (isDark
             ? (isChecked ? c.primaryForeground : c.foreground)
             : c.background);
 
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final animDuration =
-        disableAnimations ? Duration.zero : theme.animationDuration;
+    final animDuration = disableAnimations
+        ? Duration.zero
+        : theme.animationDuration;
 
     return Semantics(
       toggled: isChecked,

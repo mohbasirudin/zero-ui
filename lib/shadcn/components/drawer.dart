@@ -8,12 +8,7 @@ import '../utils/shad_focus_ring.dart';
 import 'button.dart';
 
 /// Edge direction from which a [ShadDrawer] slides into view.
-enum ShadDrawerDirection {
-  bottom,
-  top,
-  left,
-  right,
-}
+enum ShadDrawerDirection { bottom, top, left, right }
 
 /// Controller interface exposed via [ShadDrawer.of] / [ShadDrawer.maybeOf].
 class ShadDrawerScope extends InheritedWidget {
@@ -435,9 +430,7 @@ class _ShadDrawerInteractivePanelState
       widget.direction == ShadDrawerDirection.top;
 
   bool get _hasSnapPoints =>
-      _isVertical &&
-      widget.snapPoints != null &&
-      widget.snapPoints!.isNotEmpty;
+      _isVertical && widget.snapPoints != null && widget.snapPoints!.isNotEmpty;
 
   double? get _effectiveSnapPoint {
     if (!_hasSnapPoints) return null;
@@ -453,17 +446,18 @@ class _ShadDrawerInteractivePanelState
       _uncontrolledSnapPoint =
           widget.activeSnapPoint ?? widget.snapPoints!.first;
     }
-    _reboundController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 180),
-    )..addListener(() {
-        if (!_isDragging && mounted) {
-          setState(() {
-            final t = Curves.easeOutCubic.transform(_reboundController.value);
-            _dragOffset = _reboundStartOffset * (1.0 - t);
-          });
-        }
-      });
+    _reboundController =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 180),
+        )..addListener(() {
+          if (!_isDragging && mounted) {
+            setState(() {
+              final t = Curves.easeOutCubic.transform(_reboundController.value);
+              _dragOffset = _reboundStartOffset * (1.0 - t);
+            });
+          }
+        });
   }
 
   @override
@@ -499,8 +493,10 @@ class _ShadDrawerInteractivePanelState
   List<double> _sortedSnapPoints(double viewportHeight) {
     final copy = List<double>.from(widget.snapPoints!);
     copy.sort(
-      (a, b) => _resolveSnapHeight(a, viewportHeight)
-          .compareTo(_resolveSnapHeight(b, viewportHeight)),
+      (a, b) => _resolveSnapHeight(
+        a,
+        viewportHeight,
+      ).compareTo(_resolveSnapHeight(b, viewportHeight)),
     );
     return copy;
   }
@@ -684,8 +680,9 @@ class _ShadDrawerInteractivePanelState
       }
     }
 
-    final totalDismissDrag =
-        _hasSnapPoints ? extraSnapDismissOffset : _dragOffset;
+    final totalDismissDrag = _hasSnapPoints
+        ? extraSnapDismissOffset
+        : _dragOffset;
     final dragVector = switch (widget.direction) {
       ShadDrawerDirection.bottom => Offset(0.0, totalDismissDrag),
       ShadDrawerDirection.top => Offset(0.0, -totalDismissDrag),
@@ -700,8 +697,9 @@ class _ShadDrawerInteractivePanelState
 
     if (snapContainerHeight != null) {
       drawerSurface = AnimatedContainer(
-        duration:
-            _isDragging ? Duration.zero : const Duration(milliseconds: 200),
+        duration: _isDragging
+            ? Duration.zero
+            : const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
         height: snapContainerHeight,
         child: drawerSurface,
@@ -711,15 +709,17 @@ class _ShadDrawerInteractivePanelState
     drawerSurface = GestureDetector(
       behavior: HitTestBehavior.translucent,
       onVerticalDragStart: _isVertical ? _onDragStart : null,
-      onVerticalDragUpdate:
-          _isVertical ? (d) => _onDragUpdate(d, size.height) : null,
-      onVerticalDragEnd:
-          _isVertical ? (d) => _onDragEnd(d, size.height) : null,
+      onVerticalDragUpdate: _isVertical
+          ? (d) => _onDragUpdate(d, size.height)
+          : null,
+      onVerticalDragEnd: _isVertical ? (d) => _onDragEnd(d, size.height) : null,
       onHorizontalDragStart: !_isVertical ? _onDragStart : null,
-      onHorizontalDragUpdate:
-          !_isVertical ? (d) => _onDragUpdate(d, size.width) : null,
-      onHorizontalDragEnd:
-          !_isVertical ? (d) => _onDragEnd(d, size.width) : null,
+      onHorizontalDragUpdate: !_isVertical
+          ? (d) => _onDragUpdate(d, size.width)
+          : null,
+      onHorizontalDragEnd: !_isVertical
+          ? (d) => _onDragEnd(d, size.width)
+          : null,
       child: Transform.translate(
         offset: dragVector,
         child: SlideTransition(
@@ -810,21 +810,14 @@ class _ShadDrawerInteractivePanelState
                 child: overlayContent,
               ),
             )
-          : IgnorePointer(
-              ignoring: !widget.isOpen,
-              child: overlayContent,
-            ),
+          : IgnorePointer(ignoring: !widget.isOpen, child: overlayContent),
     );
   }
 }
 
 /// Visual drag handle pill rendered inside [ShadDrawerContent].
 class ShadDrawerHandle extends StatelessWidget {
-  const ShadDrawerHandle({
-    super.key,
-    this.direction,
-    this.color,
-  });
+  const ShadDrawerHandle({super.key, this.direction, this.color});
 
   final ShadDrawerDirection? direction;
   final Color? color;
@@ -832,10 +825,12 @@ class ShadDrawerHandle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final effectiveDirection = direction ??
+    final effectiveDirection =
+        direction ??
         ShadDrawerScope.maybeOf(context)?.direction ??
         ShadDrawerDirection.bottom;
-    final isVertical = effectiveDirection == ShadDrawerDirection.bottom ||
+    final isVertical =
+        effectiveDirection == ShadDrawerDirection.bottom ||
         effectiveDirection == ShadDrawerDirection.top;
     final pillColor =
         color ?? theme.colors.mutedForeground.withValues(alpha: 0.3);
@@ -867,9 +862,9 @@ class ShadDrawerTrigger extends StatelessWidget {
     this.enabled = true,
     this.onTap,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback open)? builder;
@@ -948,27 +943,29 @@ class ShadDrawerContent extends StatelessWidget {
         scope?.snapPoints != null && scope!.snapPoints!.isNotEmpty;
     final viewport = MediaQuery.maybeSizeOf(context) ?? const Size(800, 600);
 
-    final isVertical = direction == ShadDrawerDirection.bottom ||
+    final isVertical =
+        direction == ShadDrawerDirection.bottom ||
         direction == ShadDrawerDirection.top;
 
-    final BorderRadiusGeometry effectiveRadius = borderRadius ??
+    final BorderRadiusGeometry effectiveRadius =
+        borderRadius ??
         switch (direction) {
           ShadDrawerDirection.bottom => BorderRadius.only(
-              topLeft: Radius.circular(theme.radii.xl),
-              topRight: Radius.circular(theme.radii.xl),
-            ),
+            topLeft: Radius.circular(theme.radii.xl),
+            topRight: Radius.circular(theme.radii.xl),
+          ),
           ShadDrawerDirection.top => BorderRadius.only(
-              bottomLeft: Radius.circular(theme.radii.xl),
-              bottomRight: Radius.circular(theme.radii.xl),
-            ),
+            bottomLeft: Radius.circular(theme.radii.xl),
+            bottomRight: Radius.circular(theme.radii.xl),
+          ),
           ShadDrawerDirection.left => BorderRadius.only(
-              topRight: Radius.circular(theme.radii.xl),
-              bottomRight: Radius.circular(theme.radii.xl),
-            ),
+            topRight: Radius.circular(theme.radii.xl),
+            bottomRight: Radius.circular(theme.radii.xl),
+          ),
           ShadDrawerDirection.right => BorderRadius.only(
-              topLeft: Radius.circular(theme.radii.xl),
-              bottomLeft: Radius.circular(theme.radii.xl),
-            ),
+            topLeft: Radius.circular(theme.radii.xl),
+            bottomLeft: Radius.circular(theme.radii.xl),
+          ),
         };
 
     final sideBorder = BorderSide(
@@ -982,12 +979,7 @@ class ShadDrawerContent extends StatelessWidget {
       ShadDrawerDirection.right => Border(left: sideBorder),
     };
 
-    final items = <Widget>[
-      ?header,
-      ?child,
-      ...?children,
-      ?footer,
-    ];
+    final items = <Widget>[?header, ?child, ...?children, ?footer];
 
     final hasFlexChild = items.any((w) => w is Flexible);
     final columnChildren = <Widget>[];
@@ -1018,8 +1010,9 @@ class ShadDrawerContent extends StatelessWidget {
     }
 
     Widget content = Column(
-      mainAxisSize:
-          (isVertical && !hasSnapPoints) ? MainAxisSize.min : MainAxisSize.max,
+      mainAxisSize: (isVertical && !hasSnapPoints)
+          ? MainAxisSize.min
+          : MainAxisSize.max,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: columnChildren,
     );
@@ -1040,8 +1033,7 @@ class ShadDrawerContent extends StatelessWidget {
 
     final BoxConstraints constraints;
     if (isVertical) {
-      final resolvedMaxH =
-          maxHeight ?? math.max(120.0, viewport.height - 96.0);
+      final resolvedMaxH = maxHeight ?? math.max(120.0, viewport.height - 96.0);
       constraints = BoxConstraints(
         minWidth: width ?? viewport.width,
         maxWidth: maxWidth ?? viewport.width,
@@ -1050,7 +1042,9 @@ class ShadDrawerContent extends StatelessWidget {
       );
     } else {
       final defaultW = math.min(viewport.width * 0.75, 384.0);
-      final resolvedW = width ?? (maxWidth != null ? math.min(defaultW, maxWidth!) : defaultW);
+      final resolvedW =
+          width ??
+          (maxWidth != null ? math.min(defaultW, maxWidth!) : defaultW);
       constraints = BoxConstraints(
         minWidth: resolvedW,
         maxWidth: maxWidth ?? resolvedW,
@@ -1117,11 +1111,7 @@ class ShadDrawerHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[
-      ?title,
-      ?description,
-      ...?children,
-    ];
+    final items = <Widget>[?title, ?description, ...?children];
     final spaced = <Widget>[];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) spaced.add(SizedBox(height: gap));
@@ -1195,10 +1185,7 @@ class ShadDrawerDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return DefaultTextStyle.merge(
@@ -1258,10 +1245,7 @@ class ShadDrawerFooter extends StatelessWidget {
       body = child ?? const SizedBox.shrink();
     }
 
-    return Padding(
-      padding: padding,
-      child: body,
-    );
+    return Padding(padding: padding, child: body);
   }
 }
 
@@ -1276,9 +1260,9 @@ class ShadDrawerClose extends StatelessWidget {
     this.result,
     this.enabled = true,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback close)? builder;

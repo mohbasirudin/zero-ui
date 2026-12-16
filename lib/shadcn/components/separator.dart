@@ -3,10 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/shad_theme.dart';
 
 /// Orientation for [ShadSeparator].
-enum ShadSeparatorOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadSeparatorOrientation { horizontal, vertical }
 
 /// Visually or semantically separates content along a horizontal or vertical
 /// axis, matching the shadcn/ui `Separator` component.
@@ -34,8 +31,8 @@ class ShadSeparator extends StatelessWidget {
     this.color,
     this.margin,
     this.semanticLabel,
-  })  : orientation = ShadSeparatorOrientation.horizontal,
-        assert(thickness > 0, 'thickness must be greater than zero');
+  }) : orientation = ShadSeparatorOrientation.horizontal,
+       assert(thickness > 0, 'thickness must be greater than zero');
 
   /// Convenience constructor for a vertical separator.
   const ShadSeparator.vertical({
@@ -46,8 +43,8 @@ class ShadSeparator extends StatelessWidget {
     this.color,
     this.margin,
     this.semanticLabel,
-  })  : orientation = ShadSeparatorOrientation.vertical,
-        assert(thickness > 0, 'thickness must be greater than zero');
+  }) : orientation = ShadSeparatorOrientation.vertical,
+       assert(thickness > 0, 'thickness must be greater than zero');
 
   /// Whether the separator runs horizontally or vertically.
   final ShadSeparatorOrientation orientation;
@@ -117,12 +114,7 @@ class _ShadSeparatorRenderWidget extends LeafRenderObjectWidget {
 
   @override
   _RenderShadSeparator createRenderObject(BuildContext context) {
-    return _RenderShadSeparator(
-      orientation,
-      thickness,
-      length,
-      color,
-    );
+    return _RenderShadSeparator(orientation, thickness, length, color);
   }
 
   @override
@@ -214,8 +206,8 @@ class _RenderShadSeparator extends RenderBox {
       final width = _length != null
           ? constraints.constrainWidth(_length!)
           : constraints.hasBoundedWidth
-              ? constraints.maxWidth
-              : constraints.constrainWidth(_unboundedFallbackLength);
+          ? constraints.maxWidth
+          : constraints.constrainWidth(_unboundedFallbackLength);
       final height = constraints.constrainHeight(_thickness);
       return Size(width, height);
     } else {
@@ -223,8 +215,8 @@ class _RenderShadSeparator extends RenderBox {
       final height = _length != null
           ? constraints.constrainHeight(_length!)
           : constraints.hasBoundedHeight
-              ? constraints.maxHeight
-              : constraints.constrainHeight(_unboundedFallbackLength);
+          ? constraints.maxHeight
+          : constraints.constrainHeight(_unboundedFallbackLength);
       return Size(width, height);
     }
   }

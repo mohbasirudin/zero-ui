@@ -9,48 +9,51 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadAlert', () {
-    testWidgets('renders default composition with children and action callback',
-        (tester) async {
-      var actionTapped = false;
+    testWidgets(
+      'renders default composition with children and action callback',
+      (tester) async {
+        var actionTapped = false;
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadAlert(
-            maxWidth: 420,
-            children: [
-              const ShadIcon(ShadIconData.info),
-              const ShadAlertTitle(child: Text('Heads up!')),
-              const ShadAlertDescription(
-                child: Text('You can add components using the CLI.'),
-              ),
-              ShadAlertAction(
-                child: ShadButton(
-                  size: ShadButtonSize.xs,
-                  onPressed: () => actionTapped = true,
-                  child: const Text('Enable'),
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadAlert(
+              maxWidth: 420,
+              children: [
+                const ShadIcon(ShadIconData.info),
+                const ShadAlertTitle(child: Text('Heads up!')),
+                const ShadAlertDescription(
+                  child: Text('You can add components using the CLI.'),
                 ),
-              ),
-            ],
+                ShadAlertAction(
+                  child: ShadButton(
+                    size: ShadButtonSize.xs,
+                    onPressed: () => actionTapped = true,
+                    child: const Text('Enable'),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.byType(ShadIcon), findsOneWidget);
-      expect(find.text('Heads up!'), findsOneWidget);
-      expect(
-        find.text('You can add components using the CLI.'),
-        findsOneWidget,
-      );
-      expect(find.text('Enable'), findsOneWidget);
+        expect(find.byType(ShadIcon), findsOneWidget);
+        expect(find.text('Heads up!'), findsOneWidget);
+        expect(
+          find.text('You can add components using the CLI.'),
+          findsOneWidget,
+        );
+        expect(find.text('Enable'), findsOneWidget);
 
-      await tester.tap(find.text('Enable'));
-      await tester.pump();
-      expect(actionTapped, isTrue);
-    });
+        await tester.tap(find.text('Enable'));
+        await tester.pump();
+        expect(actionTapped, isTrue);
+      },
+    );
 
-    testWidgets('supports named slots (icon, title, description, action)',
-        (tester) async {
+    testWidgets('supports named slots (icon, title, description, action)', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         Center(
@@ -81,8 +84,9 @@ void main() {
       expect(find.text('Receipt'), findsOneWidget);
     });
 
-    testWidgets('applies destructive variant and custom color overrides',
-        (tester) async {
+    testWidgets('applies destructive variant and custom color overrides', (
+      tester,
+    ) async {
       const lightTheme = ShadThemeData.light();
 
       await pumpShadApp(
@@ -142,7 +146,10 @@ void main() {
       final customBox = customDecorated.decoration as BoxDecoration;
       expect(customBox.color, const Color(0xFFFFFBEB));
       expect((customBox.border! as Border).top.color, const Color(0xFFFDE68A));
-      expect(customBox.borderRadius, const BorderRadius.all(Radius.circular(16)));
+      expect(
+        customBox.borderRadius,
+        const BorderRadius.all(Radius.circular(16)),
+      );
     });
 
     testWidgets('mirrors icon and action positions in RTL', (tester) async {
@@ -178,26 +185,35 @@ void main() {
       }
 
       await pumpDirectional(TextDirection.ltr);
-      final iconLtr = tester.getTopLeft(find.byKey(const ValueKey('alert-icon')));
-      final titleLtr =
-          tester.getTopLeft(find.byKey(const ValueKey('alert-title')));
-      final actionLtr =
-          tester.getTopLeft(find.byKey(const ValueKey('alert-action')));
+      final iconLtr = tester.getTopLeft(
+        find.byKey(const ValueKey('alert-icon')),
+      );
+      final titleLtr = tester.getTopLeft(
+        find.byKey(const ValueKey('alert-title')),
+      );
+      final actionLtr = tester.getTopLeft(
+        find.byKey(const ValueKey('alert-action')),
+      );
       expect(iconLtr.dx, lessThan(titleLtr.dx));
       expect(actionLtr.dx, greaterThan(titleLtr.dx));
 
       await pumpDirectional(TextDirection.rtl);
-      final iconRtl = tester.getTopLeft(find.byKey(const ValueKey('alert-icon')));
-      final titleRtl =
-          tester.getTopLeft(find.byKey(const ValueKey('alert-title')));
-      final actionRtl =
-          tester.getTopLeft(find.byKey(const ValueKey('alert-action')));
+      final iconRtl = tester.getTopLeft(
+        find.byKey(const ValueKey('alert-icon')),
+      );
+      final titleRtl = tester.getTopLeft(
+        find.byKey(const ValueKey('alert-title')),
+      );
+      final actionRtl = tester.getTopLeft(
+        find.byKey(const ValueKey('alert-action')),
+      );
       expect(iconRtl.dx, greaterThan(titleRtl.dx));
       expect(actionRtl.dx, lessThan(titleRtl.dx));
     });
 
-    testWidgets('exposes live-region semantics and supports dark theme',
-        (tester) async {
+    testWidgets('exposes live-region semantics and supports dark theme', (
+      tester,
+    ) async {
       final semanticsHandle = tester.ensureSemantics();
       try {
         await pumpShadApp(

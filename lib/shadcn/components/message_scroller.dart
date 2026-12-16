@@ -24,18 +24,10 @@ enum ShadMessageScrollerPosition {
 
 /// Alignment options when programmatically scrolling to an item via
 /// [ShadMessageScrollerController.scrollToItem].
-enum ShadMessageScrollerAlign {
-  start,
-  center,
-  end,
-  nearest,
-}
+enum ShadMessageScrollerAlign { start, center, end, nearest }
 
 /// Target edge for [ShadMessageScrollerButton].
-enum ShadMessageScrollerButtonDirection {
-  start,
-  end,
-}
+enum ShadMessageScrollerButtonDirection { start, end }
 
 class _ShadRegisteredItem {
   _ShadRegisteredItem({
@@ -80,13 +72,13 @@ class ShadMessageScrollerController extends ChangeNotifier {
     this._scrollMargin = 0.0,
     this._scrollPreviousItemPeek = 64.0,
     this._preserveScrollOnPrepend = true,
-  })  : _ownsScrollController = scrollController == null,
-        scrollController = scrollController ?? ScrollController(),
-        _autoScroll = autoScroll,
-        _defaultScrollPosition = defaultScrollPosition,
-        _isFollowing = autoScroll,
-        _isPendingInitialScroll =
-            defaultScrollPosition != ShadMessageScrollerPosition.start {
+  }) : _ownsScrollController = scrollController == null,
+       scrollController = scrollController ?? ScrollController(),
+       _autoScroll = autoScroll,
+       _defaultScrollPosition = defaultScrollPosition,
+       _isFollowing = autoScroll,
+       _isPendingInitialScroll =
+           defaultScrollPosition != ShadMessageScrollerPosition.start {
     this.scrollController.addListener(_handleScrollPositionChanged);
   }
 
@@ -96,7 +88,8 @@ class ShadMessageScrollerController extends ChangeNotifier {
   final ScrollController scrollController;
 
   final GlobalKey _viewportKey = GlobalKey();
-  final Map<String, _ShadRegisteredItem> _items = <String, _ShadRegisteredItem>{};
+  final Map<String, _ShadRegisteredItem> _items =
+      <String, _ShadRegisteredItem>{};
   List<String> _orderedItemIds = const <String>[];
   List<String> _orderedAnchorIds = const <String>[];
 
@@ -296,7 +289,8 @@ class ShadMessageScrollerController extends ChangeNotifier {
       }
     }
 
-    final appendedItems = _initialPositionApplied &&
+    final appendedItems =
+        _initialPositionApplied &&
         !detectedPrepend &&
         orderedIds.length > prevIds.length;
 
@@ -375,8 +369,9 @@ class ShadMessageScrollerController extends ChangeNotifier {
         }
         if (_autoScroll) _isFollowing = true;
       case ShadMessageScrollerPosition.lastAnchor:
-        final lastAnchorId =
-            _orderedAnchorIds.isNotEmpty ? _orderedAnchorIds.last : null;
+        final lastAnchorId = _orderedAnchorIds.isNotEmpty
+            ? _orderedAnchorIds.last
+            : null;
         if (lastAnchorId != null) {
           final target = _computeItemScrollOffset(
             lastAnchorId,
@@ -392,7 +387,9 @@ class ShadMessageScrollerController extends ChangeNotifier {
               ),
             );
           } else if (pos.maxScrollExtent > 0) {
-            _runProgrammatic(() => scrollController.jumpTo(pos.maxScrollExtent));
+            _runProgrammatic(
+              () => scrollController.jumpTo(pos.maxScrollExtent),
+            );
           }
         } else if (scrollController.position.maxScrollExtent > 0) {
           _runProgrammatic(
@@ -564,9 +561,7 @@ class ShadMessageScrollerController extends ChangeNotifier {
       final itemBox = entry.context.findRenderObject() as RenderBox?;
       if (itemBox == null || !itemBox.hasSize || !itemBox.attached) continue;
 
-      final top = itemBox
-          .localToGlobal(Offset.zero, ancestor: viewportBox)
-          .dy;
+      final top = itemBox.localToGlobal(Offset.zero, ancestor: viewportBox).dy;
       final bottom = top + itemBox.size.height;
 
       if (bottom > 0 && top < viewportHeight) {
@@ -587,8 +582,10 @@ class ShadMessageScrollerController extends ChangeNotifier {
 
     final prevAnchor = _currentAnchorId;
     final prevVisible = _visibleMessageIds;
-    _currentAnchorId = latestAnchorAtOrAbove ??
-        (_orderedAnchorIds.isNotEmpty && visible.contains(_orderedAnchorIds.first)
+    _currentAnchorId =
+        latestAnchorAtOrAbove ??
+        (_orderedAnchorIds.isNotEmpty &&
+                visible.contains(_orderedAnchorIds.first)
             ? _orderedAnchorIds.first
             : prevAnchor);
     _visibleMessageIds = visible;
@@ -636,8 +633,9 @@ class ShadMessageScrollerController extends ChangeNotifier {
     if (itemBox == null || !itemBox.hasSize || !itemBox.attached) return null;
 
     final viewportHeight = viewportBox.size.height;
-    final itemTopInViewport =
-        itemBox.localToGlobal(Offset.zero, ancestor: viewportBox).dy;
+    final itemTopInViewport = itemBox
+        .localToGlobal(Offset.zero, ancestor: viewportBox)
+        .dy;
     final itemHeight = itemBox.size.height;
     final currentOffset = scrollController.offset;
     final itemContentTop = currentOffset + itemTopInViewport;
@@ -648,11 +646,12 @@ class ShadMessageScrollerController extends ChangeNotifier {
         itemContentTop + itemHeight - viewportHeight + margin,
       ShadMessageScrollerAlign.center =>
         itemContentTop - (viewportHeight - itemHeight) / 2,
-      ShadMessageScrollerAlign.nearest => itemTopInViewport < margin
-          ? itemContentTop - margin
-          : (itemTopInViewport + itemHeight > viewportHeight - margin
-              ? itemContentTop + itemHeight - viewportHeight + margin
-              : currentOffset),
+      ShadMessageScrollerAlign.nearest =>
+        itemTopInViewport < margin
+            ? itemContentTop - margin
+            : (itemTopInViewport + itemHeight > viewportHeight - margin
+                  ? itemContentTop + itemHeight - viewportHeight + margin
+                  : currentOffset),
     };
   }
 
@@ -765,11 +764,7 @@ class ShadMessageScrollerController extends ChangeNotifier {
     if (animate) {
       _isAdjustingProgrammatically = true;
       try {
-        await scrollController.animateTo(
-          0.0,
-          duration: duration,
-          curve: curve,
-        );
+        await scrollController.animateTo(0.0, duration: duration, curve: curve);
       } finally {
         _isAdjustingProgrammatically = false;
         if (!_disposed) {
@@ -1117,9 +1112,9 @@ class ShadMessageScroller extends StatelessWidget {
     this.border,
     this.clipBehavior = Clip.hardEdge,
   }) : assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Optional viewport slot (typically [ShadMessageScrollerViewport]).
   final Widget? viewport;
@@ -1638,7 +1633,8 @@ class ShadMessageScrollerButton extends StatelessWidget {
     BuildContext context,
     bool visible,
     VoidCallback? onPressed,
-  )? builder;
+  )?
+  builder;
 
   /// Button visual variant (defaults to [ShadButtonVariant.outline]).
   final ShadButtonVariant variant;
@@ -1688,7 +1684,8 @@ class ShadMessageScrollerButton extends StatelessWidget {
               backgroundColor: theme.colors.background,
               semanticLabel: label,
               onPressed: visible ? handlePressed : null,
-              child: child ??
+              child:
+                  child ??
                   ShadIcon(
                     isEnd ? ShadIconData.arrowDown : ShadIconData.arrowUp,
                     size: 16.0,

@@ -22,9 +22,9 @@ class ShadPagination extends StatelessWidget {
     this.semanticLabel = 'Pagination',
     this.textDirection,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   /// Typically a [ShadPaginationContent].
   final Widget? child;
@@ -48,17 +48,10 @@ class ShadPagination extends StatelessWidget {
     );
 
     if (textDirection != null) {
-      content = Directionality(
-        textDirection: textDirection!,
-        child: content,
-      );
+      content = Directionality(textDirection: textDirection!, child: content);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }
 
@@ -109,10 +102,7 @@ class ShadPaginationContent extends StatelessWidget {
 /// Wrapper for an individual pagination control (`<li>`), matching shadcn/ui
 /// `PaginationItem`.
 class ShadPaginationItem extends StatelessWidget {
-  const ShadPaginationItem({
-    super.key,
-    required this.child,
-  });
+  const ShadPaginationItem({super.key, required this.child});
 
   final Widget child;
 
@@ -173,12 +163,14 @@ class ShadPaginationLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final variant =
-        isActive ? ShadButtonVariant.outline : ShadButtonVariant.ghost;
+    final variant = isActive
+        ? ShadButtonVariant.outline
+        : ShadButtonVariant.ghost;
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final duration =
-        disableAnimations ? Duration.zero : theme.animationDuration;
+    final duration = disableAnimations
+        ? Duration.zero
+        : theme.animationDuration;
 
     Widget result = ShadInteractive(
       enabled: !disabled,
@@ -209,11 +201,7 @@ class ShadPaginationLink extends StatelessWidget {
         if (size.isIcon && leading == null && trailing == null) {
           content = child;
         } else {
-          final items = <Widget>[
-            ?leading,
-            child,
-            ?trailing,
-          ];
+          final items = <Widget>[?leading, child, ?trailing];
           content = Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,

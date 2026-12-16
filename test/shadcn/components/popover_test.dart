@@ -9,85 +9,87 @@ import '../test_helpers.dart';
 void main() {
   group('ShadPopover', () {
     testWidgets(
-        'toggles via trigger, stays open on inside tap, dismisses on outside tap and Escape',
-        (tester) async {
-      final changes = <bool>[];
+      'toggles via trigger, stays open on inside tap, dismisses on outside tap and Escape',
+      (tester) async {
+        final changes = <bool>[];
 
-      await pumpShadApp(
-        tester,
-        Stack(
-          children: [
-            const Positioned(
-              top: 20,
-              left: 20,
-              child: Text('Outside Target'),
-            ),
-            Center(
-              child: ShadPopover(
-                onOpenChange: changes.add,
-                trigger: const ShadPopoverTrigger(
-                  child: ShadButton(
-                    variant: ShadButtonVariant.outline,
-                    child: Text('Open Popover'),
+        await pumpShadApp(
+          tester,
+          Stack(
+            children: [
+              const Positioned(
+                top: 20,
+                left: 20,
+                child: Text('Outside Target'),
+              ),
+              Center(
+                child: ShadPopover(
+                  onOpenChange: changes.add,
+                  trigger: const ShadPopoverTrigger(
+                    child: ShadButton(
+                      variant: ShadButtonVariant.outline,
+                      child: Text('Open Popover'),
+                    ),
+                  ),
+                  content: const ShadPopoverContent(
+                    width: 240,
+                    children: [
+                      ShadPopoverHeader(
+                        title: ShadPopoverTitle(child: Text('Dimensions')),
+                        description: ShadPopoverDescription(
+                          child: Text('Set the dimensions for the layer.'),
+                        ),
+                      ),
+                      Text('Width: 100%'),
+                    ],
                   ),
                 ),
-                content: const ShadPopoverContent(
-                  width: 240,
-                  children: [
-                    ShadPopoverHeader(
-                      title: ShadPopoverTitle(child: Text('Dimensions')),
-                      description: ShadPopoverDescription(
-                        child: Text('Set the dimensions for the layer.'),
-                      ),
-                    ),
-                    Text('Width: 100%'),
-                  ],
-                ),
               ),
-            ),
-          ],
-        ),
-      );
+            ],
+          ),
+        );
 
-      expect(find.text('Dimensions'), findsNothing);
+        expect(find.text('Dimensions'), findsNothing);
 
-      // Open via trigger tap.
-      await tester.tap(find.text('Open Popover'));
-      await tester.pump();
-      expect(find.text('Dimensions'), findsOneWidget);
-      expect(find.text('Set the dimensions for the layer.'), findsOneWidget);
-      expect(changes, [true]);
+        // Open via trigger tap.
+        await tester.tap(find.text('Open Popover'));
+        await tester.pump();
+        expect(find.text('Dimensions'), findsOneWidget);
+        expect(find.text('Set the dimensions for the layer.'), findsOneWidget);
+        expect(changes, [true]);
 
-      // Tapping inside popover content keeps it open.
-      await tester.tap(find.text('Width: 100%'));
-      await tester.pump();
-      expect(find.text('Dimensions'), findsOneWidget);
+        // Tapping inside popover content keeps it open.
+        await tester.tap(find.text('Width: 100%'));
+        await tester.pump();
+        expect(find.text('Dimensions'), findsOneWidget);
 
-      // Tapping outside dismisses popover.
-      await tester.tap(find.text('Outside Target'));
-      await tester.pump();
-      expect(find.text('Dimensions'), findsNothing);
-      expect(changes, [true, false]);
+        // Tapping outside dismisses popover.
+        await tester.tap(find.text('Outside Target'));
+        await tester.pump();
+        expect(find.text('Dimensions'), findsNothing);
+        expect(changes, [true, false]);
 
-      // Open again and dismiss via Escape.
-      await tester.tap(find.text('Open Popover'));
-      await tester.pump();
-      expect(find.text('Dimensions'), findsOneWidget);
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pump();
-      expect(find.text('Dimensions'), findsNothing);
+        // Open again and dismiss via Escape.
+        await tester.tap(find.text('Open Popover'));
+        await tester.pump();
+        expect(find.text('Dimensions'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pump();
+        expect(find.text('Dimensions'), findsNothing);
 
-      // Open and toggle closed via trigger tap.
-      await tester.tap(find.text('Open Popover'));
-      await tester.pump();
-      expect(find.text('Dimensions'), findsOneWidget);
-      await tester.tap(find.text('Open Popover'));
-      await tester.pump();
-      expect(find.text('Dimensions'), findsNothing);
-    });
+        // Open and toggle closed via trigger tap.
+        await tester.tap(find.text('Open Popover'));
+        await tester.pump();
+        expect(find.text('Dimensions'), findsOneWidget);
+        await tester.tap(find.text('Open Popover'));
+        await tester.pump();
+        expect(find.text('Dimensions'), findsNothing);
+      },
+    );
 
-    testWidgets('supports controlled mode, defaultOpen, and children API',
-        (tester) async {
+    testWidgets('supports controlled mode, defaultOpen, and children API', (
+      tester,
+    ) async {
       var isOpen = true;
       late StateSetter update;
 
@@ -101,12 +103,8 @@ void main() {
                 open: isOpen,
                 onOpenChange: (v) => setState(() => isOpen = v),
                 children: const [
-                  ShadPopoverTrigger(
-                    child: ShadButton(child: Text('Trigger')),
-                  ),
-                  ShadPopoverContent(
-                    child: Text('Controlled Content'),
-                  ),
+                  ShadPopoverTrigger(child: ShadButton(child: Text('Trigger'))),
+                  ShadPopoverContent(child: Text('Controlled Content')),
                 ],
               ),
             );
@@ -120,8 +118,9 @@ void main() {
       expect(find.text('Controlled Content'), findsNothing);
     });
 
-    testWidgets('positions content on top, bottom, left, and right sides',
-        (tester) async {
+    testWidgets('positions content on top, bottom, left, and right sides', (
+      tester,
+    ) async {
       Future<void> verifySide(ShadSide side) async {
         await pumpShadApp(
           tester,

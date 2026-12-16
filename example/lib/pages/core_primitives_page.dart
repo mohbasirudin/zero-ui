@@ -18,9 +18,7 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
             ratio: 16 / 9,
             borderRadius: theme.radii.borderRadiusMd,
             backgroundColor: theme.colors.muted,
-            child: Center(
-              child: ShadMuted('16 : 9 Container'),
-            ),
+            child: Center(child: ShadMuted('16 : 9 Container')),
           ),
         );
       },
@@ -40,9 +38,7 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
             ShadAvatar(
               size: ShadAvatarSize.lg,
               fallback: const ShadAvatarFallback(child: Text('ZR')),
-              badge: ShadAvatarBadge(
-                backgroundColor: theme.colors.success,
-              ),
+              badge: ShadAvatarBadge(backgroundColor: theme.colors.success),
             ),
             const ShadAvatarGroup(
               children: [
@@ -83,18 +79,12 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
             leading: ShadIcon(ShadIconData.checkCircle, size: 12),
             child: Text('Verified'),
           ),
-          ShadBadge(
-            variant: ShadBadgeVariant.outline,
-            child: Text('Outline'),
-          ),
+          ShadBadge(variant: ShadBadgeVariant.outline, child: Text('Outline')),
           ShadBadge(
             variant: ShadBadgeVariant.destructive,
             child: Text('Error'),
           ),
-          ShadBadge(
-            variant: ShadBadgeVariant.ghost,
-            child: Text('Ghost'),
-          ),
+          ShadBadge(variant: ShadBadgeVariant.ghost, child: Text('Ghost')),
         ],
       ),
     ),
@@ -109,7 +99,8 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
       id: 'card',
       title: 'Card',
       category: 'Core & Layout',
-      description: 'Structured surface with header, action slot, content, and footer.',
+      description:
+          'Structured surface with header, action slot, content, and footer.',
       builder: (_) => ShadCard(
         size: ShadCardSize.sm,
         header: ShadCardHeader(
@@ -152,7 +143,8 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
       id: 'direction',
       title: 'Direction',
       category: 'Core & Layout',
-      description: 'Provides explicit LTR/RTL reading direction to any subtree.',
+      description:
+          'Provides explicit LTR/RTL reading direction to any subtree.',
       builder: (_) => ShadDirectionProvider(
         dir: TextDirection.rtl,
         child: Builder(
@@ -183,7 +175,8 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
       id: 'empty',
       title: 'Empty',
       category: 'Core & Layout',
-      description: 'Placeholder state with icon media, title, description, and actions.',
+      description:
+          'Placeholder state with icon media, title, description, and actions.',
       builder: (_) => ShadEmpty(
         dashed: true,
         children: [
@@ -253,7 +246,8 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
       id: 'scroll-area',
       title: 'Scroll Area',
       category: 'Core & Layout',
-      description: 'Scrollable viewport with pill ShadScrollBar and optional edge fade.',
+      description:
+          'Scrollable viewport with pill ShadScrollBar and optional edge fade.',
       builder: (_) => ShadScrollArea(
         height: 140,
         width: 280,
@@ -268,7 +262,8 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
             const SizedBox(height: 8),
             for (var i = 1; i <= 15; i++) ...[
               Text('v1.0.$i — Release snapshot'),
-              if (i < 15) const ShadSeparator(margin: EdgeInsets.symmetric(vertical: 6)),
+              if (i < 15)
+                const ShadSeparator(margin: EdgeInsets.symmetric(vertical: 6)),
             ],
           ],
         ),
@@ -310,11 +305,7 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
       builder: (_) => Row(
         spacing: 12,
         children: [
-          const ShadSkeleton(
-            width: 44,
-            height: 44,
-            shape: BoxShape.circle,
-          ),
+          const ShadSkeleton(width: 44, height: 44, shape: BoxShape.circle),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -12,25 +12,36 @@ enum ShadAvatarSize {
 
   /// Diameter in logical pixels for this size preset.
   double get dimension => switch (this) {
-        ShadAvatarSize.sm => 24.0,
-        ShadAvatarSize.defaultSize => 32.0,
-        ShadAvatarSize.lg => 40.0,
-      };
+    ShadAvatarSize.sm => 24.0,
+    ShadAvatarSize.defaultSize => 32.0,
+    ShadAvatarSize.lg => 40.0,
+  };
 }
 
 /// Loading lifecycle state of a [ShadAvatarImage].
-enum ShadAvatarImageStatus {
-  idle,
-  loading,
-  loaded,
-  error,
-}
+enum ShadAvatarImageStatus { idle, loading, loaded, error }
 
 const List<double> _kGrayscaleMatrix = <double>[
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0.2126, 0.7152, 0.0722, 0, 0,
-  0, 0, 0, 1, 0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0.2126,
+  0.7152,
+  0.0722,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
 ];
 
 class _ShadAvatarGroupScope extends InheritedWidget {
@@ -108,9 +119,9 @@ class ShadAvatar extends StatefulWidget {
     this.grayscale = false,
     this.semanticLabel,
   }) : assert(
-          customSize == null || customSize > 0,
-          'customSize must be greater than zero',
-        );
+         customSize == null || customSize > 0,
+         'customSize must be greater than zero',
+       );
 
   /// Size preset (`sm` = 24px, `defaultSize` = 32px, `lg` = 40px).
   /// When omitted inside a [ShadAvatarGroup], inherits the group's size;
@@ -171,7 +182,8 @@ class _ShadAvatarState extends State<ShadAvatar> {
     final theme = ShadTheme.of(context);
     final groupScope = _ShadAvatarGroupScope.maybeOf(context);
 
-    final effectiveDim = widget.customSize ??
+    final effectiveDim =
+        widget.customSize ??
         widget.size?.dimension ??
         groupScope?.customSize ??
         groupScope?.size?.dimension ??
@@ -220,10 +232,7 @@ class _ShadAvatarState extends State<ShadAvatar> {
 
     Widget clippedContent = ClipRRect(
       borderRadius: effectiveRadius,
-      child: Stack(
-        fit: StackFit.expand,
-        children: innerLayers,
-      ),
+      child: Stack(fit: StackFit.expand, children: innerLayers),
     );
 
     if (effectiveGrayscale) {
@@ -264,11 +273,7 @@ class _ShadAvatarState extends State<ShadAvatar> {
               ),
             ),
             for (final badgeWidget in badges)
-              PositionedDirectional(
-                end: 0.0,
-                bottom: 0.0,
-                child: badgeWidget,
-              ),
+              PositionedDirectional(end: 0.0, bottom: 0.0, child: badgeWidget),
           ],
         ),
       ),
@@ -403,10 +408,7 @@ class _ShadAvatarImageState extends State<ShadAvatarImage> {
 
     try {
       final stream = provider.resolve(createLocalImageConfiguration(context));
-      final listener = ImageStreamListener(
-        _handleImage,
-        onError: _handleError,
-      );
+      final listener = ImageStreamListener(_handleImage, onError: _handleError);
       _imageStream = stream;
       _streamListener = listener;
       stream.addListener(listener);
@@ -556,8 +558,8 @@ class _ShadAvatarFallbackState extends State<ShadAvatarFallback> {
     final fontSize = dim <= 24.0
         ? 10.0
         : dim <= 32.0
-            ? 12.0
-            : 14.0;
+        ? 12.0
+        : 14.0;
 
     final effectiveStyle = theme.typography
         .resolve(
@@ -629,12 +631,13 @@ class ShadAvatarBadge extends StatelessWidget {
     final avatarDim = scope?.dimension ?? ShadAvatarSize.defaultSize.dimension;
 
     final hasChild = child != null;
-    final effectiveSize = size ??
+    final effectiveSize =
+        size ??
         (avatarDim <= 24.0
             ? (hasChild ? 10.0 : 8.0)
             : avatarDim <= 32.0
-                ? (hasChild ? 14.0 : 10.0)
-                : (hasChild ? 16.0 : 12.0));
+            ? (hasChild ? 14.0 : 10.0)
+            : (hasChild ? 16.0 : 12.0));
 
     final bg = backgroundColor ?? theme.colors.primary;
     final fg = foregroundColor ?? theme.colors.primaryForeground;
@@ -647,13 +650,7 @@ class ShadAvatarBadge extends StatelessWidget {
         color: bg,
         shape: BoxShape.circle,
         boxShadow: ringWidth > 0
-            ? [
-                BoxShadow(
-                  color: ring,
-                  spreadRadius: ringWidth,
-                  blurRadius: 0.0,
-                ),
-              ]
+            ? [BoxShadow(color: ring, spreadRadius: ringWidth, blurRadius: 0.0)]
             : null,
       ),
       alignment: Alignment.center,
@@ -677,10 +674,7 @@ class ShadAvatarBadge extends StatelessWidget {
     );
 
     if (semanticLabel != null) {
-      badge = Semantics(
-        label: semanticLabel,
-        child: badge,
-      );
+      badge = Semantics(label: semanticLabel, child: badge);
     }
 
     return badge;
@@ -704,9 +698,9 @@ class ShadAvatarGroup extends StatelessWidget {
     this.ringWidth = 2.0,
     this.grayscale = false,
   }) : assert(
-          customSize == null || customSize > 0,
-          'customSize must be greater than zero',
-        );
+         customSize == null || customSize > 0,
+         'customSize must be greater than zero',
+       );
 
   /// The avatars and optional trailing [ShadAvatarGroupCount] to display.
   final List<Widget> children;
@@ -737,8 +731,10 @@ class ShadAvatarGroup extends StatelessWidget {
     final effectiveRingColor = ringColor ?? theme.colors.background;
     final referenceDim =
         customSize ?? size?.dimension ?? ShadAvatarSize.defaultSize.dimension;
-    final widthFactor =
-        ((referenceDim - overlap) / referenceDim).clamp(0.1, 1.0);
+    final widthFactor = ((referenceDim - overlap) / referenceDim).clamp(
+      0.1,
+      1.0,
+    );
 
     return _ShadAvatarGroupScope(
       size: size,
@@ -778,9 +774,9 @@ class ShadAvatarGroupCount extends StatelessWidget {
     this.style,
     this.semanticLabel,
   }) : assert(
-          customSize == null || customSize > 0,
-          'customSize must be greater than zero',
-        );
+         customSize == null || customSize > 0,
+         'customSize must be greater than zero',
+       );
 
   /// Content displayed inside the count circle (e.g., `Text('+3')` or an icon).
   final Widget child;
@@ -814,7 +810,8 @@ class ShadAvatarGroupCount extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final groupScope = _ShadAvatarGroupScope.maybeOf(context);
 
-    final dim = customSize ??
+    final dim =
+        customSize ??
         size?.dimension ??
         groupScope?.customSize ??
         groupScope?.size?.dimension ??
@@ -829,8 +826,8 @@ class ShadAvatarGroupCount extends StatelessWidget {
     final fontSize = dim <= 24.0
         ? 10.0
         : dim <= 32.0
-            ? 12.0
-            : 14.0;
+        ? 12.0
+        : 14.0;
 
     final effectiveStyle = theme.typography
         .resolve(
@@ -870,10 +867,7 @@ class ShadAvatarGroupCount extends StatelessWidget {
     );
 
     if (semanticLabel != null) {
-      result = Semantics(
-        label: semanticLabel,
-        child: result,
-      );
+      result = Semantics(label: semanticLabel, child: result);
     }
 
     return result;

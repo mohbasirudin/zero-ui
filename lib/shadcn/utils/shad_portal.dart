@@ -67,41 +67,29 @@ class _ShadPortalState extends State<ShadPortal> {
 
     switch (widget.side) {
       case ShadSide.top:
-        return Alignment(
-          switch (widget.align) {
-            ShadAlign.start => horizontalStart,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => horizontalEnd,
-          },
-          -1.0,
-        );
+        return Alignment(switch (widget.align) {
+          ShadAlign.start => horizontalStart,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => horizontalEnd,
+        }, -1.0);
       case ShadSide.bottom:
-        return Alignment(
-          switch (widget.align) {
-            ShadAlign.start => horizontalStart,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => horizontalEnd,
-          },
-          1.0,
-        );
+        return Alignment(switch (widget.align) {
+          ShadAlign.start => horizontalStart,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => horizontalEnd,
+        }, 1.0);
       case ShadSide.left:
-        return Alignment(
-          -1.0,
-          switch (widget.align) {
-            ShadAlign.start => -1.0,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => 1.0,
-          },
-        );
+        return Alignment(-1.0, switch (widget.align) {
+          ShadAlign.start => -1.0,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => 1.0,
+        });
       case ShadSide.right:
-        return Alignment(
-          1.0,
-          switch (widget.align) {
-            ShadAlign.start => -1.0,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => 1.0,
-          },
-        );
+        return Alignment(1.0, switch (widget.align) {
+          ShadAlign.start => -1.0,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => 1.0,
+        });
     }
   }
 
@@ -112,41 +100,29 @@ class _ShadPortalState extends State<ShadPortal> {
 
     switch (widget.side) {
       case ShadSide.top:
-        return Alignment(
-          switch (widget.align) {
-            ShadAlign.start => horizontalStart,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => horizontalEnd,
-          },
-          1.0,
-        );
+        return Alignment(switch (widget.align) {
+          ShadAlign.start => horizontalStart,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => horizontalEnd,
+        }, 1.0);
       case ShadSide.bottom:
-        return Alignment(
-          switch (widget.align) {
-            ShadAlign.start => horizontalStart,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => horizontalEnd,
-          },
-          -1.0,
-        );
+        return Alignment(switch (widget.align) {
+          ShadAlign.start => horizontalStart,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => horizontalEnd,
+        }, -1.0);
       case ShadSide.left:
-        return Alignment(
-          1.0,
-          switch (widget.align) {
-            ShadAlign.start => -1.0,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => 1.0,
-          },
-        );
+        return Alignment(1.0, switch (widget.align) {
+          ShadAlign.start => -1.0,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => 1.0,
+        });
       case ShadSide.right:
-        return Alignment(
-          -1.0,
-          switch (widget.align) {
-            ShadAlign.start => -1.0,
-            ShadAlign.center => 0.0,
-            ShadAlign.end => 1.0,
-          },
-        );
+        return Alignment(-1.0, switch (widget.align) {
+          ShadAlign.start => -1.0,
+          ShadAlign.center => 0.0,
+          ShadAlign.end => 1.0,
+        });
     }
   }
 
@@ -229,10 +205,7 @@ class _ShadPortalState extends State<ShadPortal> {
         groupId: _groupId,
         child: CompositedTransformTarget(
           link: _layerLink,
-          child: KeyedSubtree(
-            key: _targetKey,
-            child: widget.child,
-          ),
+          child: KeyedSubtree(key: _targetKey, child: widget.child),
         ),
       ),
     );

@@ -80,7 +80,9 @@ void main() {
       expect(find.text('Delete'), findsOneWidget);
 
       // Menu top-left sits near the right-click global coordinates.
-      final menuTopLeft = tester.getTopLeft(find.byType(ShadContextMenuContent));
+      final menuTopLeft = tester.getTopLeft(
+        find.byType(ShadContextMenuContent),
+      );
       expect(menuTopLeft.dx, closeTo(rightClickPos.dx, 10.0));
       expect(menuTopLeft.dy, closeTo(rightClickPos.dy, 10.0));
 
@@ -119,9 +121,7 @@ void main() {
                   child: Center(child: Text('Long press target')),
                 ),
                 content: ShadContextMenuContent(
-                  children: const [
-                    ShadContextMenuItem(child: Text('Inspect')),
-                  ],
+                  children: const [ShadContextMenuItem(child: Text('Inspect'))],
                 ),
               ),
             ),
@@ -262,9 +262,7 @@ void main() {
                   children: [
                     ShadContextMenuSubTrigger(child: Text('أدوات')),
                     ShadContextMenuSubContent(
-                      children: [
-                        ShadContextMenuItem(child: Text('حذف')),
-                      ],
+                      children: [ShadContextMenuItem(child: Text('حذف'))],
                     ),
                   ],
                 ),
@@ -285,46 +283,47 @@ void main() {
       expect(chevron.icon, ShadIconData.chevronLeft);
     });
 
-    testWidgets('repositions on second right-click and respects explicit side', (
-      tester,
-    ) async {
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadContextMenu(
-            trigger: const SizedBox(
-              width: 400,
-              height: 300,
-              child: Center(child: Text('Canvas')),
-            ),
-            content: const ShadContextMenuContent(
-              side: ShadSide.top,
-              width: 160,
-              children: [
-                ShadContextMenuItem(child: Text('Copy')),
-                ShadContextMenuItem(child: Text('Paste')),
-              ],
+    testWidgets(
+      'repositions on second right-click and respects explicit side',
+      (tester) async {
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadContextMenu(
+              trigger: const SizedBox(
+                width: 400,
+                height: 300,
+                child: Center(child: Text('Canvas')),
+              ),
+              content: const ShadContextMenuContent(
+                side: ShadSide.top,
+                width: 160,
+                children: [
+                  ShadContextMenuItem(child: Text('Copy')),
+                  ShadContextMenuItem(child: Text('Paste')),
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      // First right-click opens above click Y because side == ShadSide.top.
-      const firstPos = Offset(300, 300);
-      await tester.tapAt(firstPos, buttons: kSecondaryMouseButton);
-      await tester.pumpAndSettle();
+        // First right-click opens above click Y because side == ShadSide.top.
+        const firstPos = Offset(300, 300);
+        await tester.tapAt(firstPos, buttons: kSecondaryMouseButton);
+        await tester.pumpAndSettle();
 
-      final firstRect = tester.getRect(find.byType(ShadContextMenuContent));
-      expect(firstRect.bottom, lessThanOrEqualTo(firstPos.dy));
+        final firstRect = tester.getRect(find.byType(ShadContextMenuContent));
+        expect(firstRect.bottom, lessThanOrEqualTo(firstPos.dy));
 
-      // Second right-click inside trigger repositions menu without closing.
-      const secondPos = Offset(450, 340);
-      await tester.tapAt(secondPos, buttons: kSecondaryMouseButton);
-      await tester.pumpAndSettle();
+        // Second right-click inside trigger repositions menu without closing.
+        const secondPos = Offset(450, 340);
+        await tester.tapAt(secondPos, buttons: kSecondaryMouseButton);
+        await tester.pumpAndSettle();
 
-      final secondRect = tester.getRect(find.byType(ShadContextMenuContent));
-      expect(secondRect.left, greaterThan(firstRect.left));
-      expect(secondRect.bottom, lessThanOrEqualTo(secondPos.dy));
-    });
+        final secondRect = tester.getRect(find.byType(ShadContextMenuContent));
+        expect(secondRect.left, greaterThan(firstRect.left));
+        expect(secondRect.bottom, lessThanOrEqualTo(secondPos.dy));
+      },
+    );
   });
 }

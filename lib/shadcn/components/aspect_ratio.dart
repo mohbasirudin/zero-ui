@@ -69,23 +69,14 @@ class ShadAspectRatio extends StatelessWidget {
             borderRadius: decoration!.borderRadius ?? borderRadius,
           )
         : (backgroundColor != null || borderRadius != null)
-            ? BoxDecoration(
-                color: backgroundColor,
-                borderRadius: borderRadius,
-              )
-            : null;
+        ? BoxDecoration(color: backgroundColor, borderRadius: borderRadius)
+        : null;
 
     if (effectiveDecoration != null) {
-      content = DecoratedBox(
-        decoration: effectiveDecoration,
-        child: content,
-      );
+      content = DecoratedBox(decoration: effectiveDecoration, child: content);
     }
 
-    Widget result = AspectRatio(
-      aspectRatio: ratio,
-      child: content,
-    );
+    Widget result = AspectRatio(aspectRatio: ratio, child: content);
 
     if (width != null) {
       result = SizedBox(width: width, child: result);
@@ -97,10 +88,7 @@ class ShadAspectRatio extends StatelessWidget {
     }
 
     if (semanticLabel != null) {
-      result = Semantics(
-        label: semanticLabel,
-        child: result,
-      );
+      result = Semantics(label: semanticLabel, child: result);
     }
 
     return result;

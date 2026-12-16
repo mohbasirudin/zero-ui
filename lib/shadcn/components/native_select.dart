@@ -7,10 +7,7 @@ import '../utils/shad_icons.dart';
 import '../utils/shad_portal.dart';
 
 /// Size presets for [ShadNativeSelect], matching shadcn/ui `NativeSelect`.
-enum ShadNativeSelectSize {
-  sm,
-  defaultSize,
-}
+enum ShadNativeSelectSize { sm, defaultSize }
 
 /// Base type for entries accepted by [ShadNativeSelect] (`options`/`children`).
 sealed class ShadNativeSelectEntry<T> {
@@ -57,10 +54,7 @@ class ShadNativeSelectOptGroup<T> extends ShadNativeSelectEntry<T> {
 }
 
 class _FlattenedNativeOption<T> {
-  const _FlattenedNativeOption({
-    required this.option,
-    required this.disabled,
-  });
+  const _FlattenedNativeOption({required this.option, required this.disabled});
 
   final ShadNativeSelectOption<T> option;
   final bool disabled;
@@ -88,9 +82,9 @@ class ShadNativeSelect<T> extends StatefulWidget {
     this.maxMenuHeight = 280.0,
     this.semanticLabel,
   }) : assert(
-          options == null || children == null,
-          'Provide either options or children, not both.',
-        );
+         options == null || children == null,
+         'Provide either options or children, not both.',
+       );
 
   /// Controlled selected value. When non-null, overrides internal state.
   final T? value;
@@ -162,10 +156,7 @@ class _ShadNativeSelectState<T> extends State<ShadNativeSelect<T>> {
       switch (entry) {
         case ShadNativeSelectOption<T>():
           result.add(
-            _FlattenedNativeOption<T>(
-              option: entry,
-              disabled: entry.disabled,
-            ),
+            _FlattenedNativeOption<T>(option: entry, disabled: entry.disabled),
           );
         case ShadNativeSelectOptGroup<T>():
           for (final opt in entry.options) {
@@ -401,8 +392,7 @@ class _ShadNativeSelectState<T> extends State<ShadNativeSelect<T>> {
     final c = theme.colors;
     final isHighlighted = !item.disabled && _highlightedIndex == flatIndex;
 
-    final Color bg =
-        isHighlighted ? c.accent : const Color(0x00000000);
+    final Color bg = isHighlighted ? c.accent : const Color(0x00000000);
     final Color fg = isHighlighted ? c.accentForeground : c.popoverForeground;
 
     Widget row = Container(
@@ -422,21 +412,14 @@ class _ShadNativeSelectState<T> extends State<ShadNativeSelect<T>> {
           Expanded(
             child: Text(
               item.option.label,
-              style: theme.typography.resolve(
-                theme.typography.body,
-                color: fg,
-              ),
+              style: theme.typography.resolve(theme.typography.body, color: fg),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           if (isSelected) ...[
             const SizedBox(width: 8.0),
-            ShadIcon(
-              ShadIconData.check,
-              size: 14.0,
-              color: fg,
-            ),
+            ShadIcon(ShadIconData.check, size: 14.0, color: fg),
           ],
         ],
       ),
@@ -639,11 +622,7 @@ class _ShadNativeSelectState<T> extends State<ShadNativeSelect<T>> {
     );
 
     final textStyle = theme.typography.resolve(
-      TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w400,
-        height: 1.2,
-      ),
+      TextStyle(fontSize: fontSize, fontWeight: FontWeight.w400, height: 1.2),
       color: isShowingPlaceholder ? c.mutedForeground : c.foreground,
     );
 
@@ -654,7 +633,9 @@ class _ShadNativeSelectState<T> extends State<ShadNativeSelect<T>> {
       padding: padding,
       decoration: decoration,
       child: Row(
-        mainAxisSize: widget.width != null ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisSize: widget.width != null
+            ? MainAxisSize.max
+            : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

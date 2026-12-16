@@ -97,11 +97,7 @@ void main() {
         tester,
         Stack(
           children: [
-            const Positioned(
-              top: 8,
-              left: 8,
-              child: Text('Outside Target'),
-            ),
+            const Positioned(top: 8, left: 8, child: Text('Outside Target')),
             Center(
               child: ShadDropdownMenu(
                 onOpenChange: openChanges.add,
@@ -245,9 +241,7 @@ void main() {
                             onSelect: () => emailSelected = true,
                             child: const Text('Email'),
                           ),
-                          const ShadDropdownMenuItem(
-                            child: Text('Message'),
-                          ),
+                          const ShadDropdownMenuItem(child: Text('Message')),
                         ],
                       ),
                     ),
@@ -322,81 +316,82 @@ void main() {
       expect(subItemX, lessThan(triggerX));
     });
 
-    testWidgets('supports keyboard ArrowDown/Up/Right/Left and controlled open', (
-      tester,
-    ) async {
-      var controlledOpen = false;
-      var secondSelected = false;
+    testWidgets(
+      'supports keyboard ArrowDown/Up/Right/Left and controlled open',
+      (tester) async {
+        var controlledOpen = false;
+        var secondSelected = false;
 
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            return Center(
-              child: ShadDropdownMenu(
-                open: controlledOpen,
-                onOpenChange: (next) => setState(() => controlledOpen = next),
-                side: ShadSide.bottom,
-                align: ShadAlign.end,
-                sideOffset: 8.0,
-                trigger: const ShadButton(child: Text('Controlled')),
-                content: ShadDropdownMenuContent(
-                  children: [
-                    ShadDropdownMenuItem(
-                      onSelect: () {},
-                      child: const Text('First'),
-                    ),
-                    ShadDropdownMenuItem(
-                      onSelect: () => secondSelected = true,
-                      child: const Text('Second'),
-                    ),
-                    ShadDropdownMenuSub(
-                      children: const [
-                        ShadDropdownMenuSubTrigger(child: Text('Sub Item')),
-                        ShadDropdownMenuSubContent(
-                          children: [
-                            ShadDropdownMenuItem(child: Text('Nested Child')),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              return Center(
+                child: ShadDropdownMenu(
+                  open: controlledOpen,
+                  onOpenChange: (next) => setState(() => controlledOpen = next),
+                  side: ShadSide.bottom,
+                  align: ShadAlign.end,
+                  sideOffset: 8.0,
+                  trigger: const ShadButton(child: Text('Controlled')),
+                  content: ShadDropdownMenuContent(
+                    children: [
+                      ShadDropdownMenuItem(
+                        onSelect: () {},
+                        child: const Text('First'),
+                      ),
+                      ShadDropdownMenuItem(
+                        onSelect: () => secondSelected = true,
+                        child: const Text('Second'),
+                      ),
+                      ShadDropdownMenuSub(
+                        children: const [
+                          ShadDropdownMenuSubTrigger(child: Text('Sub Item')),
+                          ShadDropdownMenuSubContent(
+                            children: [
+                              ShadDropdownMenuItem(child: Text('Nested Child')),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
-        ),
-      );
+              );
+            },
+          ),
+        );
 
-      await tester.tap(find.text('Controlled'));
-      await tester.pumpAndSettle();
-      expect(controlledOpen, isTrue);
+        await tester.tap(find.text('Controlled'));
+        await tester.pumpAndSettle();
+        expect(controlledOpen, isTrue);
 
-      // ArrowDown focuses First, second ArrowDown focuses Second, third focuses Sub Item.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pump();
+        // ArrowDown focuses First, second ArrowDown focuses Second, third focuses Sub Item.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
 
-      // ArrowRight opens submenu from focused SubTrigger.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
-      expect(find.text('Nested Child'), findsOneWidget);
+        // ArrowRight opens submenu from focused SubTrigger.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(find.text('Nested Child'), findsOneWidget);
 
-      // ArrowLeft closes submenu back to parent trigger.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-      await tester.pumpAndSettle();
-      expect(find.text('Nested Child'), findsNothing);
+        // ArrowLeft closes submenu back to parent trigger.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+        expect(find.text('Nested Child'), findsNothing);
 
-      // ArrowUp moves back to Second; Enter selects it and closes menu.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(secondSelected, isTrue);
-      expect(controlledOpen, isFalse);
-    });
+        // ArrowUp moves back to Second; Enter selects it and closes menu.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(secondSelected, isTrue);
+        expect(controlledOpen, isFalse);
+      },
+    );
   });
 }

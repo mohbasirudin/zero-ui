@@ -22,7 +22,8 @@ List<ShowcaseEntry> buildDataDatesChartsEntries() {
       id: 'carousel',
       title: 'Carousel',
       category: 'Data, Dates & Charts',
-      description: 'Swipeable slide carousel with controller API and prev/next buttons.',
+      description:
+          'Swipeable slide carousel with controller API and prev/next buttons.',
       builder: (_) => SizedBox(
         width: 320,
         child: ShadCarousel(
@@ -45,10 +46,7 @@ List<ShowcaseEntry> buildDataDatesChartsEntries() {
             const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 8,
-              children: [
-                ShadCarouselPrevious(),
-                ShadCarouselNext(),
-              ],
+              children: [ShadCarouselPrevious(), ShadCarouselNext()],
             ),
           ],
         ),
@@ -112,10 +110,7 @@ List<ShowcaseEntry> buildDataDatesChartsEntries() {
         spacing: 12,
         runSpacing: 12,
         children: [
-          ShadDatePicker(
-            placeholder: 'Pick a date',
-            onChanged: (_) {},
-          ),
+          ShadDatePicker(placeholder: 'Pick a date', onChanged: (_) {}),
           ShadDateRangePicker(
             numberOfMonths: 1,
             placeholder: 'Pick date range',
@@ -239,10 +234,7 @@ class _ChartShowcaseState extends State<_ChartShowcase> {
       lightColor: Color(0xFF2563EB),
       darkColor: Color(0xFF60A5FA),
     ),
-    'mobile': ShadChartSeriesConfig(
-      label: 'Mobile',
-      color: Color(0xFF10B981),
-    ),
+    'mobile': ShadChartSeriesConfig(label: 'Mobile', color: Color(0xFF10B981)),
   };
 
   @override
@@ -270,32 +262,32 @@ class _ChartShowcaseState extends State<_ChartShowcase> {
           config: _config,
           child: switch (_chartType) {
             'line' => const ShadLineChart(
-                data: _data,
-                showTooltip: true,
-                showLegend: true,
-              ),
+              data: _data,
+              showTooltip: true,
+              showLegend: true,
+            ),
             'area' => const ShadAreaChart(
-                data: _data,
-                stacked: true,
-                showTooltip: true,
-                showLegend: true,
-              ),
+              data: _data,
+              stacked: true,
+              showTooltip: true,
+              showLegend: true,
+            ),
             'pie' => const ShadPieChart(
-                slices: [
-                  ShadPieChartSlice(key: 'desktop', value: 901),
-                  ShadPieChartSlice(key: 'mobile', value: 590),
-                ],
-                innerRadiusRatio: 0.55,
-                centerTitle: '1,491',
-                centerSubtitle: 'Visitors',
-                showTooltip: true,
-                showLegend: true,
-              ),
+              slices: [
+                ShadPieChartSlice(key: 'desktop', value: 901),
+                ShadPieChartSlice(key: 'mobile', value: 590),
+              ],
+              innerRadiusRatio: 0.55,
+              centerTitle: '1,491',
+              centerSubtitle: 'Visitors',
+              showTooltip: true,
+              showLegend: true,
+            ),
             _ => const ShadBarChart(
-                data: _data,
-                showTooltip: true,
-                showLegend: true,
-              ),
+              data: _data,
+              showTooltip: true,
+              showLegend: true,
+            ),
           },
         ),
       ],

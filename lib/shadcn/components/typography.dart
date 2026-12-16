@@ -159,7 +159,8 @@ class ShadH2 extends StatelessWidget {
         .resolve(theme.typography.h2, color: theme.colors.foreground)
         .merge(style);
     final effectivePadding =
-        padding ?? (showBorder ? const EdgeInsets.only(bottom: 8.0) : EdgeInsets.zero);
+        padding ??
+        (showBorder ? const EdgeInsets.only(bottom: 8.0) : EdgeInsets.zero);
 
     return Semantics(
       header: true,
@@ -365,8 +366,8 @@ class ShadBlockquote extends StatelessWidget {
     this.borderWidth = 2.0,
     this.padding = const EdgeInsetsDirectional.only(start: 24.0),
     this.semanticsLabel,
-  })  : textSpan = null,
-        child = null;
+  }) : textSpan = null,
+       child = null;
 
   const ShadBlockquote.rich(
     InlineSpan this.textSpan, {
@@ -377,8 +378,8 @@ class ShadBlockquote extends StatelessWidget {
     this.borderWidth = 2.0,
     this.padding = const EdgeInsetsDirectional.only(start: 24.0),
     this.semanticsLabel,
-  })  : data = null,
-        child = null;
+  }) : data = null,
+       child = null;
 
   const ShadBlockquote.child({
     super.key,
@@ -389,8 +390,8 @@ class ShadBlockquote extends StatelessWidget {
     this.borderWidth = 2.0,
     this.padding = const EdgeInsetsDirectional.only(start: 24.0),
     this.semanticsLabel,
-  })  : data = null,
-        textSpan = null;
+  }) : data = null,
+       textSpan = null;
 
   final String? data;
   final InlineSpan? textSpan;
@@ -432,10 +433,7 @@ class ShadBlockquote extends StatelessWidget {
           ),
         ),
       ),
-      child: Padding(
-        padding: padding,
-        child: content,
-      ),
+      child: Padding(padding: padding, child: content),
     );
   }
 }
@@ -518,8 +516,7 @@ class ShadList extends StatelessWidget {
         .merge(style);
     final effectiveMarkerColor =
         markerColor ?? resolved.color ?? theme.colors.foreground;
-    final lineHeight =
-        (resolved.fontSize ?? 16.0) * (resolved.height ?? 1.5);
+    final lineHeight = (resolved.fontSize ?? 16.0) * (resolved.height ?? 1.5);
     final effectivePadding =
         padding ?? EdgeInsetsDirectional.only(start: indent);
 
@@ -571,14 +568,14 @@ class ShadList extends StatelessWidget {
     }
 
     const bulletSize = 5.0;
-    final topOffset = ((lineHeight - bulletSize) / 2).clamp(0.0, double.infinity);
+    final topOffset = ((lineHeight - bulletSize) / 2).clamp(
+      0.0,
+      double.infinity,
+    );
     return Padding(
       padding: EdgeInsets.only(top: topOffset),
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         child: const SizedBox(width: bulletSize, height: bulletSize),
       ),
     );
@@ -619,7 +616,8 @@ class ShadInlineCode extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final baseCodeStyle = theme.typography.inlineCode.copyWith(
-      fontFamily: theme.typography.inlineCode.fontFamily ??
+      fontFamily:
+          theme.typography.inlineCode.fontFamily ??
           theme.typography.monoFontFamily,
       color: theme.colors.foreground,
     );
@@ -1011,8 +1009,9 @@ class ShadTypographyTable extends StatelessWidget {
     final table = Table(
       border: TableBorder.all(color: effectiveBorderColor),
       columnWidths: columnWidths,
-      defaultColumnWidth:
-          scrollable ? const IntrinsicColumnWidth() : defaultColumnWidth,
+      defaultColumnWidth: scrollable
+          ? const IntrinsicColumnWidth()
+          : defaultColumnWidth,
       defaultVerticalAlignment: defaultVerticalAlignment,
       children: tableRows,
     );

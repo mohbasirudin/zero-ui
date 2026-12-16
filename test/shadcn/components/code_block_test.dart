@@ -12,8 +12,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadCodeBlock', () {
-    testWidgets('renders header, title, actions, content, and footer',
-        (tester) async {
+    testWidgets('renders header, title, actions, content, and footer', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -28,16 +29,12 @@ void main() {
                       text: 'Terminal',
                     ),
                     ShadCodeBlockActions(
-                      children: [
-                        ShadCodeBlockCopyButton(value: 'echo hi'),
-                      ],
+                      children: [ShadCodeBlockCopyButton(value: 'echo hi')],
                     ),
                   ],
                 ),
                 ShadCodeBlockContent(code: 'echo hi\nhi'),
-                ShadCodeBlockFooter(
-                  child: Text('Show more'),
-                ),
+                ShadCodeBlockFooter(child: Text('Show more')),
               ],
             ),
           ),
@@ -89,15 +86,16 @@ void main() {
       );
     });
 
-    testWidgets('copy button writes to clipboard and shows check feedback',
-        (tester) async {
+    testWidgets('copy button writes to clipboard and shows check feedback', (
+      tester,
+    ) async {
       String? copiedText;
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
         (call) async {
           if (call.method == 'Clipboard.setData') {
-            copiedText = (call.arguments as Map<dynamic, dynamic>)['text']
-                as String?;
+            copiedText =
+                (call.arguments as Map<dynamic, dynamic>)['text'] as String?;
           }
           return null;
         },
@@ -155,70 +153,75 @@ void main() {
       );
     });
 
-    testWidgets('floating actions stay hidden until hover or focus when no header',
-        (tester) async {
-      final copyFocusNode = FocusNode();
-      addTearDown(copyFocusNode.dispose);
+    testWidgets(
+      'floating actions stay hidden until hover or focus when no header',
+      (tester) async {
+        final copyFocusNode = FocusNode();
+        addTearDown(copyFocusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: SizedBox(
-            width: 360,
-            child: ShadCodeBlock(
-              children: [
-                ShadCodeBlockActions(
-                  children: [
-                    ShadCodeBlockCopyButton(
-                      value: 'npm test',
-                      focusNode: copyFocusNode,
-                    ),
-                  ],
-                ),
-                const ShadCodeBlockContent(code: 'npm test'),
-              ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: SizedBox(
+              width: 360,
+              child: ShadCodeBlock(
+                children: [
+                  ShadCodeBlockActions(
+                    children: [
+                      ShadCodeBlockCopyButton(
+                        value: 'npm test',
+                        focusNode: copyFocusNode,
+                      ),
+                    ],
+                  ),
+                  const ShadCodeBlockContent(code: 'npm test'),
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      // Initially hidden
-      expect(
-        tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
-        0.0,
-      );
+        // Initially hidden
+        expect(
+          tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
+          0.0,
+        );
 
-      // Hover reveals floating actions
-      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await gesture.addPointer(location: Offset.zero);
-      addTearDown(gesture.removePointer);
-      await gesture.moveTo(tester.getCenter(find.byType(ShadCodeBlock)));
-      await tester.pumpAndSettle();
+        // Hover reveals floating actions
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
+        await gesture.addPointer(location: Offset.zero);
+        addTearDown(gesture.removePointer);
+        await gesture.moveTo(tester.getCenter(find.byType(ShadCodeBlock)));
+        await tester.pumpAndSettle();
 
-      expect(
-        tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
-        1.0,
-      );
+        expect(
+          tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
+          1.0,
+        );
 
-      // Move pointer away -> hidden again
-      await gesture.moveTo(const Offset(1, 1));
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
-        0.0,
-      );
+        // Move pointer away -> hidden again
+        await gesture.moveTo(const Offset(1, 1));
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
+          0.0,
+        );
 
-      // Focus inside reveals floating actions for keyboard users
-      copyFocusNode.requestFocus();
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
-        1.0,
-      );
-    });
+        // Focus inside reveals floating actions for keyboard users
+        copyFocusNode.requestFocus();
+        await tester.pumpAndSettle();
+        expect(
+          tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
+          1.0,
+        );
+      },
+    );
 
-    testWidgets('lineNumbers, startLine, highlighted, and diff line variants',
-        (tester) async {
+    testWidgets('lineNumbers, startLine, highlighted, and diff line variants', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -258,12 +261,15 @@ void main() {
       expect(find.text('return a + b;'), findsOneWidget);
     });
 
-    testWidgets('supports wrap, maxHeight scrolling, and ShadScrollFade',
-        (tester) async {
+    testWidgets('supports wrap, maxHeight scrolling, and ShadScrollFade', (
+      tester,
+    ) async {
       final verticalController = ScrollController();
       addTearDown(verticalController.dispose);
-      final logs = List.generate(30, (i) => 'Log line ${i + 1}: GET /api 200')
-          .join('\n');
+      final logs = List.generate(
+        30,
+        (i) => 'Log line ${i + 1}: GET /api 200',
+      ).join('\n');
 
       await pumpShadApp(
         tester,
@@ -291,8 +297,9 @@ void main() {
       expect(verticalController.offset, 80.0);
     });
 
-    testWidgets('code content is always LTR even inside RTL directionality',
-        (tester) async {
+    testWidgets('code content is always LTR even inside RTL directionality', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -331,45 +338,48 @@ void main() {
       expect(lineNumRect.left, lessThan(codeRect.left));
     });
 
-    test('shadHighlightCode highlights Dart/TS, JSON, ANSI, and unknown text',
-        () {
-      const theme = ShadThemeData.light();
+    test(
+      'shadHighlightCode highlights Dart/TS, JSON, ANSI, and unknown text',
+      () {
+        const theme = ShadThemeData.light();
 
-      final dartSpans = shadHighlightCode(
-        'final count = 42;\n// comment\n',
-        language: 'dart',
-        theme: theme,
-      );
-      expect(dartSpans.length, 2); // trailing newline ignored
-      expect((dartSpans[0] as TextSpan).toPlainText(), 'final count = 42;');
-      expect((dartSpans[0] as TextSpan).children, isNotEmpty);
+        final dartSpans = shadHighlightCode(
+          'final count = 42;\n// comment\n',
+          language: 'dart',
+          theme: theme,
+        );
+        expect(dartSpans.length, 2); // trailing newline ignored
+        expect((dartSpans[0] as TextSpan).toPlainText(), 'final count = 42;');
+        expect((dartSpans[0] as TextSpan).children, isNotEmpty);
 
-      final jsonSpans = shadHighlightCode(
-        '{"ok": true, "n": 3}',
-        language: 'json',
-        theme: theme,
-      );
-      expect(jsonSpans.length, 1);
-      expect((jsonSpans[0] as TextSpan).children!.length, greaterThan(3));
+        final jsonSpans = shadHighlightCode(
+          '{"ok": true, "n": 3}',
+          language: 'json',
+          theme: theme,
+        );
+        expect(jsonSpans.length, 1);
+        expect((jsonSpans[0] as TextSpan).children!.length, greaterThan(3));
 
-      final ansiSpans = shadHighlightCode(
-        '\x1b[32mPASS\x1b[39m ok\n\x1b[31mFAIL\x1b[39m',
-        language: 'ansi',
-        theme: theme,
-      );
-      expect(ansiSpans.length, 2);
-      expect((ansiSpans[0] as TextSpan).toPlainText(), 'PASS ok');
-      expect((ansiSpans[1] as TextSpan).toPlainText(), 'FAIL');
-      final firstToken = (ansiSpans[0] as TextSpan).children!.first as TextSpan;
-      expect(firstToken.style?.color, theme.colors.success);
+        final ansiSpans = shadHighlightCode(
+          '\x1b[32mPASS\x1b[39m ok\n\x1b[31mFAIL\x1b[39m',
+          language: 'ansi',
+          theme: theme,
+        );
+        expect(ansiSpans.length, 2);
+        expect((ansiSpans[0] as TextSpan).toPlainText(), 'PASS ok');
+        expect((ansiSpans[1] as TextSpan).toPlainText(), 'FAIL');
+        final firstToken =
+            (ansiSpans[0] as TextSpan).children!.first as TextSpan;
+        expect(firstToken.style?.color, theme.colors.success);
 
-      final plainSpans = shadHighlightCode(
-        'plain line',
-        language: 'unknown-lang',
-        theme: theme,
-      );
-      expect(plainSpans.length, 1);
-      expect((plainSpans[0] as TextSpan).text, 'plain line');
-    });
+        final plainSpans = shadHighlightCode(
+          'plain line',
+          language: 'unknown-lang',
+          theme: theme,
+        );
+        expect(plainSpans.length, 1);
+        expect((plainSpans[0] as TextSpan).text, 'plain line');
+      },
+    );
   });
 }

@@ -9,12 +9,7 @@ import '../utils/shad_icons.dart';
 import 'button.dart';
 
 /// Screen edge from which a [ShadSheet] slides into view.
-enum ShadSheetSide {
-  top,
-  right,
-  bottom,
-  left,
-}
+enum ShadSheetSide { top, right, bottom, left }
 
 /// Controller interface exposed via [ShadSheet.of] / [ShadSheet.maybeOf].
 class ShadSheetScope extends InheritedWidget {
@@ -104,8 +99,9 @@ Future<T?> showShadSheet<T>({
       }
 
       final built = builder(dialogContext);
-      final resolvedSide =
-          built is ShadSheetContent ? (built.side ?? side) : side;
+      final resolvedSide = built is ShadSheetContent
+          ? (built.side ?? side)
+          : side;
       final curved = CurvedAnimation(
         parent: animation,
         curve: Curves.easeOutCubic,
@@ -123,11 +119,7 @@ Future<T?> showShadSheet<T>({
           ).animate(curved),
           child: FocusScope(
             autofocus: true,
-            child: Focus(
-              autofocus: true,
-              canRequestFocus: true,
-              child: built,
-            ),
+            child: Focus(autofocus: true, canRequestFocus: true, child: built),
           ),
         ),
       );
@@ -405,10 +397,7 @@ class _ShadSheetState extends State<ShadSheet>
             close: _handleClose,
             side: effectiveSide,
             child: Positioned.fill(
-              child: IgnorePointer(
-                ignoring: !_isOpen,
-                child: modalLayer,
-              ),
+              child: IgnorePointer(ignoring: !_isOpen, child: modalLayer),
             ),
           );
         },
@@ -427,9 +416,9 @@ class ShadSheetTrigger extends StatelessWidget {
     this.enabled = true,
     this.onTap,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback open)? builder;
@@ -511,7 +500,8 @@ class ShadSheetContent extends StatelessWidget {
     final colors = theme.colors;
     final scope = ShadSheetScope.maybeOf(context);
     final resolvedSide = side ?? scope?.side ?? ShadSheetSide.right;
-    final isHorizontal = resolvedSide == ShadSheetSide.left ||
+    final isHorizontal =
+        resolvedSide == ShadSheetSide.left ||
         resolvedSide == ShadSheetSide.right;
     final viewport = MediaQuery.maybeSizeOf(context) ?? const Size(800, 600);
 
@@ -526,12 +516,7 @@ class ShadSheetContent extends StatelessWidget {
       ShadSheetSide.bottom => Border(top: edgeBorder),
     };
 
-    final items = <Widget>[
-      ?header,
-      ?child,
-      ...?children,
-      ?footer,
-    ];
+    final items = <Widget>[?header, ?child, ...?children, ?footer];
 
     final hasFlexChild = items.any((w) => w is Flexible);
     final columnChildren = <Widget>[];
@@ -585,7 +570,8 @@ class ShadSheetContent extends StatelessWidget {
     if (isHorizontal) {
       final defaultW = math.min(viewport.width * 0.75, 384.0);
       final resolvedW =
-          width ?? (maxWidth != null ? math.min(defaultW, maxWidth!) : defaultW);
+          width ??
+          (maxWidth != null ? math.min(defaultW, maxWidth!) : defaultW);
       constraints = BoxConstraints(
         minWidth: resolvedW,
         maxWidth: maxWidth ?? resolvedW,
@@ -656,11 +642,7 @@ class ShadSheetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[
-      ?title,
-      ?description,
-      ...?children,
-    ];
+    final items = <Widget>[?title, ?description, ...?children];
     final spaced = <Widget>[];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) spaced.add(SizedBox(height: gap));
@@ -734,10 +716,7 @@ class ShadSheetDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return DefaultTextStyle.merge(
@@ -797,10 +776,7 @@ class ShadSheetFooter extends StatelessWidget {
       body = child ?? const SizedBox.shrink();
     }
 
-    return Padding(
-      padding: padding,
-      child: body,
-    );
+    return Padding(padding: padding, child: body);
   }
 }
 
@@ -815,9 +791,9 @@ class ShadSheetClose extends StatelessWidget {
     this.result,
     this.enabled = true,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback close)? builder;

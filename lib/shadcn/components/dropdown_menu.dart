@@ -13,10 +13,7 @@ import 'separator.dart';
 export '../utils/shad_portal.dart' show ShadAlign, ShadSide;
 
 /// Visual style variants for [ShadDropdownMenuItem].
-enum ShadDropdownMenuItemVariant {
-  defaultVariant,
-  destructive,
-}
+enum ShadDropdownMenuItemVariant { defaultVariant, destructive }
 
 /// Controller scope exposed via [ShadDropdownMenu.of] /
 /// [ShadDropdownMenu.maybeOf] for inspecting or controlling a dropdown menu.
@@ -54,10 +51,7 @@ class ShadDropdownMenuScope extends InheritedWidget {
 }
 
 class _DropdownMenuFocusEntry {
-  _DropdownMenuFocusEntry({
-    required this.focusNode,
-    required this.isDisabled,
-  });
+  _DropdownMenuFocusEntry({required this.focusNode, required this.isDisabled});
 
   FocusNode focusNode;
   bool isDisabled;
@@ -96,10 +90,7 @@ class _DropdownMenuListScope extends InheritedWidget {
 }
 
 class _DropdownMenuListHost extends StatefulWidget {
-  const _DropdownMenuListHost({
-    required this.child,
-    this.onCloseSubmenu,
-  });
+  const _DropdownMenuListHost({required this.child, this.onCloseSubmenu});
 
   final Widget child;
   final VoidCallback? onCloseSubmenu;
@@ -485,8 +476,9 @@ class _ShadDropdownMenuState extends State<ShadDropdownMenu> {
   Widget build(BuildContext context) {
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
-    final contentConfig =
-        contentWidget is ShadDropdownMenuContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadDropdownMenuContent
+        ? contentWidget
+        : null;
 
     final effectiveSide = contentConfig?.side ?? widget.side;
     final effectiveAlign = contentConfig?.align ?? widget.align;
@@ -518,10 +510,7 @@ class _ShadDropdownMenuState extends State<ShadDropdownMenu> {
           ),
         );
         if (effectiveDir != null) {
-          overlay = Directionality(
-            textDirection: effectiveDir,
-            child: overlay,
-          );
+          overlay = Directionality(textDirection: effectiveDir, child: overlay);
         }
         return overlay;
       },
@@ -556,9 +545,9 @@ class ShadDropdownMenuTrigger extends StatelessWidget {
     this.enabled = true,
     this.onTap,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback toggle)? builder;
@@ -646,10 +635,7 @@ class ShadDropdownMenuTrigger extends StatelessWidget {
 /// Rendering into the root overlay is handled automatically by
 /// [ShadDropdownMenu] and [ShadDropdownMenuSub] via [ShadPortal].
 class ShadDropdownMenuPortal extends StatelessWidget {
-  const ShadDropdownMenuPortal({
-    super.key,
-    required this.child,
-  });
+  const ShadDropdownMenuPortal({super.key, required this.child});
 
   final Widget child;
 
@@ -680,9 +666,9 @@ class ShadDropdownMenuContent extends StatelessWidget {
     this.textDirection,
     this.semanticLabel = 'Menu',
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -743,7 +729,8 @@ Widget _buildDropdownMenuSurface(
   final colors = theme.colors;
   final effectiveRadius = borderRadius ?? theme.radii.borderRadiusMd;
 
-  Widget body = child ??
+  Widget body =
+      child ??
       Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -783,20 +770,13 @@ Widget _buildDropdownMenuSurface(
     ),
   );
 
-  surface = ConstrainedBox(
-    constraints: constraints,
-    child: surface,
-  );
+  surface = ConstrainedBox(constraints: constraints, child: surface);
 
   if (textDirection != null) {
     surface = Directionality(textDirection: textDirection, child: surface);
   }
 
-  return Semantics(
-    container: true,
-    label: semanticLabel,
-    child: surface,
-  );
+  return Semantics(container: true, label: semanticLabel, child: surface);
 }
 
 /// Groups related menu items together, matching shadcn/ui `DropdownMenuGroup`.
@@ -807,9 +787,9 @@ class ShadDropdownMenuGroup extends StatelessWidget {
     this.children,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -817,18 +797,15 @@ class ShadDropdownMenuGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = child ??
+    final content =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children!,
         );
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }
 
@@ -867,10 +844,7 @@ class ShadDropdownMenuLabel extends StatelessWidget {
         top: 6.0,
         bottom: 6.0,
       ),
-      child: DefaultTextStyle.merge(
-        style: resolvedStyle,
-        child: child,
-      ),
+      child: DefaultTextStyle.merge(style: resolvedStyle, child: child),
     );
   }
 }
@@ -894,9 +868,9 @@ class ShadDropdownMenuItem extends StatefulWidget {
     this.autofocus = false,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -1092,7 +1066,8 @@ class _ShadDropdownMenuItemState extends State<ShadDropdownMenuItem> {
         semanticButton: true,
         builder: (context, state) {
           final highlighted =
-              !widget.disabled && (state.hovered || state.focused || state.pressed);
+              !widget.disabled &&
+              (state.hovered || state.focused || state.pressed);
           final Color bgColor;
           final Color fgColor;
           final Color iconColor;
@@ -1105,10 +1080,12 @@ class _ShadDropdownMenuItemState extends State<ShadDropdownMenuItem> {
             iconColor = colors.destructive;
           } else {
             bgColor = highlighted ? colors.accent : const Color(0x00000000);
-            fgColor =
-                highlighted ? colors.accentForeground : colors.popoverForeground;
-            iconColor =
-                highlighted ? colors.accentForeground : colors.mutedForeground;
+            fgColor = highlighted
+                ? colors.accentForeground
+                : colors.popoverForeground;
+            iconColor = highlighted
+                ? colors.accentForeground
+                : colors.mutedForeground;
           }
 
           Widget row = Container(
@@ -1279,10 +1256,12 @@ class _ShadDropdownMenuCheckboxItemState
         semanticChecked: checked,
         builder: (context, state) {
           final highlighted =
-              !widget.disabled && (state.hovered || state.focused || state.pressed);
+              !widget.disabled &&
+              (state.hovered || state.focused || state.pressed);
           final bgColor = highlighted ? colors.accent : const Color(0x00000000);
-          final fgColor =
-              highlighted ? colors.accentForeground : colors.popoverForeground;
+          final fgColor = highlighted
+              ? colors.accentForeground
+              : colors.popoverForeground;
 
           Widget row = Container(
             padding: const EdgeInsetsDirectional.only(
@@ -1361,9 +1340,9 @@ class ShadDropdownMenuRadioGroup<T> extends StatefulWidget {
     this.child,
     this.children,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final T? value;
   final T? defaultValue;
@@ -1410,7 +1389,8 @@ class _ShadDropdownMenuRadioGroupState<T>
 
   @override
   Widget build(BuildContext context) {
-    final content = widget.child ??
+    final content =
+        widget.child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1538,7 +1518,8 @@ class _ShadDropdownMenuRadioItemState<T>
     final theme = ShadTheme.of(context);
     final colors = theme.colors;
     final radioScope = _DropdownMenuRadioScope.maybeOf(context);
-    final isSelected = radioScope != null && radioScope.groupValue == widget.value;
+    final isSelected =
+        radioScope != null && radioScope.groupValue == widget.value;
 
     return Semantics(
       inMutuallyExclusiveGroup: true,
@@ -1560,12 +1541,15 @@ class _ShadDropdownMenuRadioItemState<T>
               : SystemMouseCursors.click,
           semanticLabel: widget.semanticLabel,
           builder: (context, state) {
-            final highlighted = !widget.disabled &&
+            final highlighted =
+                !widget.disabled &&
                 (state.hovered || state.focused || state.pressed);
-            final bgColor =
-                highlighted ? colors.accent : const Color(0x00000000);
-            final fgColor =
-                highlighted ? colors.accentForeground : colors.popoverForeground;
+            final bgColor = highlighted
+                ? colors.accent
+                : const Color(0x00000000);
+            final fgColor = highlighted
+                ? colors.accentForeground
+                : colors.popoverForeground;
 
             Widget row = Container(
               padding: const EdgeInsetsDirectional.only(
@@ -1657,15 +1641,11 @@ class ShadDropdownMenuSeparator extends StatelessWidget {
 /// Keyboard shortcut hint rendered at the trailing edge of a menu item,
 /// matching shadcn/ui `DropdownMenuShortcut`.
 class ShadDropdownMenuShortcut extends StatelessWidget {
-  const ShadDropdownMenuShortcut({
-    super.key,
-    this.text,
-    this.child,
-    this.style,
-  }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+  const ShadDropdownMenuShortcut({super.key, this.text, this.child, this.style})
+    : assert(
+        (text != null) != (child != null),
+        'Provide either text or child, but not both.',
+      );
 
   final String? text;
   final Widget? child;
@@ -1676,11 +1656,7 @@ class ShadDropdownMenuShortcut extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final resolvedStyle = theme.typography
         .resolve(
-          const TextStyle(
-            fontSize: 12.0,
-            letterSpacing: 1.2,
-            height: 1.33,
-          ),
+          const TextStyle(fontSize: 12.0, letterSpacing: 1.2, height: 1.33),
           color: theme.colors.mutedForeground,
         )
         .merge(style);
@@ -1844,10 +1820,12 @@ class _ShadDropdownMenuSubState extends State<ShadDropdownMenuSub> {
     final rootScope = ShadDropdownMenuScope.maybeOf(context);
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
-    final contentConfig =
-        contentWidget is ShadDropdownMenuSubContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadDropdownMenuSubContent
+        ? contentWidget
+        : null;
 
-    final effectiveSide = widget.side ??
+    final effectiveSide =
+        widget.side ??
         contentConfig?.side ??
         (isRtl ? ShadSide.left : ShadSide.right);
     final effectiveAlign = contentConfig?.align ?? widget.align;
@@ -1897,10 +1875,7 @@ class _ShadDropdownMenuSubState extends State<ShadDropdownMenuSub> {
               close: rootScope.close,
               toggle: rootScope.toggle,
               groupId: rootScope.groupId,
-              child: TapRegion(
-                groupId: rootScope.groupId,
-                child: overlay,
-              ),
+              child: TapRegion(groupId: rootScope.groupId, child: overlay),
             );
           }
 
@@ -2047,11 +2022,12 @@ class _ShadDropdownMenuSubTriggerState
         semanticLabel: widget.semanticLabel,
         semanticButton: true,
         builder: (context, state) {
-          final highlighted = !widget.disabled &&
-              (state.hovered || state.focused || isSubOpen);
+          final highlighted =
+              !widget.disabled && (state.hovered || state.focused || isSubOpen);
           final bgColor = highlighted ? colors.accent : const Color(0x00000000);
-          final fgColor =
-              highlighted ? colors.accentForeground : colors.popoverForeground;
+          final fgColor = highlighted
+              ? colors.accentForeground
+              : colors.popoverForeground;
 
           Widget row = Container(
             padding: EdgeInsetsDirectional.only(
@@ -2127,9 +2103,9 @@ class ShadDropdownMenuSubContent extends StatelessWidget {
     this.textDirection,
     this.semanticLabel = 'Submenu',
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;

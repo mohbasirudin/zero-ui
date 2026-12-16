@@ -30,13 +30,12 @@ enum ShadButtonSize {
 
   /// Returns `true` for square icon-only button sizes.
   bool get isIcon => switch (this) {
-        ShadButtonSize.icon ||
-        ShadButtonSize.iconXs ||
-        ShadButtonSize.iconSm ||
-        ShadButtonSize.iconLg =>
-          true,
-        _ => false,
-      };
+    ShadButtonSize.icon ||
+    ShadButtonSize.iconXs ||
+    ShadButtonSize.iconSm ||
+    ShadButtonSize.iconLg => true,
+    _ => false,
+  };
 }
 
 /// Resolved visual tokens for a button state, equivalent to shadcn/ui's
@@ -98,30 +97,31 @@ ShadButtonStyle shadButtonStyle(
       bg = interactive && pressed
           ? c.primary.withValues(alpha: 0.8)
           : interactive && hovered
-              ? c.primary.withValues(alpha: 0.9)
-              : c.primary;
+          ? c.primary.withValues(alpha: 0.9)
+          : c.primary;
       fg = c.primaryForeground;
       resolvedBorder = null;
       baseShadows = theme.shadows.xs;
     case ShadButtonVariant.destructive:
-      final baseDestructive =
-          isDark ? c.destructive.withValues(alpha: 0.85) : c.destructive;
+      final baseDestructive = isDark
+          ? c.destructive.withValues(alpha: 0.85)
+          : c.destructive;
       bg = interactive && pressed
           ? baseDestructive.withValues(alpha: 0.75)
           : interactive && hovered
-              ? baseDestructive.withValues(alpha: 0.9)
-              : baseDestructive;
+          ? baseDestructive.withValues(alpha: 0.9)
+          : baseDestructive;
       fg = c.destructiveForeground;
       resolvedBorder = null;
       baseShadows = theme.shadows.xs;
     case ShadButtonVariant.outline:
       bg = interactive && pressed
           ? (isDark
-              ? c.input.withValues(alpha: 0.65)
-              : c.accent.withValues(alpha: 0.8))
+                ? c.input.withValues(alpha: 0.65)
+                : c.accent.withValues(alpha: 0.8))
           : interactive && hovered
-              ? (isDark ? c.input.withValues(alpha: 0.5) : c.accent)
-              : (isDark ? c.input.withValues(alpha: 0.3) : c.background);
+          ? (isDark ? c.input.withValues(alpha: 0.5) : c.accent)
+          : (isDark ? c.input.withValues(alpha: 0.3) : c.background);
       fg = interactive && (hovered || pressed)
           ? c.accentForeground
           : c.foreground;
@@ -134,8 +134,8 @@ ShadButtonStyle shadButtonStyle(
       bg = interactive && pressed
           ? c.secondary.withValues(alpha: 0.7)
           : interactive && hovered
-              ? c.secondary.withValues(alpha: 0.8)
-              : c.secondary;
+          ? c.secondary.withValues(alpha: 0.8)
+          : c.secondary;
       fg = c.secondaryForeground;
       resolvedBorder = null;
       baseShadows = null;
@@ -143,8 +143,8 @@ ShadButtonStyle shadButtonStyle(
       bg = interactive && pressed
           ? c.accent.withValues(alpha: 0.8)
           : interactive && hovered
-              ? (isDark ? c.accent.withValues(alpha: 0.5) : c.accent)
-              : const Color(0x00000000);
+          ? (isDark ? c.accent.withValues(alpha: 0.5) : c.accent)
+          : const Color(0x00000000);
       fg = interactive && (hovered || pressed)
           ? c.accentForeground
           : c.foreground;
@@ -159,7 +159,8 @@ ShadButtonStyle shadButtonStyle(
 
   final effectiveBg = backgroundColor ?? bg;
   final effectiveFg = foregroundColor ?? fg;
-  final effectiveBorder = border ??
+  final effectiveBorder =
+      border ??
       (borderColor != null
           ? Border.all(color: borderColor, width: 1.0)
           : resolvedBorder);
@@ -261,16 +262,13 @@ ShadButtonStyle shadButtonStyle(
 
   final textStyle = theme.typography
       .resolve(
-        TextStyle(
-          fontSize: fontSize,
-          fontWeight: FontWeight.w500,
-          height: 1.2,
-        ),
+        TextStyle(fontSize: fontSize, fontWeight: FontWeight.w500, height: 1.2),
         color: effectiveFg,
       )
       .copyWith(
-        decoration:
-            isLinkUnderline ? TextDecoration.underline : TextDecoration.none,
+        decoration: isLinkUnderline
+            ? TextDecoration.underline
+            : TextDecoration.none,
         decorationColor: effectiveFg,
       );
 
@@ -467,7 +465,8 @@ class ShadButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final groupScope = ShadButtonGroupScope.maybeOf(context);
-    final effectiveRadius = borderRadius ??
+    final effectiveRadius =
+        borderRadius ??
         (rounded ? theme.radii.borderRadiusFull : groupScope?.borderRadius);
 
     Widget result = ShadInteractive(
@@ -499,7 +498,8 @@ class ShadButton extends StatelessWidget {
           padding: padding,
         );
 
-        final spinner = loadingIndicator ??
+        final spinner =
+            loadingIndicator ??
             _ShadButtonSpinner(
               size: style.iconSize,
               color: style.foregroundColor,
@@ -582,10 +582,7 @@ class ShadButton extends StatelessWidget {
 }
 
 class _ShadButtonSpinner extends StatefulWidget {
-  const _ShadButtonSpinner({
-    required this.size,
-    required this.color,
-  });
+  const _ShadButtonSpinner({required this.size, required this.color});
 
   final double size;
   final Color color;

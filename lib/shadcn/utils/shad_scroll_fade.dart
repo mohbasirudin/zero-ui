@@ -106,10 +106,10 @@ class _ShadScrollFadeState extends State<ShadScrollFade> {
             final defaultSize = math.min(extent * 0.12, 40.0);
             final sPx =
                 (widget.startFadeSize ?? widget.fadeSize ?? defaultSize) *
-                    startFactor;
+                startFactor;
             final ePx =
                 (widget.endFadeSize ?? widget.fadeSize ?? defaultSize) *
-                    endFactor;
+                endFactor;
             final sStop = (sPx / extent).clamp(0.0, 0.45);
             final eStop = (1.0 - (ePx / extent)).clamp(0.55, 1.0);
 

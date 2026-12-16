@@ -7,48 +7,51 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadTextarea', () {
-    testWidgets('renders placeholder in light and dark themes and hides on input',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
-        String? lastValue;
-        await pumpShadApp(
-          tester,
-          Center(
-            child: SizedBox(
-              width: 320,
-              child: ShadTextarea(
-                placeholder: 'Type your message here.',
-                onChanged: (v) => lastValue = v,
+    testWidgets(
+      'renders placeholder in light and dark themes and hides on input',
+      (tester) async {
+        for (final theme in const [
+          ShadThemeData.light(),
+          ShadThemeData.dark(),
+        ]) {
+          String? lastValue;
+          await pumpShadApp(
+            tester,
+            Center(
+              child: SizedBox(
+                width: 320,
+                child: ShadTextarea(
+                  placeholder: 'Type your message here.',
+                  onChanged: (v) => lastValue = v,
+                ),
               ),
             ),
-          ),
-          theme: theme,
-        );
+            theme: theme,
+          );
 
-        expect(find.text('Type your message here.'), findsOneWidget);
+          expect(find.text('Type your message here.'), findsOneWidget);
 
-        await tester.enterText(
-          find.byType(ShadTextarea),
-          'Line 1\nLine 2\nLine 3',
-        );
-        await tester.pump();
+          await tester.enterText(
+            find.byType(ShadTextarea),
+            'Line 1\nLine 2\nLine 3',
+          );
+          await tester.pump();
 
-        expect(lastValue, 'Line 1\nLine 2\nLine 3');
-        expect(find.text('Type your message here.'), findsNothing);
+          expect(lastValue, 'Line 1\nLine 2\nLine 3');
+          expect(find.text('Type your message here.'), findsNothing);
 
-        await tester.enterText(find.byType(ShadTextarea), '');
-        await tester.pump();
+          await tester.enterText(find.byType(ShadTextarea), '');
+          await tester.pump();
 
-        expect(lastValue, '');
-        expect(find.text('Type your message here.'), findsOneWidget);
-      }
-    });
+          expect(lastValue, '');
+          expect(find.text('Type your message here.'), findsOneWidget);
+        }
+      },
+    );
 
-    testWidgets('supports initialValue and external controller',
-        (tester) async {
+    testWidgets('supports initialValue and external controller', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -92,8 +95,9 @@ void main() {
       expect(find.text('Placeholder'), findsOneWidget);
     });
 
-    testWidgets('enforces maxLength and safely clamps minLines <= maxLines',
-        (tester) async {
+    testWidgets('enforces maxLength and safely clamps minLines <= maxLines', (
+      tester,
+    ) async {
       String? lastValue;
       await pumpShadApp(
         tester,
@@ -176,85 +180,81 @@ void main() {
     });
 
     testWidgets(
-        'renders focus ring, invalid destructive border & ring, and borderless mode',
-        (tester) async {
-      const theme = ShadThemeData.light();
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+      'renders focus ring, invalid destructive border & ring, and borderless mode',
+      (tester) async {
+        const theme = ShadThemeData.light();
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Column(
-          children: [
-            ShadTextarea(
-              key: const ValueKey('focused'),
-              focusNode: focusNode,
-              padding: const EdgeInsets.all(16),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            const ShadTextarea(
-              key: ValueKey('invalid'),
-              invalid: true,
-            ),
-            const ShadTextarea(
-              key: ValueKey('borderless'),
-              borderless: true,
-            ),
-          ],
-        ),
-        theme: theme,
-      );
+        await pumpShadApp(
+          tester,
+          Column(
+            children: [
+              ShadTextarea(
+                key: const ValueKey('focused'),
+                focusNode: focusNode,
+                padding: const EdgeInsets.all(16),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              const ShadTextarea(key: ValueKey('invalid'), invalid: true),
+              const ShadTextarea(key: ValueKey('borderless'), borderless: true),
+            ],
+          ),
+          theme: theme,
+        );
 
-      focusNode.requestFocus();
-      await tester.pumpAndSettle();
+        focusNode.requestFocus();
+        await tester.pumpAndSettle();
 
-      final focusedBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('focused')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final focusedDeco = focusedBox.decoration! as BoxDecoration;
-      expect(focusedDeco.borderRadius, BorderRadius.circular(12));
-      expect(focusedBox.padding, const EdgeInsets.all(16));
-      expect(
-        focusedDeco.boxShadow?.any((s) => s.spreadRadius == 3.0),
-        isTrue,
-      );
+        final focusedBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('focused')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final focusedDeco = focusedBox.decoration! as BoxDecoration;
+        expect(focusedDeco.borderRadius, BorderRadius.circular(12));
+        expect(focusedBox.padding, const EdgeInsets.all(16));
+        expect(
+          focusedDeco.boxShadow?.any((s) => s.spreadRadius == 3.0),
+          isTrue,
+        );
 
-      final invalidBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('invalid')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final invalidDeco = invalidBox.decoration! as BoxDecoration;
-      expect(
-        (invalidDeco.border! as Border).top.color,
-        theme.colors.destructive,
-      );
-      expect(
-        invalidDeco.boxShadow?.any(
-          (s) =>
-              s.spreadRadius == 3.0 &&
-              s.color == theme.colors.destructive.withValues(alpha: 0.25),
-        ),
-        isTrue,
-      );
+        final invalidBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('invalid')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final invalidDeco = invalidBox.decoration! as BoxDecoration;
+        expect(
+          (invalidDeco.border! as Border).top.color,
+          theme.colors.destructive,
+        );
+        expect(
+          invalidDeco.boxShadow?.any(
+            (s) =>
+                s.spreadRadius == 3.0 &&
+                s.color == theme.colors.destructive.withValues(alpha: 0.25),
+          ),
+          isTrue,
+        );
 
-      final borderlessBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('borderless')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final borderlessDeco = borderlessBox.decoration! as BoxDecoration;
-      expect(borderlessDeco.border, isNull);
-      expect(borderlessDeco.boxShadow, isNull);
-    });
+        final borderlessBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('borderless')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final borderlessDeco = borderlessBox.decoration! as BoxDecoration;
+        expect(borderlessDeco.border, isNull);
+        expect(borderlessDeco.boxShadow, isNull);
+      },
+    );
 
-    testWidgets('supports autofocus, semantics, and RTL directionality',
-        (tester) async {
+    testWidgets('supports autofocus, semantics, and RTL directionality', (
+      tester,
+    ) async {
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
 

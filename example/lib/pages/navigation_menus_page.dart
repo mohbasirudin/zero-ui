@@ -205,7 +205,8 @@ List<ShowcaseEntry> buildNavigationMenusEntries() {
       id: 'menubar',
       title: 'Menubar',
       category: 'Navigation & Menus',
-      description: 'Persistent desktop menu bar with hover-across menu switching.',
+      description:
+          'Persistent desktop menu bar with hover-across menu switching.',
       builder: (_) => ShadMenubar(
         children: [
           ShadMenubarMenu(
@@ -250,7 +251,8 @@ List<ShowcaseEntry> buildNavigationMenusEntries() {
       id: 'navigation-menu',
       title: 'Navigation Menu',
       category: 'Navigation & Menus',
-      description: 'Website navigation links and rich dropdown content viewports.',
+      description:
+          'Website navigation links and rich dropdown content viewports.',
       builder: (_) => ShadNavigationMenu(
         children: [
           ShadNavigationMenuList(
@@ -318,11 +320,13 @@ List<ShowcaseEntry> buildNavigationMenusEntries() {
                 scope == null
                     ? 'Standalone'
                     : (scope.isMobile
-                        ? 'Mobile Sheet Mode (<768px)'
-                        : 'Desktop Mode (${scope.state.name})'),
+                          ? 'Mobile Sheet Mode (<768px)'
+                          : 'Desktop Mode (${scope.state.name})'),
               ),
             ),
-            const ShadMuted('Press Ctrl+B / Cmd+B or resize window to test responsive mode.'),
+            const ShadMuted(
+              'Press Ctrl+B / Cmd+B or resize window to test responsive mode.',
+            ),
           ],
         );
       },

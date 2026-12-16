@@ -38,10 +38,7 @@ class _ShadComboboxContentScope extends InheritedWidget {
 }
 
 class _ShadComboboxGroupScope extends InheritedWidget {
-  const _ShadComboboxGroupScope({
-    required this.items,
-    required super.child,
-  });
+  const _ShadComboboxGroupScope({required this.items, required super.child});
 
   final List<Object?> items;
 
@@ -131,7 +128,7 @@ class ShadComboboxScope extends InheritedWidget {
   final void Function(Object? item) setHighlightedValue;
   final ValueChanged<String> handleInputChanged;
   final KeyEventResult Function(FocusNode node, KeyEvent event)
-      handleTriggerKeyEvent;
+  handleTriggerKeyEvent;
   final bool Function(Object? item) isSelected;
   final String Function(Object? item) itemToString;
   final bool Function(Object? item, String? explicitLabel) matchesQuery;
@@ -336,7 +333,8 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
     );
     _uncontrolledOpen = widget.defaultOpen;
 
-    final initialText = widget.inputValue ??
+    final initialText =
+        widget.inputValue ??
         widget.defaultInputValue ??
         (!widget.multiple && _currentSingle != null
             ? _stringify(_currentSingle)
@@ -476,8 +474,7 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
       if (w == null) return;
       if (w is ShadComboboxItem) {
         foundDeclarative = true;
-        final label =
-            w.label ?? _extractText(w.child) ?? _stringify(w.value);
+        final label = w.label ?? _extractText(w.child) ?? _stringify(w.value);
         if (_matchesQuery(w.value, label)) {
           entries.add(
             _ComboboxItemEntry(
@@ -496,11 +493,7 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
             final label = _stringify(item);
             if (_matchesQuery(item, label)) {
               entries.add(
-                _ComboboxItemEntry(
-                  value: item,
-                  label: label,
-                  disabled: false,
-                ),
+                _ComboboxItemEntry(value: item, label: label, disabled: false),
               );
             }
           }
@@ -521,11 +514,7 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
             final label = _stringify(item);
             if (_matchesQuery(item, label)) {
               entries.add(
-                _ComboboxItemEntry(
-                  value: item,
-                  label: label,
-                  disabled: false,
-                ),
+                _ComboboxItemEntry(value: item, label: label, disabled: false),
               );
             }
           }
@@ -566,11 +555,7 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
         final label = _stringify(item);
         if (_matchesQuery(item, label)) {
           entries.add(
-            _ComboboxItemEntry(
-              value: item,
-              label: label,
-              disabled: false,
-            ),
+            _ComboboxItemEntry(value: item, label: label, disabled: false),
           );
         }
       }
@@ -611,8 +596,7 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
     if (widget.disabled && next) return;
     if (_isOpen == next) return;
 
-    final nextHighlight =
-        next ? _initialHighlightIndex(_visibleEntries) : -1;
+    final nextHighlight = next ? _initialHighlightIndex(_visibleEntries) : -1;
 
     if (widget.open == null) {
       setState(() {
@@ -915,8 +899,9 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
     _visibleEntries = _collectVisibleEntries(contentWidget);
 
     if (_highlightedIndex >= _visibleEntries.length) {
-      _highlightedIndex =
-          widget.autoHighlight ? _firstEnabledIndex(_visibleEntries) : -1;
+      _highlightedIndex = widget.autoHighlight
+          ? _firstEnabledIndex(_visibleEntries)
+          : -1;
     } else if (_isOpen &&
         widget.autoHighlight &&
         _highlightedIndex < 0 &&
@@ -926,17 +911,20 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
 
     final hasHighlight =
         _highlightedIndex >= 0 && _highlightedIndex < _visibleEntries.length;
-    final highlightedVal =
-        hasHighlight ? _visibleEntries[_highlightedIndex].value : null;
+    final highlightedVal = hasHighlight
+        ? _visibleEntries[_highlightedIndex].value
+        : null;
 
-    final contentConfig =
-        contentWidget is ShadComboboxContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadComboboxContent
+        ? contentWidget
+        : null;
     final effectiveSide = contentConfig?.side ?? widget.side;
     final effectiveAlign = contentConfig?.align ?? widget.align;
     final effectiveSideOffset = contentConfig?.sideOffset ?? widget.sideOffset;
     final effectiveAlignOffset =
         contentConfig?.alignOffset ?? widget.alignOffset;
-    final dir = contentConfig?.textDirection ??
+    final dir =
+        contentConfig?.textDirection ??
         widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
@@ -1012,10 +1000,7 @@ class _ShadComboboxState<T> extends State<ShadCombobox<T>> {
           ),
         );
       },
-      child: KeyedSubtree(
-        key: _anchorKey,
-        child: triggerWidget,
-      ),
+      child: KeyedSubtree(key: _anchorKey, child: triggerWidget),
     );
 
     if (widget.textDirection != null) {
@@ -1124,7 +1109,8 @@ class _ShadComboboxInputState extends State<ShadComboboxInput> {
     final controller = scope?.inputController;
     final focusNode = scope?.inputFocusNode;
     final hasText = controller != null && controller.text.isNotEmpty;
-    final hasSelection = scope != null &&
+    final hasSelection =
+        scope != null &&
         (scope.multiple ? scope.values.isNotEmpty : scope.value != null);
     final showClearBtn =
         effectiveShowClear && !isDisabled && (hasText || hasSelection);
@@ -1177,11 +1163,7 @@ class _ShadComboboxInputState extends State<ShadComboboxInput> {
         ),
         const SizedBox(width: 8.0),
       ] else if (insideContent) ...[
-        ShadIcon(
-          ShadIconData.search,
-          size: 14.0,
-          color: c.mutedForeground,
-        ),
+        ShadIcon(ShadIconData.search, size: 14.0, color: c.mutedForeground),
         const SizedBox(width: 8.0),
       ],
       Expanded(child: textArea),
@@ -1233,18 +1215,14 @@ class _ShadComboboxInputState extends State<ShadComboboxInput> {
     final BoxDecoration decoration;
     if (insideContent) {
       decoration = BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: c.border, width: 1.0),
-        ),
+        border: Border(bottom: BorderSide(color: c.border, width: 1.0)),
       );
     } else {
       final borderColor = isInvalid
           ? c.destructive
           : (_focused && !isDisabled ? c.ring : c.input);
       decoration = BoxDecoration(
-        color: isDark
-            ? c.input.withValues(alpha: 0.3)
-            : c.background,
+        color: isDark ? c.input.withValues(alpha: 0.3) : c.background,
         borderRadius: widget.borderRadius ?? theme.radii.borderRadiusMd,
         border: Border.all(color: borderColor, width: 1.0),
         boxShadow: shadFocusRingShadows(
@@ -1260,7 +1238,8 @@ class _ShadComboboxInputState extends State<ShadComboboxInput> {
       duration: theme.animationDuration,
       width: widget.width,
       height: widget.height,
-      padding: widget.padding ??
+      padding:
+          widget.padding ??
           EdgeInsetsDirectional.fromSTEB(
             insideContent ? 8.0 : 12.0,
             0.0,
@@ -1302,9 +1281,7 @@ class _ShadComboboxInputState extends State<ShadComboboxInput> {
     } else {
       box = MouseRegion(
         cursor: SystemMouseCursors.forbidden,
-        child: IgnorePointer(
-          child: Opacity(opacity: 0.5, child: box),
-        ),
+        child: IgnorePointer(child: Opacity(opacity: 0.5, child: box)),
       );
     }
 
@@ -1366,16 +1343,17 @@ class ShadComboboxTrigger extends StatelessWidget {
       final buttonEnabled = isEnabled && !target.disabled && !target.loading;
       final Widget? buttonChild =
           target.child != null &&
-                  target.child is! Flexible &&
-                  (target.width != null || target.fullWidth)
-              ? Flexible(child: target.child!)
-              : target.child;
+              target.child is! Flexible &&
+              (target.width != null || target.fullWidth)
+          ? Flexible(child: target.child!)
+          : target.child;
       trigger = ShadButton(
         key: target.key,
         variant: target.variant,
         size: target.size,
         leading: target.leading,
-        trailing: target.trailing ??
+        trailing:
+            target.trailing ??
             const ShadIcon(ShadIconData.chevronDown, size: 14.0),
         disabled: !buttonEnabled,
         loading: target.loading,
@@ -1420,10 +1398,7 @@ class ShadComboboxTrigger extends StatelessWidget {
         if (!isEnabled || scope == null) return KeyEventResult.ignored;
         return scope.handleTriggerKeyEvent(node, event);
       },
-      child: Semantics(
-        expanded: scope?.isOpen ?? false,
-        child: trigger,
-      ),
+      child: Semantics(expanded: scope?.isOpen ?? false, child: trigger),
     );
   }
 }
@@ -1462,8 +1437,7 @@ class ShadComboboxValue<T> extends StatelessWidget {
         if (placeholder == null) return const SizedBox.shrink();
         return Text(
           placeholder!,
-          style: DefaultTextStyle.of(context)
-              .style
+          style: DefaultTextStyle.of(context).style
               .copyWith(color: c.mutedForeground)
               .merge(placeholderStyle),
         );
@@ -1489,8 +1463,7 @@ class ShadComboboxValue<T> extends StatelessWidget {
         placeholder!,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: DefaultTextStyle.of(context)
-            .style
+        style: DefaultTextStyle.of(context).style
             .copyWith(color: c.mutedForeground)
             .merge(placeholderStyle),
       );
@@ -1561,7 +1534,8 @@ class ShadComboboxContent extends StatelessWidget {
     final scope = ShadComboboxScope.maybeOf(context);
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusMd;
 
-    final Widget body = child ??
+    final Widget body =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1601,10 +1575,7 @@ class ShadComboboxContent extends StatelessWidget {
               theme.typography.body,
               color: c.popoverForeground,
             ),
-            child: Padding(
-              padding: padding,
-              child: body,
-            ),
+            child: Padding(padding: padding, child: body),
           ),
         ),
       ),
@@ -1614,11 +1585,7 @@ class ShadComboboxContent extends StatelessWidget {
       surface = Directionality(textDirection: textDirection!, child: surface);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: surface,
-    );
+    return Semantics(container: true, label: semanticLabel, child: surface);
   }
 }
 
@@ -1662,9 +1629,7 @@ class ShadComboboxList<T> extends StatelessWidget {
       content = Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final item in filtered) itemBuilder!(context, item),
-        ],
+        children: [for (final item in filtered) itemBuilder!(context, item)],
       );
     } else if (children != null) {
       content = Column(
@@ -1697,10 +1662,7 @@ class ShadComboboxItem<T> extends StatelessWidget {
     this.disabled = false,
     this.padding = const EdgeInsetsDirectional.fromSTEB(8.0, 6.0, 8.0, 6.0),
     this.semanticLabel,
-  }) : assert(
-          child != null || label != null,
-          'Provide either child or label.',
-        );
+  }) : assert(child != null || label != null, 'Provide either child or label.');
 
   final T value;
   final Widget? child;
@@ -1715,7 +1677,8 @@ class ShadComboboxItem<T> extends StatelessWidget {
     final c = theme.colors;
     final scope = ShadComboboxScope.maybeOf(context);
 
-    final effectiveLabel = label ??
+    final effectiveLabel =
+        label ??
         (child is Text ? (child! as Text).data : null) ??
         scope?.itemToString(value);
 
@@ -1724,7 +1687,8 @@ class ShadComboboxItem<T> extends StatelessWidget {
     }
 
     final isSelected = scope?.isSelected(value) ?? false;
-    final isHighlighted = !disabled &&
+    final isHighlighted =
+        !disabled &&
         scope != null &&
         scope.hasHighlightedValue &&
         scope.highlightedValue == value;
@@ -1748,23 +1712,16 @@ class ShadComboboxItem<T> extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: child ??
-                    Text(
-                      label!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                child:
+                    child ??
+                    Text(label!, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
               const SizedBox(width: 8.0),
               SizedBox(
                 width: 14.0,
                 height: 14.0,
                 child: isSelected
-                    ? ShadIcon(
-                        ShadIconData.check,
-                        size: 14.0,
-                        color: fg,
-                      )
+                    ? ShadIcon(ShadIconData.check, size: 14.0, color: fg)
                     : null,
               ),
             ],
@@ -1805,9 +1762,9 @@ class ShadComboboxGroup<T> extends StatelessWidget {
     this.child,
     this.semanticLabel,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   final List<T>? items;
   final List<Widget>? children;
@@ -1817,7 +1774,8 @@ class ShadComboboxGroup<T> extends StatelessWidget {
   bool _hasAnyMatchingStaticItem(ShadComboboxScope scope, Widget? node) {
     if (node == null) return false;
     if (node is ShadComboboxItem) {
-      final lbl = node.label ??
+      final lbl =
+          node.label ??
           (node.child is Text ? (node.child! as Text).data : null) ??
           scope.itemToString(node.value);
       return scope.matchesQuery(node.value, lbl);
@@ -1848,8 +1806,8 @@ class ShadComboboxGroup<T> extends StatelessWidget {
         return const SizedBox.shrink();
       }
     } else if (scope != null && scope.isFiltering) {
-      final hasMatch = (child != null &&
-              _hasAnyMatchingStaticItem(scope, child)) ||
+      final hasMatch =
+          (child != null && _hasAnyMatchingStaticItem(scope, child)) ||
           (children != null &&
               children!.any((c) => _hasAnyMatchingStaticItem(scope, c)));
       if (!hasMatch) {
@@ -1857,7 +1815,8 @@ class ShadComboboxGroup<T> extends StatelessWidget {
       }
     }
 
-    Widget body = child ??
+    Widget body =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1865,17 +1824,10 @@ class ShadComboboxGroup<T> extends StatelessWidget {
         );
 
     if (filteredGroupItems != null) {
-      body = _ShadComboboxGroupScope(
-        items: filteredGroupItems,
-        child: body,
-      );
+      body = _ShadComboboxGroupScope(items: filteredGroupItems, child: body);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: body,
-    );
+    return Semantics(container: true, label: semanticLabel, child: body);
   }
 }
 
@@ -1917,9 +1869,7 @@ class ShadComboboxCollection<T> extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final item in resolved) itemBuilder(context, item),
-      ],
+      children: [for (final item in resolved) itemBuilder(context, item)],
     );
   }
 }
@@ -1934,9 +1884,9 @@ class ShadComboboxLabel extends StatelessWidget {
     this.padding = const EdgeInsetsDirectional.fromSTEB(8.0, 6.0, 8.0, 4.0),
     this.style,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -1976,10 +1926,7 @@ class ShadComboboxEmpty extends StatelessWidget {
     this.text,
     this.padding = const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
     this.style,
-  }) : assert(
-          child != null || text != null,
-          'Provide either child or text.',
-        );
+  }) : assert(child != null || text != null, 'Provide either child or text.');
 
   final Widget? child;
   final String? text;
@@ -2108,7 +2055,8 @@ class _ShadComboboxChipsState extends State<ShadComboboxChips> {
     final effectiveShowClear = widget.showClear ?? scope?.clearable ?? false;
     final hasValues = scope != null && scope.values.isNotEmpty;
 
-    final List<Widget> wrapItems = widget.children ??
+    final List<Widget> wrapItems =
+        widget.children ??
         <Widget>[
           if (scope != null)
             for (final item in scope.values)
@@ -2215,9 +2163,7 @@ class _ShadComboboxChipsState extends State<ShadComboboxChips> {
     } else {
       container = MouseRegion(
         cursor: SystemMouseCursors.forbidden,
-        child: IgnorePointer(
-          child: Opacity(opacity: 0.5, child: container),
-        ),
+        child: IgnorePointer(child: Opacity(opacity: 0.5, child: container)),
       );
     }
 

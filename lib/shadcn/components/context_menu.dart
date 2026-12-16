@@ -14,10 +14,7 @@ import 'separator.dart';
 export '../utils/shad_portal.dart' show ShadAlign, ShadSide;
 
 /// Visual style variants for [ShadContextMenuItem].
-enum ShadContextMenuItemVariant {
-  defaultVariant,
-  destructive,
-}
+enum ShadContextMenuItemVariant { defaultVariant, destructive }
 
 /// Controller scope exposed via [ShadContextMenu.of] /
 /// [ShadContextMenu.maybeOf] for inspecting or controlling a context menu.
@@ -53,10 +50,7 @@ class ShadContextMenuScope extends InheritedWidget {
 }
 
 class _ContextMenuFocusEntry {
-  _ContextMenuFocusEntry({
-    required this.focusNode,
-    required this.isDisabled,
-  });
+  _ContextMenuFocusEntry({required this.focusNode, required this.isDisabled});
 
   FocusNode focusNode;
   bool isDisabled;
@@ -95,10 +89,7 @@ class _ContextMenuListScope extends InheritedWidget {
 }
 
 class _ContextMenuListHost extends StatefulWidget {
-  const _ContextMenuListHost({
-    required this.child,
-    this.onCloseSubmenu,
-  });
+  const _ContextMenuListHost({required this.child, this.onCloseSubmenu});
 
   final Widget child;
   final VoidCallback? onCloseSubmenu;
@@ -305,10 +296,12 @@ class _ContextMenuPositionDelegate extends SingleChildLayoutDelegate {
 
     switch (side) {
       case ShadSide.top:
-        dx = _alignedHorizontal(anchor.dx, childSize.width, isRtl) + alignOffset;
+        dx =
+            _alignedHorizontal(anchor.dx, childSize.width, isRtl) + alignOffset;
         dy = anchor.dy - childSize.height - sideOffset;
       case ShadSide.bottom:
-        dx = _alignedHorizontal(anchor.dx, childSize.width, isRtl) + alignOffset;
+        dx =
+            _alignedHorizontal(anchor.dx, childSize.width, isRtl) + alignOffset;
         dy = anchor.dy + sideOffset;
       case ShadSide.left:
         dx = anchor.dx - childSize.width - sideOffset;
@@ -323,10 +316,14 @@ class _ContextMenuPositionDelegate extends SingleChildLayoutDelegate {
         dy = anchor.dy + sideOffset;
     }
 
-    final maxX =
-        math.max(_edgePadding, size.width - childSize.width - _edgePadding);
-    final maxY =
-        math.max(_edgePadding, size.height - childSize.height - _edgePadding);
+    final maxX = math.max(
+      _edgePadding,
+      size.width - childSize.width - _edgePadding,
+    );
+    final maxY = math.max(
+      _edgePadding,
+      size.height - childSize.height - _edgePadding,
+    );
     dx = dx.clamp(_edgePadding, maxX);
     dy = dy.clamp(_edgePadding, maxY);
 
@@ -548,7 +545,8 @@ class _ShadContextMenuState extends State<ShadContextMenu> {
     }
 
     final overlayBox =
-        Overlay.maybeOf(overlayContext)?.context.findRenderObject() as RenderBox?;
+        Overlay.maybeOf(overlayContext)?.context.findRenderObject()
+            as RenderBox?;
     if (overlayBox != null && overlayBox.hasSize) {
       return overlayBox.globalToLocal(globalPos);
     }
@@ -592,15 +590,17 @@ class _ShadContextMenuState extends State<ShadContextMenu> {
   Widget build(BuildContext context) {
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
-    final contentConfig =
-        contentWidget is ShadContextMenuContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadContextMenuContent
+        ? contentWidget
+        : null;
 
     final effectiveSide = contentConfig?.side ?? widget.side;
     final effectiveAlign = contentConfig?.align ?? widget.align;
     final effectiveSideOffset = contentConfig?.sideOffset ?? widget.sideOffset;
     final effectiveAlignOffset =
         contentConfig?.alignOffset ?? widget.alignOffset;
-    final effectiveDir = contentConfig?.textDirection ??
+    final effectiveDir =
+        contentConfig?.textDirection ??
         widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
@@ -619,9 +619,7 @@ class _ShadContextMenuState extends State<ShadContextMenu> {
           openAt: _openAt,
           close: _close,
           groupId: _groupId,
-          child: _ContextMenuListHost(
-            child: contentWidget,
-          ),
+          child: _ContextMenuListHost(child: contentWidget),
         );
 
         if (widget.dismissOnTapOutside) {
@@ -640,10 +638,7 @@ class _ShadContextMenuState extends State<ShadContextMenu> {
           menu = TapRegion(groupId: _groupId, child: menu);
         }
 
-        menu = Directionality(
-          textDirection: effectiveDir,
-          child: menu,
-        );
+        menu = Directionality(textDirection: effectiveDir, child: menu);
 
         return Positioned.fill(
           child: CustomSingleChildLayout(
@@ -659,17 +654,11 @@ class _ShadContextMenuState extends State<ShadContextMenu> {
           ),
         );
       },
-      child: KeyedSubtree(
-        key: _triggerKey,
-        child: triggerWidget,
-      ),
+      child: KeyedSubtree(key: _triggerKey, child: triggerWidget),
     );
 
     if (widget.textDirection != null) {
-      root = Directionality(
-        textDirection: widget.textDirection!,
-        child: root,
-      );
+      root = Directionality(textDirection: widget.textDirection!, child: root);
     }
 
     return ShadContextMenuScope(
@@ -733,9 +722,9 @@ class ShadContextMenuContent extends StatelessWidget {
     this.textDirection,
     this.semanticLabel = 'Context menu',
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -796,7 +785,8 @@ Widget _buildContextMenuSurface(
   final colors = theme.colors;
   final effectiveRadius = borderRadius ?? theme.radii.borderRadiusMd;
 
-  Widget body = child ??
+  Widget body =
+      child ??
       Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -842,11 +832,7 @@ Widget _buildContextMenuSurface(
     surface = Directionality(textDirection: textDirection, child: surface);
   }
 
-  return Semantics(
-    container: true,
-    label: semanticLabel,
-    child: surface,
-  );
+  return Semantics(container: true, label: semanticLabel, child: surface);
 }
 
 /// Groups related items inside [ShadContextMenuContent], matching shadcn/ui
@@ -858,9 +844,9 @@ class ShadContextMenuGroup extends StatelessWidget {
     this.children,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -868,18 +854,15 @@ class ShadContextMenuGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = child ??
+    final content =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children!,
         );
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }
 
@@ -918,10 +901,7 @@ class ShadContextMenuLabel extends StatelessWidget {
         top: 6.0,
         bottom: 6.0,
       ),
-      child: DefaultTextStyle.merge(
-        style: resolvedStyle,
-        child: child,
-      ),
+      child: DefaultTextStyle.merge(style: resolvedStyle, child: child),
     );
   }
 }
@@ -945,9 +925,9 @@ class ShadContextMenuItem extends StatefulWidget {
     this.autofocus = false,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -1141,7 +1121,8 @@ class _ShadContextMenuItemState extends State<ShadContextMenuItem> {
         semanticButton: true,
         builder: (context, state) {
           final highlighted =
-              !widget.disabled && (state.hovered || state.focused || state.pressed);
+              !widget.disabled &&
+              (state.hovered || state.focused || state.pressed);
           final Color bgColor;
           final Color fgColor;
           final Color iconColor;
@@ -1154,10 +1135,12 @@ class _ShadContextMenuItemState extends State<ShadContextMenuItem> {
             iconColor = colors.destructive;
           } else {
             bgColor = highlighted ? colors.accent : const Color(0x00000000);
-            fgColor =
-                highlighted ? colors.accentForeground : colors.popoverForeground;
-            iconColor =
-                highlighted ? colors.accentForeground : colors.mutedForeground;
+            fgColor = highlighted
+                ? colors.accentForeground
+                : colors.popoverForeground;
+            iconColor = highlighted
+                ? colors.accentForeground
+                : colors.mutedForeground;
           }
 
           Widget row = Container(
@@ -1328,10 +1311,12 @@ class _ShadContextMenuCheckboxItemState
         semanticChecked: checked,
         builder: (context, state) {
           final highlighted =
-              !widget.disabled && (state.hovered || state.focused || state.pressed);
+              !widget.disabled &&
+              (state.hovered || state.focused || state.pressed);
           final bgColor = highlighted ? colors.accent : const Color(0x00000000);
-          final fgColor =
-              highlighted ? colors.accentForeground : colors.popoverForeground;
+          final fgColor = highlighted
+              ? colors.accentForeground
+              : colors.popoverForeground;
 
           Widget row = Container(
             padding: const EdgeInsetsDirectional.only(
@@ -1410,9 +1395,9 @@ class ShadContextMenuRadioGroup<T> extends StatefulWidget {
     this.child,
     this.children,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final T? value;
   final T? defaultValue;
@@ -1459,7 +1444,8 @@ class _ShadContextMenuRadioGroupState<T>
 
   @override
   Widget build(BuildContext context) {
-    final content = widget.child ??
+    final content =
+        widget.child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1587,7 +1573,8 @@ class _ShadContextMenuRadioItemState<T>
     final theme = ShadTheme.of(context);
     final colors = theme.colors;
     final radioScope = _ContextMenuRadioScope.maybeOf(context);
-    final isSelected = radioScope != null && radioScope.groupValue == widget.value;
+    final isSelected =
+        radioScope != null && radioScope.groupValue == widget.value;
 
     return Semantics(
       inMutuallyExclusiveGroup: true,
@@ -1609,12 +1596,15 @@ class _ShadContextMenuRadioItemState<T>
               : SystemMouseCursors.click,
           semanticLabel: widget.semanticLabel,
           builder: (context, state) {
-            final highlighted = !widget.disabled &&
+            final highlighted =
+                !widget.disabled &&
                 (state.hovered || state.focused || state.pressed);
-            final bgColor =
-                highlighted ? colors.accent : const Color(0x00000000);
-            final fgColor =
-                highlighted ? colors.accentForeground : colors.popoverForeground;
+            final bgColor = highlighted
+                ? colors.accent
+                : const Color(0x00000000);
+            final fgColor = highlighted
+                ? colors.accentForeground
+                : colors.popoverForeground;
 
             Widget row = Container(
               padding: const EdgeInsetsDirectional.only(
@@ -1706,15 +1696,11 @@ class ShadContextMenuSeparator extends StatelessWidget {
 /// Keyboard shortcut hint rendered at the trailing edge of a context menu item,
 /// matching shadcn/ui `ContextMenuShortcut`.
 class ShadContextMenuShortcut extends StatelessWidget {
-  const ShadContextMenuShortcut({
-    super.key,
-    this.text,
-    this.child,
-    this.style,
-  }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+  const ShadContextMenuShortcut({super.key, this.text, this.child, this.style})
+    : assert(
+        (text != null) != (child != null),
+        'Provide either text or child, but not both.',
+      );
 
   final String? text;
   final Widget? child;
@@ -1725,11 +1711,7 @@ class ShadContextMenuShortcut extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final resolvedStyle = theme.typography
         .resolve(
-          const TextStyle(
-            fontSize: 12.0,
-            letterSpacing: 1.2,
-            height: 1.33,
-          ),
+          const TextStyle(fontSize: 12.0, letterSpacing: 1.2, height: 1.33),
           color: theme.colors.mutedForeground,
         )
         .merge(style);
@@ -1892,10 +1874,12 @@ class _ShadContextMenuSubState extends State<ShadContextMenuSub> {
     final rootScope = ShadContextMenuScope.maybeOf(context);
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
-    final contentConfig =
-        contentWidget is ShadContextMenuSubContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadContextMenuSubContent
+        ? contentWidget
+        : null;
 
-    final effectiveSide = widget.side ??
+    final effectiveSide =
+        widget.side ??
         contentConfig?.side ??
         (isRtl ? ShadSide.left : ShadSide.right);
     final effectiveAlign = contentConfig?.align ?? widget.align;
@@ -1944,10 +1928,7 @@ class _ShadContextMenuSubState extends State<ShadContextMenuSub> {
               openAt: rootScope.openAt,
               close: rootScope.close,
               groupId: rootScope.groupId,
-              child: TapRegion(
-                groupId: rootScope.groupId,
-                child: overlay,
-              ),
+              child: TapRegion(groupId: rootScope.groupId, child: overlay),
             );
           }
 
@@ -2087,11 +2068,12 @@ class _ShadContextMenuSubTriggerState extends State<ShadContextMenuSubTrigger> {
         semanticLabel: widget.semanticLabel,
         semanticButton: true,
         builder: (context, state) {
-          final highlighted = !widget.disabled &&
-              (state.hovered || state.focused || isSubOpen);
+          final highlighted =
+              !widget.disabled && (state.hovered || state.focused || isSubOpen);
           final bgColor = highlighted ? colors.accent : const Color(0x00000000);
-          final fgColor =
-              highlighted ? colors.accentForeground : colors.popoverForeground;
+          final fgColor = highlighted
+              ? colors.accentForeground
+              : colors.popoverForeground;
 
           Widget row = Container(
             padding: EdgeInsetsDirectional.only(
@@ -2167,9 +2149,9 @@ class ShadContextMenuSubContent extends StatelessWidget {
     this.textDirection,
     this.semanticLabel = 'Submenu',
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;

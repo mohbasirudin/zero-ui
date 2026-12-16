@@ -127,11 +127,11 @@ class ShadInputOTP extends StatefulWidget {
     this.child,
     this.children,
     this.semanticLabel,
-  })  : assert(maxLength > 0, 'maxLength must be greater than zero.'),
-        assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+  }) : assert(maxLength > 0, 'maxLength must be greater than zero.'),
+       assert(
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Maximum number of characters/slots in the OTP code.
   final int maxLength;
@@ -243,8 +243,9 @@ class _ShadInputOTPState extends State<ShadInputOTP> {
     super.didUpdateWidget(oldWidget);
 
     if (widget.focusNode != oldWidget.focusNode) {
-      (oldWidget.focusNode ?? _internalFocusNode)
-          ?.removeListener(_handleFocusChange);
+      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
+        _handleFocusChange,
+      );
       if (oldWidget.focusNode == null && widget.focusNode != null) {
         _internalFocusNode?.dispose();
         _internalFocusNode = null;
@@ -452,10 +453,7 @@ class _ShadInputOTPState extends State<ShadInputOTP> {
             onTap: widget.disabled ? null : _handleContainerTap,
             child: Stack(
               clipBehavior: Clip.none,
-              children: [
-                hiddenInput,
-                content,
-              ],
+              children: [hiddenInput, content],
             ),
           ),
         ),
@@ -467,9 +465,7 @@ class _ShadInputOTPState extends State<ShadInputOTP> {
         cursor: SystemMouseCursors.forbidden,
         child: ExcludeFocus(
           excluding: true,
-          child: IgnorePointer(
-            child: Opacity(opacity: 0.5, child: result),
-          ),
+          child: IgnorePointer(child: Opacity(opacity: 0.5, child: result)),
         ),
       );
     }
@@ -499,7 +495,11 @@ class _ShadOTPInputFormatter extends TextInputFormatter {
     TextEditingValue newValue,
   ) {
     final buffer = StringBuffer();
-    for (var i = 0; i < newValue.text.length && buffer.length < maxLength; i++) {
+    for (
+      var i = 0;
+      i < newValue.text.length && buffer.length < maxLength;
+      i++
+    ) {
       final ch = newValue.text[i];
       if (pattern == null || pattern!.hasMatch(ch)) {
         buffer.write(ch);
@@ -690,8 +690,8 @@ class ShadInputOTPSlot extends StatelessWidget {
           child: displayChar != null
               ? Text(displayChar, style: effectiveStyle)
               : hasFakeCaret
-                  ? _ShadOTPFakeCaret(color: c.foreground)
-                  : const SizedBox.shrink(),
+              ? _ShadOTPFakeCaret(color: c.foreground)
+              : const SizedBox.shrink(),
         ),
       ),
     );
@@ -701,11 +701,7 @@ class ShadInputOTPSlot extends StatelessWidget {
 /// Visual separator placed between [ShadInputOTPGroup] widgets, matching
 /// shadcn/ui's `InputOTPSeparator`.
 class ShadInputOTPSeparator extends StatelessWidget {
-  const ShadInputOTPSeparator({
-    super.key,
-    this.child,
-    this.padding,
-  });
+  const ShadInputOTPSeparator({super.key, this.child, this.padding});
 
   /// Custom separator widget (defaults to a built-in minus icon).
   final Widget? child;
@@ -716,7 +712,8 @@ class ShadInputOTPSeparator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    Widget separator = child ??
+    Widget separator =
+        child ??
         ShadIcon(
           ShadIconData.minus,
           size: 16.0,
@@ -776,10 +773,7 @@ class _ShadOTPFakeCaretState extends State<_ShadOTPFakeCaret> {
 }
 
 class _ShadOTPSlotOverlap extends SingleChildRenderObjectWidget {
-  const _ShadOTPSlotOverlap({
-    required this.overlap,
-    required super.child,
-  });
+  const _ShadOTPSlotOverlap({required this.overlap, required super.child});
 
   final double overlap;
 

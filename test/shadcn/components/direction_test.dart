@@ -7,8 +7,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadDirectionProvider & ShadDirection', () {
-    testWidgets('provides LTR and RTL via ShadDirection.of and maybeOf',
-        (tester) async {
+    testWidgets('provides LTR and RTL via ShadDirection.of and maybeOf', (
+      tester,
+    ) async {
       TextDirection? resolvedDir;
       TextDirection? maybeDir;
       bool? isRtl;
@@ -36,43 +37,46 @@ void main() {
       expect(flutterDir, TextDirection.rtl);
     });
 
-    testWidgets('maybeOf returns null outside provider; of falls back cleanly',
-        (tester) async {
-      TextDirection? maybeOutside;
-      TextDirection? ofWithAmbientRtl;
-      TextDirection? ofBare;
+    testWidgets(
+      'maybeOf returns null outside provider; of falls back cleanly',
+      (tester) async {
+        TextDirection? maybeOutside;
+        TextDirection? ofWithAmbientRtl;
+        TextDirection? ofBare;
 
-      await pumpShadApp(
-        tester,
-        Builder(
-          builder: (context) {
-            maybeOutside = ShadDirection.maybeOf(context);
-            ofWithAmbientRtl = ShadDirection.of(context);
-            return const SizedBox();
-          },
-        ),
-        textDirection: TextDirection.rtl,
-      );
+        await pumpShadApp(
+          tester,
+          Builder(
+            builder: (context) {
+              maybeOutside = ShadDirection.maybeOf(context);
+              ofWithAmbientRtl = ShadDirection.of(context);
+              return const SizedBox();
+            },
+          ),
+          textDirection: TextDirection.rtl,
+        );
 
-      expect(maybeOutside, isNull);
-      expect(ofWithAmbientRtl, TextDirection.rtl);
+        expect(maybeOutside, isNull);
+        expect(ofWithAmbientRtl, TextDirection.rtl);
 
-      await tester.pumpWidget(
-        Builder(
-          builder: (context) {
-            maybeOutside = ShadDirection.maybeOf(context);
-            ofBare = ShadDirection.of(context);
-            return const SizedBox();
-          },
-        ),
-      );
+        await tester.pumpWidget(
+          Builder(
+            builder: (context) {
+              maybeOutside = ShadDirection.maybeOf(context);
+              ofBare = ShadDirection.of(context);
+              return const SizedBox();
+            },
+          ),
+        );
 
-      expect(maybeOutside, isNull);
-      expect(ofBare, TextDirection.ltr);
-    });
+        expect(maybeOutside, isNull);
+        expect(ofBare, TextDirection.ltr);
+      },
+    );
 
-    testWidgets('supports nested providers and mirrors Row layout in RTL',
-        (tester) async {
+    testWidgets('supports nested providers and mirrors Row layout in RTL', (
+      tester,
+    ) async {
       TextDirection? outerDir;
       TextDirection? innerDir;
 
@@ -113,14 +117,16 @@ void main() {
       expect(innerDir, TextDirection.ltr);
 
       final firstLeft = tester.getTopLeft(find.byKey(const ValueKey('first')));
-      final secondLeft =
-          tester.getTopLeft(find.byKey(const ValueKey('second')));
+      final secondLeft = tester.getTopLeft(
+        find.byKey(const ValueKey('second')),
+      );
       // In RTL, the first item is laid out to the right of the second item.
       expect(firstLeft.dx, greaterThan(secondLeft.dx));
     });
 
-    testWidgets('notifies descendants when dir changes dynamically',
-        (tester) async {
+    testWidgets('notifies descendants when dir changes dynamically', (
+      tester,
+    ) async {
       var dir = TextDirection.ltr;
       TextDirection? observed;
 

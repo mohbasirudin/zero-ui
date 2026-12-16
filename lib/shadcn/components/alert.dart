@@ -4,10 +4,7 @@ import '../theme/shad_theme.dart';
 import '../utils/shad_icons.dart';
 
 /// Visual style variants for [ShadAlert], matching shadcn/ui `Alert`.
-enum ShadAlertVariant {
-  defaultVariant,
-  destructive,
-}
+enum ShadAlertVariant { defaultVariant, destructive }
 
 class _ShadAlertScope extends InheritedWidget {
   const _ShadAlertScope({
@@ -131,15 +128,17 @@ class ShadAlert extends StatelessWidget {
     final isDestructive = variant == ShadAlertVariant.destructive;
 
     final effectiveBg = backgroundColor ?? colors.card;
-    final effectiveFg = foregroundColor ??
+    final effectiveFg =
+        foregroundColor ??
         (isDestructive ? colors.destructive : colors.cardForeground);
-    final effectiveBorderColor = borderColor ??
+    final effectiveBorderColor =
+        borderColor ??
         (isDestructive
             ? colors.destructive.withValues(alpha: 0.5)
             : colors.border);
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusLg;
-    final effectivePadding = padding ??
-        const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0);
+    final effectivePadding =
+        padding ?? const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0);
 
     Widget? resolvedIcon = icon;
     final bodyItems = <Widget>[];
@@ -181,10 +180,7 @@ class ShadAlert extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 2.0),
           child: IconTheme(
-            data: IconThemeData(
-              size: 16.0,
-              color: effectiveFg,
-            ),
+            data: IconThemeData(size: 16.0, color: effectiveFg),
             child: resolvedIcon,
           ),
         ),
@@ -199,10 +195,7 @@ class ShadAlert extends StatelessWidget {
       rowChildren.add(
         actionItems.length == 1
             ? actionItems.first
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: actionItems,
-              ),
+            : Row(mainAxisSize: MainAxisSize.min, children: actionItems),
       );
     }
 
@@ -210,10 +203,7 @@ class ShadAlert extends StatelessWidget {
       decoration: BoxDecoration(
         color: effectiveBg,
         borderRadius: effectiveRadius,
-        border: Border.all(
-          color: effectiveBorderColor,
-          width: 1.0,
-        ),
+        border: Border.all(color: effectiveBorderColor, width: 1.0),
       ),
       child: Padding(
         padding: effectivePadding,
@@ -223,10 +213,7 @@ class ShadAlert extends StatelessWidget {
             color: effectiveFg,
           ),
           child: IconTheme(
-            data: IconThemeData(
-              size: 16.0,
-              color: effectiveFg,
-            ),
+            data: IconThemeData(size: 16.0, color: effectiveFg),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: rowChildren,
@@ -306,11 +293,7 @@ class ShadAlertTitle extends StatelessWidget {
 /// Description displayed inside a [ShadAlert], matching shadcn/ui
 /// `AlertDescription`.
 class ShadAlertDescription extends StatelessWidget {
-  const ShadAlertDescription({
-    super.key,
-    required this.child,
-    this.style,
-  });
+  const ShadAlertDescription({super.key, required this.child, this.style});
 
   final Widget child;
   final TextStyle? style;
@@ -340,10 +323,7 @@ class ShadAlertDescription extends StatelessWidget {
         )
         .merge(style);
 
-    return DefaultTextStyle.merge(
-      style: effectiveStyle,
-      child: child,
-    );
+    return DefaultTextStyle.merge(style: effectiveStyle, child: child);
   }
 }
 

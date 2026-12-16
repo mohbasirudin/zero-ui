@@ -11,8 +11,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadButtonGroup', () {
-    testWidgets('merges horizontal corners in LTR and dark theme',
-        (tester) async {
+    testWidgets('merges horizontal corners in LTR and dark theme', (
+      tester,
+    ) async {
       const dark = ShadThemeData.dark();
       final r = dark.radii.md;
 
@@ -56,12 +57,12 @@ void main() {
         return container.decoration! as BoxDecoration;
       }
 
-      final firstRadius =
-          decoOf('first').borderRadius!.resolve(TextDirection.ltr);
-      final middleRadius =
-          decoOf('middle').borderRadius!.resolve(TextDirection.ltr);
-      final lastRadius =
-          decoOf('last').borderRadius!.resolve(TextDirection.ltr);
+      final firstRadius = decoOf('first').borderRadius!
+          .resolve(TextDirection.ltr);
+      final middleRadius = decoOf('middle').borderRadius!
+          .resolve(TextDirection.ltr);
+      final lastRadius = decoOf('last').borderRadius!
+          .resolve(TextDirection.ltr);
 
       expect(firstRadius.topLeft, Radius.circular(r));
       expect(firstRadius.bottomLeft, Radius.circular(r));
@@ -130,11 +131,9 @@ void main() {
         ),
       );
 
-      final startRadius = (startBox.decoration! as BoxDecoration)
-          .borderRadius!
+      final startRadius = (startBox.decoration! as BoxDecoration).borderRadius!
           .resolve(TextDirection.rtl);
-      final endRadius = (endBox.decoration! as BoxDecoration)
-          .borderRadius!
+      final endRadius = (endBox.decoration! as BoxDecoration).borderRadius!
           .resolve(TextDirection.rtl);
 
       expect(startRadius.topRight, Radius.circular(r));
@@ -146,8 +145,9 @@ void main() {
       expect(endRadius.topRight, Radius.zero);
     });
 
-    testWidgets('supports vertical orientation and vertical corner merging',
-        (tester) async {
+    testWidgets('supports vertical orientation and vertical corner merging', (
+      tester,
+    ) async {
       const light = ShadThemeData.light();
       final r = light.radii.md;
 
@@ -193,8 +193,7 @@ void main() {
         ),
       );
 
-      final topRadius = (topBox.decoration! as BoxDecoration)
-          .borderRadius!
+      final topRadius = (topBox.decoration! as BoxDecoration).borderRadius!
           .resolve(TextDirection.ltr);
       final bottomRadius = (bottomBox.decoration! as BoxDecoration)
           .borderRadius!
@@ -209,163 +208,165 @@ void main() {
       expect(bottomRadius.topLeft, Radius.zero);
     });
 
-    testWidgets('supports nested ShadButtonGroup with gap and inherited radius',
-        (tester) async {
-      const pillRadius = BorderRadius.all(Radius.circular(9999));
+    testWidgets(
+      'supports nested ShadButtonGroup with gap and inherited radius',
+      (tester) async {
+        const pillRadius = BorderRadius.all(Radius.circular(9999));
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadButtonGroup(
-            gap: 12.0,
-            borderRadius: pillRadius,
-            children: [
-              ShadButtonGroup(
-                children: [
-                  ShadButton(
-                    key: const ValueKey('back'),
-                    variant: ShadButtonVariant.outline,
-                    size: ShadButtonSize.icon,
-                    onPressed: () {},
-                    child: const ShadIcon(ShadIconData.arrowLeft),
-                  ),
-                ],
-              ),
-              ShadButtonGroup(
-                children: [
-                  ShadButton(
-                    key: const ValueKey('archive'),
-                    variant: ShadButtonVariant.outline,
-                    onPressed: () {},
-                    child: const Text('Archive'),
-                  ),
-                  ShadButton(
-                    key: const ValueKey('report'),
-                    variant: ShadButtonVariant.outline,
-                    onPressed: () {},
-                    child: const Text('Report'),
-                  ),
-                ],
-              ),
-            ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadButtonGroup(
+              gap: 12.0,
+              borderRadius: pillRadius,
+              children: [
+                ShadButtonGroup(
+                  children: [
+                    ShadButton(
+                      key: const ValueKey('back'),
+                      variant: ShadButtonVariant.outline,
+                      size: ShadButtonSize.icon,
+                      onPressed: () {},
+                      child: const ShadIcon(ShadIconData.arrowLeft),
+                    ),
+                  ],
+                ),
+                ShadButtonGroup(
+                  children: [
+                    ShadButton(
+                      key: const ValueKey('archive'),
+                      variant: ShadButtonVariant.outline,
+                      onPressed: () {},
+                      child: const Text('Archive'),
+                    ),
+                    ShadButton(
+                      key: const ValueKey('report'),
+                      variant: ShadButtonVariant.outline,
+                      onPressed: () {},
+                      child: const Text('Report'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      final backRect = tester.getRect(find.byKey(const ValueKey('back')));
-      final archiveRect = tester.getRect(find.byKey(const ValueKey('archive')));
-      expect(archiveRect.left - backRect.right, closeTo(12.0, 0.01));
+        final backRect = tester.getRect(find.byKey(const ValueKey('back')));
+        final archiveRect = tester.getRect(
+          find.byKey(const ValueKey('archive')),
+        );
+        expect(archiveRect.left - backRect.right, closeTo(12.0, 0.01));
 
-      // Single-button nested group keeps full inherited pill radius.
-      final backBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('back')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      expect(
-        (backBox.decoration! as BoxDecoration).borderRadius,
-        pillRadius,
-      );
-    });
+        // Single-button nested group keeps full inherited pill radius.
+        final backBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('back')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        expect((backBox.decoration! as BoxDecoration).borderRadius, pillRadius);
+      },
+    );
 
     testWidgets(
-        'renders ShadButtonGroupSeparator, ShadButtonGroupText, and ShadInput composition',
-        (tester) async {
-      var copyCount = 0;
-      var pasteCount = 0;
+      'renders ShadButtonGroupSeparator, ShadButtonGroupText, and ShadInput composition',
+      (tester) async {
+        var copyCount = 0;
+        var pasteCount = 0;
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 16,
-            children: [
-              ShadButtonGroup(
-                children: [
-                  ShadButton(
-                    variant: ShadButtonVariant.secondary,
-                    size: ShadButtonSize.sm,
-                    onPressed: () => copyCount++,
-                    child: const Text('Copy'),
-                  ),
-                  const ShadButtonGroupSeparator(key: ValueKey('hSep')),
-                  ShadButton(
-                    variant: ShadButtonVariant.secondary,
-                    size: ShadButtonSize.sm,
-                    onPressed: () => pasteCount++,
-                    child: const Text('Paste'),
-                  ),
-                ],
-              ),
-              ShadButtonGroup(
-                orientation: ShadButtonGroupOrientation.vertical,
-                children: [
-                  ShadButton(
-                    variant: ShadButtonVariant.secondary,
-                    onPressed: () {},
-                    child: const Text('Up'),
-                  ),
-                  const ShadButtonGroupSeparator(key: ValueKey('vSep')),
-                  ShadButton(
-                    variant: ShadButtonVariant.secondary,
-                    onPressed: () {},
-                    child: const Text('Down'),
-                  ),
-                ],
-              ),
-              ShadButtonGroup(
-                children: [
-                  const ShadButtonGroupText(
-                    key: ValueKey('prefix'),
-                    text: 'https://',
-                  ),
-                  const ShadInput(
-                    key: ValueKey('urlInput'),
-                    placeholder: 'example.com',
-                  ),
-                  ShadButton(
-                    variant: ShadButtonVariant.outline,
-                    onPressed: () {},
-                    child: const Text('Go'),
-                  ),
-                ],
-              ),
-            ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 16,
+              children: [
+                ShadButtonGroup(
+                  children: [
+                    ShadButton(
+                      variant: ShadButtonVariant.secondary,
+                      size: ShadButtonSize.sm,
+                      onPressed: () => copyCount++,
+                      child: const Text('Copy'),
+                    ),
+                    const ShadButtonGroupSeparator(key: ValueKey('hSep')),
+                    ShadButton(
+                      variant: ShadButtonVariant.secondary,
+                      size: ShadButtonSize.sm,
+                      onPressed: () => pasteCount++,
+                      child: const Text('Paste'),
+                    ),
+                  ],
+                ),
+                ShadButtonGroup(
+                  orientation: ShadButtonGroupOrientation.vertical,
+                  children: [
+                    ShadButton(
+                      variant: ShadButtonVariant.secondary,
+                      onPressed: () {},
+                      child: const Text('Up'),
+                    ),
+                    const ShadButtonGroupSeparator(key: ValueKey('vSep')),
+                    ShadButton(
+                      variant: ShadButtonVariant.secondary,
+                      onPressed: () {},
+                      child: const Text('Down'),
+                    ),
+                  ],
+                ),
+                ShadButtonGroup(
+                  children: [
+                    const ShadButtonGroupText(
+                      key: ValueKey('prefix'),
+                      text: 'https://',
+                    ),
+                    const ShadInput(
+                      key: ValueKey('urlInput'),
+                      placeholder: 'example.com',
+                    ),
+                    ShadButton(
+                      variant: ShadButtonVariant.outline,
+                      onPressed: () {},
+                      child: const Text('Go'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      // Separator inside horizontal group is vertical and stretches to button height (32).
-      final hSepWidget = tester.widget<ShadSeparator>(
-        find.descendant(
-          of: find.byKey(const ValueKey('hSep')),
-          matching: find.byType(ShadSeparator),
-        ),
-      );
-      expect(hSepWidget.orientation, ShadSeparatorOrientation.vertical);
-      expect(tester.getSize(find.byKey(const ValueKey('hSep'))).height, 32.0);
+        // Separator inside horizontal group is vertical and stretches to button height (32).
+        final hSepWidget = tester.widget<ShadSeparator>(
+          find.descendant(
+            of: find.byKey(const ValueKey('hSep')),
+            matching: find.byType(ShadSeparator),
+          ),
+        );
+        expect(hSepWidget.orientation, ShadSeparatorOrientation.vertical);
+        expect(tester.getSize(find.byKey(const ValueKey('hSep'))).height, 32.0);
 
-      // Separator inside vertical group is horizontal.
-      final vSepWidget = tester.widget<ShadSeparator>(
-        find.descendant(
-          of: find.byKey(const ValueKey('vSep')),
-          matching: find.byType(ShadSeparator),
-        ),
-      );
-      expect(vSepWidget.orientation, ShadSeparatorOrientation.horizontal);
+        // Separator inside vertical group is horizontal.
+        final vSepWidget = tester.widget<ShadSeparator>(
+          find.descendant(
+            of: find.byKey(const ValueKey('vSep')),
+            matching: find.byType(ShadSeparator),
+          ),
+        );
+        expect(vSepWidget.orientation, ShadSeparatorOrientation.horizontal);
 
-      // Text + Input + Button compose without overflow.
-      expect(find.text('https://'), findsOneWidget);
-      expect(find.text('example.com'), findsOneWidget);
-      expect(find.text('Go'), findsOneWidget);
+        // Text + Input + Button compose without overflow.
+        expect(find.text('https://'), findsOneWidget);
+        expect(find.text('example.com'), findsOneWidget);
+        expect(find.text('Go'), findsOneWidget);
 
-      await tester.tap(find.text('Copy'));
-      await tester.tap(find.text('Paste'));
-      await tester.pump();
-      expect(copyCount, 1);
-      expect(pasteCount, 1);
-    });
+        await tester.tap(find.text('Copy'));
+        await tester.tap(find.text('Paste'));
+        await tester.pump();
+        expect(copyCount, 1);
+        expect(pasteCount, 1);
+      },
+    );
   });
 }

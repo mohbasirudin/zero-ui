@@ -64,17 +64,10 @@ typedef ShadChartConfig = Map<String, ShadChartSeriesConfig>;
 
 /// Indicator shape rendered beside each series row inside
 /// [ShadChartTooltipContent].
-enum ShadChartTooltipIndicator {
-  dot,
-  line,
-  dashed,
-}
+enum ShadChartTooltipIndicator { dot, line, dashed }
 
 /// Vertical placement for [ShadChartLegendContent].
-enum ShadChartLegendAlign {
-  top,
-  bottom,
-}
+enum ShadChartLegendAlign { top, bottom }
 
 /// Single category data point for cartesian and pie charts.
 @immutable
@@ -153,10 +146,7 @@ class ShadChartTooltipItem {
 }
 
 class _ShadChartScope extends InheritedWidget {
-  const _ShadChartScope({
-    required this.config,
-    required super.child,
-  });
+  const _ShadChartScope({required this.config, required super.child});
 
   final ShadChartConfig config;
 
@@ -281,16 +271,10 @@ class ShadChartContainer extends StatelessWidget {
       );
     }
 
-    content = _ShadChartScope(
-      config: config,
-      child: content,
-    );
+    content = _ShadChartScope(config: config, child: content);
 
     if (textDirection != null) {
-      content = Directionality(
-        textDirection: textDirection!,
-        child: content,
-      );
+      content = Directionality(textDirection: textDirection!, child: content);
     }
 
     return Semantics(
@@ -421,11 +405,11 @@ class ShadChartTooltipContent extends StatelessWidget {
     String? resolvedLabel;
     if (!hideLabel) {
       final rawLabel =
-          (labelKey != null ? effectiveConfig[labelKey]?.label : null) ??
-              label;
+          (labelKey != null ? effectiveConfig[labelKey]?.label : null) ?? label;
       if (rawLabel != null && rawLabel.isNotEmpty) {
-        resolvedLabel =
-            labelFormatter != null ? labelFormatter!(rawLabel) : rawLabel;
+        resolvedLabel = labelFormatter != null
+            ? labelFormatter!(rawLabel)
+            : rawLabel;
       }
     }
 
@@ -433,20 +417,12 @@ class ShadChartTooltipContent extends StatelessWidget {
         items.length == 1 && indicator != ShadChartTooltipIndicator.dot;
 
     final labelStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 12.0,
-        fontWeight: FontWeight.w500,
-        height: 1.3,
-      ),
+      const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w500, height: 1.3),
       color: colors.foreground,
     );
 
     final nameStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 12.0,
-        fontWeight: FontWeight.w400,
-        height: 1.3,
-      ),
+      const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w400, height: 1.3),
       color: colors.mutedForeground,
     );
 
@@ -459,8 +435,9 @@ class ShadChartTooltipContent extends StatelessWidget {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 
-    Widget? headerWidget =
-        resolvedLabel != null ? Text(resolvedLabel, style: labelStyle) : null;
+    Widget? headerWidget = resolvedLabel != null
+        ? Text(resolvedLabel, style: labelStyle)
+        : null;
 
     final rows = <Widget>[];
     for (var i = 0; i < items.length; i++) {
@@ -468,7 +445,8 @@ class ShadChartTooltipContent extends StatelessWidget {
       final seriesCfg =
           effectiveConfig[nameKey ?? item.key] ?? effectiveConfig[item.key];
       final rowName = item.name ?? seriesCfg?.label ?? item.key;
-      final rowColor = item.color ??
+      final rowColor =
+          item.color ??
           seriesCfg?.resolveColor(theme.brightness) ??
           colors.chartColors[i % colors.chartColors.length];
       final rowIcon = item.icon ?? seriesCfg?.icon;
@@ -486,28 +464,28 @@ class ShadChartTooltipContent extends StatelessWidget {
         } else {
           indicatorWidget = switch (indicator) {
             ShadChartTooltipIndicator.dot => Container(
-                width: 10.0,
-                height: 10.0,
-                decoration: BoxDecoration(
-                  color: rowColor,
-                  borderRadius: BorderRadius.circular(2.0),
-                ),
+              width: 10.0,
+              height: 10.0,
+              decoration: BoxDecoration(
+                color: rowColor,
+                borderRadius: BorderRadius.circular(2.0),
               ),
+            ),
             ShadChartTooltipIndicator.line => Container(
-                width: 4.0,
-                height: nestLabel ? 28.0 : 14.0,
-                decoration: BoxDecoration(
-                  color: rowColor,
-                  borderRadius: BorderRadius.circular(2.0),
-                ),
+              width: 4.0,
+              height: nestLabel ? 28.0 : 14.0,
+              decoration: BoxDecoration(
+                color: rowColor,
+                borderRadius: BorderRadius.circular(2.0),
               ),
+            ),
             ShadChartTooltipIndicator.dashed => SizedBox(
-                width: 3.0,
-                height: nestLabel ? 28.0 : 14.0,
-                child: CustomPaint(
-                  painter: _DashedIndicatorPainter(color: rowColor),
-                ),
+              width: 3.0,
+              height: nestLabel ? 28.0 : 14.0,
+              child: CustomPaint(
+                painter: _DashedIndicatorPainter(color: rowColor),
               ),
+            ),
           };
         }
       }
@@ -692,17 +670,14 @@ class ShadChartLegendContent extends StatelessWidget {
 
     if (effectiveKeys.isEmpty) return const SizedBox.shrink();
 
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (verticalAlign == ShadChartLegendAlign.top
             ? const EdgeInsets.only(bottom: 12.0)
             : const EdgeInsets.only(top: 12.0));
 
     final labelStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 12.0,
-        fontWeight: FontWeight.w400,
-        height: 1.3,
-      ),
+      const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w400, height: 1.3),
       color: colors.foreground,
     );
 
@@ -737,7 +712,8 @@ class ShadChartLegendContent extends StatelessWidget {
     required TextStyle labelStyle,
   }) {
     final label = seriesConfig?.label ?? key;
-    final color = seriesConfig?.resolveColor(theme.brightness) ??
+    final color =
+        seriesConfig?.resolveColor(theme.brightness) ??
         theme.colors.chartColors[index % theme.colors.chartColors.length];
 
     Widget? indicator;
@@ -763,10 +739,7 @@ class ShadChartLegendContent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (indicator != null) ...[
-          indicator,
-          const SizedBox(width: 6.0),
-        ],
+        if (indicator != null) ...[indicator, const SizedBox(width: 6.0)],
         Text(label, style: labelStyle),
       ],
     );
@@ -889,7 +862,9 @@ Rect _computeCartesianPlotRect(
 }) {
   const topPad = 12.0;
   final bottomPad = showXAxis ? 28.0 : 12.0;
-  final axisWidth = horizontal ? (showYAxis ? 68.0 : 12.0) : (showYAxis ? 42.0 : 12.0);
+  final axisWidth = horizontal
+      ? (showYAxis ? 68.0 : 12.0)
+      : (showYAxis ? 42.0 : 12.0);
   final farPad = 12.0;
   final leftPad = isRtl ? farPad : axisWidth;
   final rightPad = isRtl ? axisWidth : farPad;
@@ -1001,7 +976,7 @@ Widget _buildCartesianTooltipOverlay({
   required ShadChartConfig? config,
   required ShadChartTooltipIndicator indicator,
   required Widget Function(BuildContext, int, ShadChartDataPoint)?
-      tooltipBuilder,
+  tooltipBuilder,
   required int activeIndex,
   String Function(String label)? labelFormatter,
   String Function(String key, double value)? valueFormatter,
@@ -1031,7 +1006,10 @@ Widget _buildCartesianTooltipOverlay({
   final placeOnLeft = anchorPoint.dx > canvasSize.width * 0.55;
   final leftPos = placeOnLeft
       ? math.max(4.0, anchorPoint.dx - 168.0)
-      : math.min(math.max(4.0, canvasSize.width - 168.0), anchorPoint.dx + 12.0);
+      : math.min(
+          math.max(4.0, canvasSize.width - 168.0),
+          anchorPoint.dx + 12.0,
+        );
   final topPos = math.max(
     4.0,
     math.min(plotRect.top + 8.0, canvasSize.height - 80.0),
@@ -1099,7 +1077,8 @@ class ShadBarChart extends StatefulWidget {
     BuildContext context,
     int index,
     ShadChartDataPoint point,
-  )? tooltipBuilder;
+  )?
+  tooltipBuilder;
   final int? initialActiveIndex;
   final ValueChanged<int?>? onActiveIndexChanged;
   final double? height;
@@ -1152,7 +1131,9 @@ class _ShadBarChartState extends State<ShadBarChart> {
       return idx.clamp(0, widget.data.length - 1);
     } else {
       final step = plot.width / widget.data.length;
-      final relX = isRtl ? (plot.right - localPos.dx) : (localPos.dx - plot.left);
+      final relX = isRtl
+          ? (plot.right - localPos.dx)
+          : (localPos.dx - plot.left);
       final idx = (relX / step).floor();
       return idx.clamp(0, widget.data.length - 1);
     }
@@ -1210,10 +1191,12 @@ class _ShadBarChartState extends State<ShadBarChart> {
 
     Widget chartCanvas = LayoutBuilder(
       builder: (context, constraints) {
-        final fallbackHeight = widget.height ??
+        final fallbackHeight =
+            widget.height ??
             (constraints.hasBoundedHeight ? constraints.maxHeight : 220.0);
-        final resolvedWidth =
-            constraints.hasBoundedWidth ? constraints.maxWidth : 320.0;
+        final resolvedWidth = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : 320.0;
         final size = Size(resolvedWidth, fallbackHeight);
         final plot = _computeCartesianPlotRect(
           size,
@@ -1228,7 +1211,8 @@ class _ShadBarChartState extends State<ShadBarChart> {
           width: size.width,
           height: size.height,
           child: MouseRegion(
-            onHover: (e) => _setHover(_hitTestIndex(e.localPosition, size, isRtl)),
+            onHover: (e) =>
+                _setHover(_hitTestIndex(e.localPosition, size, isRtl)),
             onExit: (_) => _setHover(null),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -1385,15 +1369,20 @@ class _ShadBarChartPainter extends CustomPainter {
     for (var t = 0; t <= tickCount; t++) {
       final ratio = t / tickCount;
       final tickVal = maxVal * ratio;
-      final tickText =
-          yAxisFormatter != null ? yAxisFormatter!(tickVal) : _formatAxisTick(tickVal);
+      final tickText = yAxisFormatter != null
+          ? yAxisFormatter!(tickVal)
+          : _formatAxisTick(tickVal);
 
       if (horizontal) {
         final x = isRtl
             ? plot.right - plot.width * ratio
             : plot.left + plot.width * ratio;
         if (showGrid) {
-          canvas.drawLine(Offset(x, plot.top), Offset(x, plot.bottom), gridPaint);
+          canvas.drawLine(
+            Offset(x, plot.top),
+            Offset(x, plot.bottom),
+            gridPaint,
+          );
         }
         if (showXAxis) {
           _paintText(
@@ -1407,7 +1396,11 @@ class _ShadBarChartPainter extends CustomPainter {
       } else {
         final y = plot.bottom - plot.height * ratio;
         if (showGrid) {
-          canvas.drawLine(Offset(plot.left, y), Offset(plot.right, y), gridPaint);
+          canvas.drawLine(
+            Offset(plot.left, y),
+            Offset(plot.right, y),
+            gridPaint,
+          );
         }
         if (showYAxis) {
           _paintText(
@@ -1450,8 +1443,9 @@ class _ShadBarChartPainter extends CustomPainter {
     for (var i = 0; i < n; i++) {
       final pt = data[i];
       final rawLabel = pt.label;
-      final labelText =
-          xAxisFormatter != null ? xAxisFormatter!(rawLabel) : rawLabel;
+      final labelText = xAxisFormatter != null
+          ? xAxisFormatter!(rawLabel)
+          : rawLabel;
 
       if (horizontal) {
         final slotTop = plot.top + i * slotExtent;
@@ -1478,9 +1472,7 @@ class _ShadBarChartPainter extends CustomPainter {
           for (var s = 0; s < sCount; s++) {
             final v = math.max(0.0, pt.valueOf(seriesKeys[s]));
             final segW = (v / maxVal) * plot.width;
-            final leftX = isRtl
-                ? plot.right - accum - segW
-                : plot.left + accum;
+            final leftX = isRtl ? plot.right - accum - segW : plot.left + accum;
             accum += segW;
             final rect = Rect.fromLTWH(leftX, groupTop, segW, groupHeight);
             final r = Radius.circular(barRadius);
@@ -1502,8 +1494,10 @@ class _ShadBarChartPainter extends CustomPainter {
           }
         } else {
           final innerGap = sCount > 1 ? 3.0 : 0.0;
-          final barH =
-              math.max(2.0, (groupHeight - innerGap * (sCount - 1)) / sCount);
+          final barH = math.max(
+            2.0,
+            (groupHeight - innerGap * (sCount - 1)) / sCount,
+          );
           for (var s = 0; s < sCount; s++) {
             final v = math.max(0.0, pt.valueOf(seriesKeys[s]));
             final barW = (v / maxVal) * plot.width;
@@ -1566,14 +1560,15 @@ class _ShadBarChartPainter extends CustomPainter {
           }
         } else {
           final innerGap = sCount > 1 ? 3.0 : 0.0;
-          final barW =
-              math.max(2.0, (groupWidth - innerGap * (sCount - 1)) / sCount);
+          final barW = math.max(
+            2.0,
+            (groupWidth - innerGap * (sCount - 1)) / sCount,
+          );
           for (var s = 0; s < sCount; s++) {
             final v = math.max(0.0, pt.valueOf(seriesKeys[s]));
             final barH = (v / maxVal) * plot.height;
             final barLeft = groupLeft + s * (barW + innerGap);
-            final rect =
-                Rect.fromLTWH(barLeft, plot.bottom - barH, barW, barH);
+            final rect = Rect.fromLTWH(barLeft, plot.bottom - barH, barW, barH);
             final r = Radius.circular(math.min(barRadius, barW / 2.0));
             final paint = Paint()
               ..color = (sCount == 1 && pt.color != null)
@@ -1661,7 +1656,8 @@ class ShadLineChart extends StatefulWidget {
     BuildContext context,
     int index,
     ShadChartDataPoint point,
-  )? tooltipBuilder;
+  )?
+  tooltipBuilder;
   final int? initialActiveIndex;
   final ValueChanged<int?>? onActiveIndexChanged;
   final double? height;
@@ -1711,7 +1707,10 @@ class _ShadLineChartState extends State<ShadLineChart> {
 
     final relX = isRtl ? (plot.right - localPos.dx) : (localPos.dx - plot.left);
     final t = (relX / plot.width).clamp(0.0, 1.0);
-    return (t * (widget.data.length - 1)).round().clamp(0, widget.data.length - 1);
+    return (t * (widget.data.length - 1)).round().clamp(
+      0,
+      widget.data.length - 1,
+    );
   }
 
   Offset _anchorForIndex(int index, Rect plot, bool isRtl) {
@@ -1719,7 +1718,9 @@ class _ShadLineChartState extends State<ShadLineChart> {
       return Offset(plot.center.dx, plot.top + 16.0);
     }
     final ratio = index / (widget.data.length - 1);
-    final x = isRtl ? plot.right - ratio * plot.width : plot.left + ratio * plot.width;
+    final x = isRtl
+        ? plot.right - ratio * plot.width
+        : plot.left + ratio * plot.width;
     return Offset(x, plot.top + 16.0);
   }
 
@@ -1762,10 +1763,12 @@ class _ShadLineChartState extends State<ShadLineChart> {
 
     Widget chartCanvas = LayoutBuilder(
       builder: (context, constraints) {
-        final fallbackHeight = widget.height ??
+        final fallbackHeight =
+            widget.height ??
             (constraints.hasBoundedHeight ? constraints.maxHeight : 220.0);
-        final resolvedWidth =
-            constraints.hasBoundedWidth ? constraints.maxWidth : 320.0;
+        final resolvedWidth = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : 320.0;
         final size = Size(resolvedWidth, fallbackHeight);
         final plot = _computeCartesianPlotRect(
           size,
@@ -1780,7 +1783,8 @@ class _ShadLineChartState extends State<ShadLineChart> {
           width: size.width,
           height: size.height,
           child: MouseRegion(
-            onHover: (e) => _setHover(_hitTestIndex(e.localPosition, size, isRtl)),
+            onHover: (e) =>
+                _setHover(_hitTestIndex(e.localPosition, size, isRtl)),
             onExit: (_) => _setHover(null),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -1896,9 +1900,9 @@ class ShadAreaChart extends StatefulWidget {
     this.height,
     this.semanticLabel,
   }) : assert(
-          fillOpacity >= 0.0 && fillOpacity <= 1.0,
-          'fillOpacity must be between 0.0 and 1.0.',
-        );
+         fillOpacity >= 0.0 && fillOpacity <= 1.0,
+         'fillOpacity must be between 0.0 and 1.0.',
+       );
 
   final List<ShadChartDataPoint> data;
   final List<String>? seriesKeys;
@@ -1923,7 +1927,8 @@ class ShadAreaChart extends StatefulWidget {
     BuildContext context,
     int index,
     ShadChartDataPoint point,
-  )? tooltipBuilder;
+  )?
+  tooltipBuilder;
   final int? initialActiveIndex;
   final ValueChanged<int?>? onActiveIndexChanged;
   final double? height;
@@ -1973,7 +1978,10 @@ class _ShadAreaChartState extends State<ShadAreaChart> {
 
     final relX = isRtl ? (plot.right - localPos.dx) : (localPos.dx - plot.left);
     final t = (relX / plot.width).clamp(0.0, 1.0);
-    return (t * (widget.data.length - 1)).round().clamp(0, widget.data.length - 1);
+    return (t * (widget.data.length - 1)).round().clamp(
+      0,
+      widget.data.length - 1,
+    );
   }
 
   Offset _anchorForIndex(int index, Rect plot, bool isRtl) {
@@ -1981,7 +1989,9 @@ class _ShadAreaChartState extends State<ShadAreaChart> {
       return Offset(plot.center.dx, plot.top + 16.0);
     }
     final ratio = index / (widget.data.length - 1);
-    final x = isRtl ? plot.right - ratio * plot.width : plot.left + ratio * plot.width;
+    final x = isRtl
+        ? plot.right - ratio * plot.width
+        : plot.left + ratio * plot.width;
     return Offset(x, plot.top + 16.0);
   }
 
@@ -2024,10 +2034,12 @@ class _ShadAreaChartState extends State<ShadAreaChart> {
 
     Widget chartCanvas = LayoutBuilder(
       builder: (context, constraints) {
-        final fallbackHeight = widget.height ??
+        final fallbackHeight =
+            widget.height ??
             (constraints.hasBoundedHeight ? constraints.maxHeight : 220.0);
-        final resolvedWidth =
-            constraints.hasBoundedWidth ? constraints.maxWidth : 320.0;
+        final resolvedWidth = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : 320.0;
         final size = Size(resolvedWidth, fallbackHeight);
         final plot = _computeCartesianPlotRect(
           size,
@@ -2042,7 +2054,8 @@ class _ShadAreaChartState extends State<ShadAreaChart> {
           width: size.width,
           height: size.height,
           child: MouseRegion(
-            onHover: (e) => _setHover(_hitTestIndex(e.localPosition, size, isRtl)),
+            onHover: (e) =>
+                _setHover(_hitTestIndex(e.localPosition, size, isRtl)),
             onExit: (_) => _setHover(null),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -2257,7 +2270,11 @@ class _ShadLineAreaChartPainter extends CustomPainter {
       final guidePaint = Paint()
         ..color = colors.border
         ..strokeWidth = 1.0;
-      canvas.drawLine(Offset(gx, plot.top), Offset(gx, plot.bottom), guidePaint);
+      canvas.drawLine(
+        Offset(gx, plot.top),
+        Offset(gx, plot.bottom),
+        guidePaint,
+      );
     }
 
     final cumulative = List<double>.filled(n, 0.0);
@@ -2397,14 +2414,14 @@ class ShadPieChart extends StatefulWidget {
     this.onActiveIndexChanged,
     this.height,
     this.semanticLabel,
-  })  : assert(
-          slices != null || data != null,
-          'Either slices or data must be provided.',
-        ),
-        assert(
-          innerRadiusRatio >= 0.0 && innerRadiusRatio < 0.95,
-          'innerRadiusRatio must be in [0.0, 0.95).',
-        );
+  }) : assert(
+         slices != null || data != null,
+         'Either slices or data must be provided.',
+       ),
+       assert(
+         innerRadiusRatio >= 0.0 && innerRadiusRatio < 0.95,
+         'innerRadiusRatio must be in [0.0, 0.95).',
+       );
 
   /// Explicit pie slices.
   final List<ShadPieChartSlice>? slices;
@@ -2487,11 +2504,17 @@ class _ShadPieChartState extends State<ShadPieChart> {
     Size size,
     List<ShadPieChartSlice> slices,
   ) {
-    final total = slices.fold<double>(0.0, (s, item) => s + math.max(0.0, item.value));
+    final total = slices.fold<double>(
+      0.0,
+      (s, item) => s + math.max(0.0, item.value),
+    );
     if (total <= 0) return null;
 
     final center = Offset(size.width / 2.0, size.height / 2.0);
-    final outerRadius = math.max(1.0, math.min(size.width, size.height) / 2.0 - 10.0);
+    final outerRadius = math.max(
+      1.0,
+      math.min(size.width, size.height) / 2.0 - 10.0,
+    );
     final innerRadius = outerRadius * widget.innerRadiusRatio;
 
     final dx = localPos.dx - center.dx;
@@ -2549,7 +2572,8 @@ class _ShadPieChartState extends State<ShadPieChart> {
             verticalAlign: widget.legendAlign,
             config: {
               for (var i = 0; i < resolvedSlices.length; i++)
-                resolvedSlices[i].key: effectiveConfig[resolvedSlices[i].key] ??
+                resolvedSlices[i].key:
+                    effectiveConfig[resolvedSlices[i].key] ??
                     ShadChartSeriesConfig(
                       label: resolvedSlices[i].label ?? resolvedSlices[i].key,
                       color: sliceColors[i],
@@ -2560,10 +2584,12 @@ class _ShadPieChartState extends State<ShadPieChart> {
 
     Widget chartCanvas = LayoutBuilder(
       builder: (context, constraints) {
-        final fallbackHeight = widget.height ??
+        final fallbackHeight =
+            widget.height ??
             (constraints.hasBoundedHeight ? constraints.maxHeight : 220.0);
-        final resolvedWidth =
-            constraints.hasBoundedWidth ? constraints.maxWidth : 240.0;
+        final resolvedWidth = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : 240.0;
         final size = Size(resolvedWidth, fallbackHeight);
         final activeIdx = _activeIndex;
 
@@ -2578,9 +2604,8 @@ class _ShadPieChartState extends State<ShadPieChart> {
           width: size.width,
           height: size.height,
           child: MouseRegion(
-            onHover: (e) => _setHover(
-              _hitTestSlice(e.localPosition, size, resolvedSlices),
-            ),
+            onHover: (e) =>
+                _setHover(_hitTestSlice(e.localPosition, size, resolvedSlices)),
             onExit: (_) => _setHover(null),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -2648,7 +2673,8 @@ class _ShadPieChartState extends State<ShadPieChart> {
                           items: [
                             ShadChartTooltipItem(
                               key: activeSlice.key,
-                              name: effectiveConfig[activeSlice.key]?.label ??
+                              name:
+                                  effectiveConfig[activeSlice.key]?.label ??
                                   activeSlice.label ??
                                   activeSlice.key,
                               value: activeSlice.value,
@@ -2709,13 +2735,17 @@ class _ShadPieChartPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final total =
-        slices.fold<double>(0.0, (s, item) => s + math.max(0.0, item.value));
+    final total = slices.fold<double>(
+      0.0,
+      (s, item) => s + math.max(0.0, item.value),
+    );
     if (total <= 0 || slices.isEmpty) return;
 
     final center = Offset(size.width / 2.0, size.height / 2.0);
-    final baseOuter =
-        math.max(1.0, math.min(size.width, size.height) / 2.0 - 10.0);
+    final baseOuter = math.max(
+      1.0,
+      math.min(size.width, size.height) / 2.0 - 10.0,
+    );
     final innerRadius = baseOuter * innerRadiusRatio;
 
     var startAngle = -math.pi / 2.0;

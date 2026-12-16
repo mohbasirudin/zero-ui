@@ -4,11 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
 
-enum _ShadTableSection {
-  header,
-  body,
-  footer,
-}
+enum _ShadTableSection { header, body, footer }
 
 class _ShadTableLayoutScope extends InheritedWidget {
   const _ShadTableLayoutScope({
@@ -40,10 +36,7 @@ class _ShadTableLayoutScope extends InheritedWidget {
 }
 
 class _ShadTableRowMeta extends InheritedWidget {
-  const _ShadTableRowMeta({
-    required this.isLastRow,
-    required super.child,
-  });
+  const _ShadTableRowMeta({required this.isLastRow, required super.child});
 
   final bool isLastRow;
 
@@ -79,9 +72,9 @@ class ShadTable extends StatelessWidget {
     this.textDirection,
     this.semanticLabel,
   }) : assert(
-          children != null || header != null || body != null || footer != null,
-          'Provide children or at least one of header, body, or footer.',
-        );
+         children != null || header != null || body != null || footer != null,
+         'Provide children or at least one of header, body, or footer.',
+       );
 
   /// Composable sections (`ShadTableHeader`, `ShadTableBody`,
   /// `ShadTableFooter`, `ShadTableCaption`).
@@ -229,10 +222,14 @@ class ShadTable extends StatelessWidget {
           }
         }
 
-        final effectiveMinTableWidth =
-            math.max(requiredMinWidth, minWidth ?? 0.0);
-        final resolvedTableWidth =
-            math.max(viewportWidth, effectiveMinTableWidth);
+        final effectiveMinTableWidth = math.max(
+          requiredMinWidth,
+          minWidth ?? 0.0,
+        );
+        final resolvedTableWidth = math.max(
+          viewportWidth,
+          effectiveMinTableWidth,
+        );
         final remainingWidth = math.max(0.0, resolvedTableWidth - fixedTotal);
 
         final resolvedColWidths = List<double>.generate(colCount, (i) {
@@ -255,8 +252,8 @@ class ShadTable extends StatelessWidget {
                   section: section is ShadTableHeader
                       ? _ShadTableSection.header
                       : section is ShadTableFooter
-                          ? _ShadTableSection.footer
-                          : _ShadTableSection.body,
+                      ? _ShadTableSection.footer
+                      : _ShadTableSection.body,
                   child: section,
                 ),
             ],
@@ -270,10 +267,7 @@ class ShadTable extends StatelessWidget {
               borderRadius: radius,
               border: Border.all(color: colors.border, width: 1.0),
             ),
-            child: ClipRRect(
-              borderRadius: radius,
-              child: tableColumn,
-            ),
+            child: ClipRRect(borderRadius: radius, child: tableColumn),
           );
         }
 
@@ -290,26 +284,16 @@ class ShadTable extends StatelessWidget {
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            scrollable,
-            ...captions,
-          ],
+          children: [scrollable, ...captions],
         );
       },
     );
 
     if (textDirection != null) {
-      result = Directionality(
-        textDirection: textDirection!,
-        child: result,
-      );
+      result = Directionality(textDirection: textDirection!, child: result);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: result,
-    );
+    return Semantics(container: true, label: semanticLabel, child: result);
   }
 }
 
@@ -331,10 +315,7 @@ class ShadTableHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < children.length; i++)
-          _ShadTableRowMeta(
-            isLastRow: false,
-            child: children[i],
-          ),
+          _ShadTableRowMeta(isLastRow: false, child: children[i]),
       ],
     );
 
@@ -348,10 +329,7 @@ class ShadTableHeader extends StatelessWidget {
 
 /// Main body section of a [ShadTable], matching shadcn/ui `TableBody`.
 class ShadTableBody extends StatelessWidget {
-  const ShadTableBody({
-    super.key,
-    required this.children,
-  });
+  const ShadTableBody({super.key, required this.children});
 
   final List<Widget> children;
 
@@ -394,10 +372,7 @@ class ShadTableFooter extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor ?? colors.muted.withValues(alpha: 0.5),
         border: Border(
-          top: BorderSide(
-            color: borderColor ?? colors.border,
-            width: 1.0,
-          ),
+          top: BorderSide(color: borderColor ?? colors.border, width: 1.0),
         ),
       ),
       child: DefaultTextStyle.merge(
@@ -475,7 +450,8 @@ class _ShadTableRowState extends State<ShadTableRow> {
     final isHeader = layoutScope?.section == _ShadTableSection.header;
     final isHoverable = (layoutScope?.hoverable ?? true) && !isHeader;
     final isLastRow = rowMeta?.isLastRow ?? false;
-    final shouldShowBorder = widget.showBottomBorder ?? (isHeader || !isLastRow);
+    final shouldShowBorder =
+        widget.showBottomBorder ?? (isHeader || !isLastRow);
 
     final Color bgColor;
     if (widget.backgroundColor != null) {
@@ -496,7 +472,11 @@ class _ShadTableRowState extends State<ShadTableRow> {
       final span = math.max(1, _colSpanOf(cell));
       if (colWidths != null && colWidths.isNotEmpty) {
         var spanWidth = 0.0;
-        for (var c = colCursor; c < colCursor + span && c < colWidths.length; c++) {
+        for (
+          var c = colCursor;
+          c < colCursor + span && c < colWidths.length;
+          c++
+        ) {
           spanWidth += colWidths[c];
         }
         rowCells.add(SizedBox(width: spanWidth, child: cell));
@@ -597,8 +577,9 @@ class ShadTableHead extends StatelessWidget {
       TextAlign.end => AlignmentDirectional.centerEnd,
       TextAlign.center => Alignment.center,
       TextAlign.left => Alignment.centerLeft,
-      TextAlign.start || TextAlign.justify || null =>
-        AlignmentDirectional.centerStart,
+      TextAlign.start ||
+      TextAlign.justify ||
+      null => AlignmentDirectional.centerStart,
     };
   }
 
@@ -671,8 +652,9 @@ class ShadTableCell extends StatelessWidget {
       TextAlign.end => AlignmentDirectional.centerEnd,
       TextAlign.center => Alignment.center,
       TextAlign.left => Alignment.centerLeft,
-      TextAlign.start || TextAlign.justify || null =>
-        AlignmentDirectional.centerStart,
+      TextAlign.start ||
+      TextAlign.justify ||
+      null => AlignmentDirectional.centerStart,
     };
   }
 
@@ -680,10 +662,7 @@ class ShadTableCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.body,
-          color: theme.colors.foreground,
-        )
+        .resolve(theme.typography.body, color: theme.colors.foreground)
         .merge(style);
 
     return Container(
@@ -708,9 +687,9 @@ class ShadTableCaption extends StatelessWidget {
     this.textAlign = TextAlign.center,
     this.style,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -722,10 +701,7 @@ class ShadTableCaption extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return Padding(

@@ -152,8 +152,8 @@ class ShadBadge extends StatelessWidget {
     );
 
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusFull;
-    final effectivePadding = padding ??
-        const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0);
+    final effectivePadding =
+        padding ?? const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0);
     final isLinkUnderline =
         variant == ShadBadgeVariant.link && (hovered || pressed);
 
@@ -168,15 +168,9 @@ class ShadBadge extends StatelessWidget {
         );
 
     final rowChildren = <Widget>[
-      if (leading != null) ...[
-        leading!,
-        SizedBox(width: gap),
-      ],
+      if (leading != null) ...[leading!, SizedBox(width: gap)],
       child,
-      if (trailing != null) ...[
-        SizedBox(width: gap),
-        trailing!,
-      ],
+      if (trailing != null) ...[SizedBox(width: gap), trailing!],
     ];
 
     final shadows = shadFocusRingShadows(
@@ -199,10 +193,7 @@ class ShadBadge extends StatelessWidget {
       child: DefaultTextStyle.merge(
         style: textStyle,
         child: IconTheme(
-          data: IconThemeData(
-            color: resolved.foreground,
-            size: 12.0,
-          ),
+          data: IconThemeData(color: resolved.foreground, size: 12.0),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -229,10 +220,7 @@ class ShadBadge extends StatelessWidget {
         pressed: false,
       );
       if (semanticLabel != null) {
-        return Semantics(
-          label: semanticLabel,
-          child: surface,
-        );
+        return Semantics(label: semanticLabel, child: surface);
       }
       return surface;
     }

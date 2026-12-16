@@ -5,10 +5,7 @@ import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 
 /// Layout orientation for [ShadTabs].
-enum ShadTabsOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadTabsOrientation { horizontal, vertical }
 
 /// Visual style variant for [ShadTabsList].
 enum ShadTabsListVariant {
@@ -50,13 +47,14 @@ class ShadTabsScope extends InheritedWidget {
   final ShadTabsOrientation orientation;
   final ValueChanged<String> selectTab;
   final void Function(String value, FocusNode node, {required bool disabled})
-      registerTrigger;
+  registerTrigger;
   final void Function(String value, FocusNode node) unregisterTrigger;
   final KeyEventResult Function(
     String currentValue,
     KeyEvent event,
     TextDirection dir,
-  ) handleTriggerKeyEvent;
+  )
+  handleTriggerKeyEvent;
 
   static ShadTabsScope? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<ShadTabsScope>();
@@ -76,10 +74,7 @@ class ShadTabsScope extends InheritedWidget {
 }
 
 class _ShadTabsListScope extends InheritedWidget {
-  const _ShadTabsListScope({
-    required this.variant,
-    required super.child,
-  });
+  const _ShadTabsListScope({required this.variant, required super.child});
 
   final ShadTabsListVariant variant;
 
@@ -115,9 +110,9 @@ class ShadTabs extends StatefulWidget {
     this.children,
     this.child,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   /// Controlled active tab value.
   final String? value;
@@ -254,7 +249,9 @@ class _ShadTabsState extends State<ShadTabs> {
 
     if (delta != null) {
       final nextPos = (currentPos + delta) % enabledIndices.length;
-      final wrappedPos = nextPos < 0 ? nextPos + enabledIndices.length : nextPos;
+      final wrappedPos = nextPos < 0
+          ? nextPos + enabledIndices.length
+          : nextPos;
       _activateTriggerAt(enabledIndices[wrappedPos]);
       return KeyEventResult.handled;
     }
@@ -299,10 +296,7 @@ class _ShadTabsState extends State<ShadTabs> {
     }
 
     if (widget.textDirection != null) {
-      body = Directionality(
-        textDirection: widget.textDirection!,
-        child: body,
-      );
+      body = Directionality(textDirection: widget.textDirection!, child: body);
     }
 
     return ShadTabsScope(
@@ -360,7 +354,8 @@ class ShadTabsList extends StatelessWidget {
     final effectivePadding =
         padding ?? (isLine ? EdgeInsets.zero : const EdgeInsets.all(3.0));
     final effectiveRadius =
-        borderRadius ?? (isLine ? BorderRadius.zero : theme.radii.borderRadiusMd);
+        borderRadius ??
+        (isLine ? BorderRadius.zero : theme.radii.borderRadiusMd);
 
     final BoxDecoration decoration = isLine
         ? BoxDecoration(
@@ -369,9 +364,7 @@ class ShadTabsList extends StatelessWidget {
                 ? BorderDirectional(
                     end: BorderSide(color: c.border, width: 1.0),
                   )
-                : Border(
-                    bottom: BorderSide(color: c.border, width: 1.0),
-                  ),
+                : Border(bottom: BorderSide(color: c.border, width: 1.0)),
           )
         : BoxDecoration(
             color: backgroundColor ?? c.muted,
@@ -436,9 +429,9 @@ class ShadTabsTrigger extends StatefulWidget {
     this.padding,
     this.semanticLabel,
   }) : assert(
-          child != null || leading != null || trailing != null,
-          'Provide at least one of child, leading, or trailing.',
-        );
+         child != null || leading != null || trailing != null,
+         'Provide at least one of child, leading, or trailing.',
+       );
 
   final String value;
   final Widget? child;
@@ -528,7 +521,8 @@ class _ShadTabsTriggerState extends State<ShadTabsTrigger> {
     final isVertical = orientation == ShadTabsOrientation.vertical;
     final isLine = listScope?.variant == ShadTabsListVariant.line;
 
-    final effectivePadding = widget.padding ??
+    final effectivePadding =
+        widget.padding ??
         (isLine
             ? const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0)
             : const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0));
@@ -552,13 +546,14 @@ class _ShadTabsTriggerState extends State<ShadTabsTrigger> {
           final Color fg = isActive
               ? c.foreground
               : (state.hovered && !state.disabled
-                  ? c.foreground
-                  : c.mutedForeground);
+                    ? c.foreground
+                    : c.mutedForeground);
 
           final BoxDecoration decoration;
           if (isLine) {
-            final indicatorColor =
-                isActive ? c.foreground : const Color(0x00000000);
+            final indicatorColor = isActive
+                ? c.foreground
+                : const Color(0x00000000);
             decoration = BoxDecoration(
               color: const Color(0x00000000),
               border: isVertical
@@ -568,10 +563,7 @@ class _ShadTabsTriggerState extends State<ShadTabsTrigger> {
                   : Border(
                       bottom: BorderSide(color: indicatorColor, width: 2.0),
                     ),
-              boxShadow: shadFocusRingShadows(
-                theme,
-                focused: state.focused,
-              ),
+              boxShadow: shadFocusRingShadows(theme, focused: state.focused),
             );
           } else {
             final bg = isActive
@@ -673,8 +665,9 @@ class ShadTabsContent extends StatelessWidget {
     final scope = ShadTabsScope.maybeOf(context);
     final isActive = scope?.activeValue == value;
 
-    Widget content =
-        padding != null ? Padding(padding: padding!, child: child) : child;
+    Widget content = padding != null
+        ? Padding(padding: padding!, child: child)
+        : child;
 
     if (maintainState) {
       return Offstage(
@@ -697,10 +690,6 @@ class ShadTabsContent extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }

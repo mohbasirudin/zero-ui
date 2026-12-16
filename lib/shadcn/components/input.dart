@@ -56,18 +56,18 @@ class ShadInput extends StatefulWidget {
     this.cursorColor,
     this.selectionColor,
     this.semanticLabel,
-  })  : assert(
-          controller == null || initialValue == null,
-          'Cannot provide both controller and initialValue.',
-        ),
-        assert(
-          maxLength == null || maxLength > 0,
-          'maxLength must be greater than zero.',
-        ),
-        assert(
-          obscuringCharacter.length == 1,
-          'obscuringCharacter must be a single character.',
-        );
+  }) : assert(
+         controller == null || initialValue == null,
+         'Cannot provide both controller and initialValue.',
+       ),
+       assert(
+         maxLength == null || maxLength > 0,
+         'maxLength must be greater than zero.',
+       ),
+       assert(
+         obscuringCharacter.length == 1,
+         'obscuringCharacter must be a single character.',
+       );
 
   /// Optional external controller for reading and mutating the input text.
   final TextEditingController? controller;
@@ -218,8 +218,9 @@ class _ShadInputState extends State<ShadInput> {
     super.didUpdateWidget(oldWidget);
 
     if (widget.controller != oldWidget.controller) {
-      (oldWidget.controller ?? _internalController)
-          ?.removeListener(_handleControllerChanged);
+      (oldWidget.controller ?? _internalController)?.removeListener(
+        _handleControllerChanged,
+      );
       if (oldWidget.controller == null && widget.controller != null) {
         _internalController?.dispose();
         _internalController = null;
@@ -231,8 +232,9 @@ class _ShadInputState extends State<ShadInput> {
     }
 
     if (widget.focusNode != oldWidget.focusNode) {
-      (oldWidget.focusNode ?? _internalFocusNode)
-          ?.removeListener(_handleFocusChanged);
+      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
+        _handleFocusChanged,
+      );
       if (oldWidget.focusNode == null && widget.focusNode != null) {
         _internalFocusNode?.dispose();
         _internalFocusNode = null;
@@ -299,7 +301,8 @@ class _ShadInputState extends State<ShadInput> {
     final effectiveHeight = widget.height ?? 36.0;
     final effectivePadding =
         widget.padding ?? const EdgeInsets.symmetric(horizontal: 12.0);
-    final effectiveRadius = widget.borderRadius ??
+    final effectiveRadius =
+        widget.borderRadius ??
         groupScope?.borderRadius ??
         theme.radii.borderRadiusMd;
 
@@ -313,12 +316,12 @@ class _ShadInputState extends State<ShadInput> {
 
     final List<TextInputFormatter>? formatters =
         (widget.inputFormatters != null || widget.maxLength != null)
-            ? <TextInputFormatter>[
-                ...?widget.inputFormatters,
-                if (widget.maxLength != null)
-                  LengthLimitingTextInputFormatter(widget.maxLength),
-              ]
-            : null;
+        ? <TextInputFormatter>[
+            ...?widget.inputFormatters,
+            if (widget.maxLength != null)
+              LengthLimitingTextInputFormatter(widget.maxLength),
+          ]
+        : null;
 
     final Color bgColor;
     final BoxBorder? border;
@@ -329,13 +332,14 @@ class _ShadInputState extends State<ShadInput> {
       border = null;
       shadows = null;
     } else {
-      bgColor = widget.backgroundColor ??
+      bgColor =
+          widget.backgroundColor ??
           (isDark ? c.input.withValues(alpha: 0.3) : const Color(0x00000000));
       final resolvedBorderColor = widget.invalid
           ? c.destructive
           : (_focused && widget.enabled
-              ? c.ring
-              : (widget.borderColor ?? c.input));
+                ? c.ring
+                : (widget.borderColor ?? c.input));
       border = Border.all(color: resolvedBorderColor, width: 1.0);
       shadows = shadFocusRingShadows(
         theme,
@@ -392,10 +396,7 @@ class _ShadInputState extends State<ShadInput> {
       ],
     );
 
-    final slotIconTheme = IconThemeData(
-      size: 16.0,
-      color: c.mutedForeground,
-    );
+    final slotIconTheme = IconThemeData(size: 16.0, color: c.mutedForeground);
     final slotTextStyle = effectiveTextStyle.copyWith(color: c.mutedForeground);
 
     Widget content = Row(
@@ -466,9 +467,7 @@ class _ShadInputState extends State<ShadInput> {
         cursor: SystemMouseCursors.forbidden,
         child: ExcludeFocus(
           excluding: true,
-          child: IgnorePointer(
-            child: Opacity(opacity: 0.5, child: box),
-          ),
+          child: IgnorePointer(child: Opacity(opacity: 0.5, child: box)),
         ),
       );
     }

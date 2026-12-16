@@ -8,69 +8,79 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadResizablePanelGroup', () {
-    testWidgets('renders horizontal panels with defaultSize and resizes via drag', (
-      tester,
-    ) async {
-      List<double>? latestLayout;
+    testWidgets(
+      'renders horizontal panels with defaultSize and resizes via drag',
+      (tester) async {
+        List<double>? latestLayout;
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: SizedBox(
-            width: 414, // 400px panels + 14px handle (withHandle: true)
-            height: 200,
-            child: ShadResizablePanelGroup(
-              direction: ShadResizableDirection.horizontal,
-              onLayout: (sizes) => latestLayout = sizes,
-              children: const [
-                ShadResizablePanel(
-                  defaultSize: 50,
-                  minSize: 20,
-                  maxSize: 80,
-                  child: Center(child: Text('Left Panel')),
-                ),
-                ShadResizableHandle(withHandle: true),
-                ShadResizablePanel(
-                  defaultSize: 50,
-                  minSize: 20,
-                  maxSize: 80,
-                  child: Center(child: Text('Right Panel')),
-                ),
-              ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: SizedBox(
+              width: 414, // 400px panels + 14px handle (withHandle: true)
+              height: 200,
+              child: ShadResizablePanelGroup(
+                direction: ShadResizableDirection.horizontal,
+                onLayout: (sizes) => latestLayout = sizes,
+                children: const [
+                  ShadResizablePanel(
+                    defaultSize: 50,
+                    minSize: 20,
+                    maxSize: 80,
+                    child: Center(child: Text('Left Panel')),
+                  ),
+                  ShadResizableHandle(withHandle: true),
+                  ShadResizablePanel(
+                    defaultSize: 50,
+                    minSize: 20,
+                    maxSize: 80,
+                    child: Center(child: Text('Right Panel')),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Left Panel'), findsOneWidget);
-      expect(find.text('Right Panel'), findsOneWidget);
-      expect(find.byType(ShadIcon), findsOneWidget);
+        expect(find.text('Left Panel'), findsOneWidget);
+        expect(find.text('Right Panel'), findsOneWidget);
+        expect(find.byType(ShadIcon), findsOneWidget);
 
-      final initialLeftWidth =
-          tester.getSize(find.byType(ShadResizablePanel).first).width;
-      final initialRightWidth =
-          tester.getSize(find.byType(ShadResizablePanel).last).width;
-      expect(initialLeftWidth, closeTo(200.0, 1.0));
-      expect(initialRightWidth, closeTo(200.0, 1.0));
+        final initialLeftWidth = tester
+            .getSize(find.byType(ShadResizablePanel).first)
+            .width;
+        final initialRightWidth = tester
+            .getSize(find.byType(ShadResizablePanel).last)
+            .width;
+        expect(initialLeftWidth, closeTo(200.0, 1.0));
+        expect(initialRightWidth, closeTo(200.0, 1.0));
 
-      // Drag handle right by +80px (+20%).
-      await tester.drag(find.byType(ShadResizableHandle), const Offset(80, 0));
-      await tester.pump();
+        // Drag handle right by +80px (+20%).
+        await tester.drag(
+          find.byType(ShadResizableHandle),
+          const Offset(80, 0),
+        );
+        await tester.pump();
 
-      expect(latestLayout, isNotNull);
-      expect(latestLayout![0], closeTo(70.0, 1.5));
-      expect(latestLayout![1], closeTo(30.0, 1.5));
+        expect(latestLayout, isNotNull);
+        expect(latestLayout![0], closeTo(70.0, 1.5));
+        expect(latestLayout![1], closeTo(30.0, 1.5));
 
-      final resizedLeftWidth =
-          tester.getSize(find.byType(ShadResizablePanel).first).width;
-      expect(resizedLeftWidth, closeTo(280.0, 4.0));
+        final resizedLeftWidth = tester
+            .getSize(find.byType(ShadResizablePanel).first)
+            .width;
+        expect(resizedLeftWidth, closeTo(280.0, 4.0));
 
-      // Drag further past maxSize (80%) -> clamps at 80/20.
-      await tester.drag(find.byType(ShadResizableHandle), const Offset(200, 0));
-      await tester.pump();
-      expect(latestLayout![0], closeTo(80.0, 0.5));
-      expect(latestLayout![1], closeTo(20.0, 0.5));
-    });
+        // Drag further past maxSize (80%) -> clamps at 80/20.
+        await tester.drag(
+          find.byType(ShadResizableHandle),
+          const Offset(200, 0),
+        );
+        await tester.pump();
+        expect(latestLayout![0], closeTo(80.0, 0.5));
+        expect(latestLayout![1], closeTo(20.0, 0.5));
+      },
+    );
 
     testWidgets('renders vertical panels and resizes vertically', (
       tester,
@@ -102,8 +112,9 @@ void main() {
         ),
       );
 
-      final initialTopHeight =
-          tester.getSize(find.byType(ShadResizablePanel).first).height;
+      final initialTopHeight = tester
+          .getSize(find.byType(ShadResizablePanel).first)
+          .height;
       expect(initialTopHeight, closeTo(50.0, 1.0));
 
       // Drag handle down by +50px (+25%).
@@ -315,12 +326,18 @@ void main() {
       expect(find.text('Two'), findsOneWidget);
       expect(find.text('Three'), findsOneWidget);
 
-      await tester.drag(find.byKey(const Key('outer-handle')), const Offset(40, 0));
+      await tester.drag(
+        find.byKey(const Key('outer-handle')),
+        const Offset(40, 0),
+      );
       await tester.pump();
       expect(outerLayout, isNotNull);
       expect(outerLayout![0], greaterThan(55.0));
 
-      await tester.drag(find.byKey(const Key('inner-handle')), const Offset(0, 50));
+      await tester.drag(
+        find.byKey(const Key('inner-handle')),
+        const Offset(0, 50),
+      );
       await tester.pump();
       expect(innerLayout, isNotNull);
       expect(innerLayout![0], greaterThan(45.0));

@@ -82,7 +82,8 @@ class _ShadSpinnerState extends State<ShadSpinner>
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final effectiveColor = widget.color ??
+    final effectiveColor =
+        widget.color ??
         DefaultTextStyle.of(context).style.color ??
         theme.colors.foreground;
 
@@ -103,10 +104,7 @@ class _ShadSpinnerState extends State<ShadSpinner>
     );
 
     if (widget.animate && !_disableAnimations) {
-      indicator = RotationTransition(
-        turns: _controller,
-        child: indicator,
-      );
+      indicator = RotationTransition(turns: _controller, child: indicator);
     }
 
     if (widget.semanticLabel != null) {
@@ -123,10 +121,7 @@ class _ShadSpinnerState extends State<ShadSpinner>
 }
 
 class _ShadSpinnerPainter extends CustomPainter {
-  const _ShadSpinnerPainter({
-    required this.color,
-    required this.strokeWidth,
-  });
+  const _ShadSpinnerPainter({required this.color, required this.strokeWidth});
 
   final Color color;
   final double strokeWidth;

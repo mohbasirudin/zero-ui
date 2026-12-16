@@ -14,8 +14,9 @@ import 'test_helpers.dart';
 
 void main() {
   group('ShadTheme & Tokens', () {
-    testWidgets('falls back to light/dark automatically from MediaQuery',
-        (tester) async {
+    testWidgets('falls back to light/dark automatically from MediaQuery', (
+      tester,
+    ) async {
       late ShadThemeData lightTheme;
       late ShadThemeData darkTheme;
 
@@ -48,8 +49,9 @@ void main() {
       expect(darkTheme.colors, const ShadColorScheme.dark());
     });
 
-    testWidgets('explicit ShadTheme overrides ambient brightness',
-        (tester) async {
+    testWidgets('explicit ShadTheme overrides ambient brightness', (
+      tester,
+    ) async {
       final custom = const ShadThemeData.dark().copyWith(
         colors: const ShadColorScheme.dark().copyWith(
           primary: const Color(0xFF123456),
@@ -87,8 +89,9 @@ void main() {
   });
 
   group('ShadPortal', () {
-    testWidgets('shows, hides, dismisses on outside tap and Escape',
-        (tester) async {
+    testWidgets('shows, hides, dismisses on outside tap and Escape', (
+      tester,
+    ) async {
       var open = false;
       var dismissedCount = 0;
 
@@ -154,16 +157,13 @@ void main() {
           children: [
             ShadInteractive(
               onTap: () => taps++,
-              builder: (_, state) => Text(
-                state.disabled ? 'Disabled' : 'Enabled',
-              ),
+              builder: (_, state) =>
+                  Text(state.disabled ? 'Disabled' : 'Enabled'),
             ),
             ShadInteractive(
               enabled: false,
               onTap: () => taps++,
-              builder: (_, state) => Text(
-                state.disabled ? 'Off' : 'On',
-              ),
+              builder: (_, state) => Text(state.disabled ? 'Off' : 'On'),
             ),
           ],
         ),
@@ -180,8 +180,9 @@ void main() {
   });
 
   group('ShadIcons, ShadShimmer & ShadScrollFade', () {
-    testWidgets('renders all built-in ShadIconData icons cleanly',
-        (tester) async {
+    testWidgets('renders all built-in ShadIconData icons cleanly', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         Wrap(
@@ -193,8 +194,9 @@ void main() {
       expect(find.byType(ShadIcon), findsNWidgets(ShadIconData.values.length));
     });
 
-    testWidgets('ShadShimmer renders enabled, disabled, and once modes',
-        (tester) async {
+    testWidgets('ShadShimmer renders enabled, disabled, and once modes', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Column(
@@ -211,8 +213,9 @@ void main() {
       expect(find.text('Once'), findsOneWidget);
     });
 
-    testWidgets('ShadScrollFade tracks vertical scrolling without errors',
-        (tester) async {
+    testWidgets('ShadScrollFade tracks vertical scrolling without errors', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         SizedBox(
@@ -220,10 +223,8 @@ void main() {
           child: ShadScrollFade(
             child: ListView.builder(
               itemCount: 30,
-              itemBuilder: (_, i) => SizedBox(
-                height: 40,
-                child: Text('Row $i'),
-              ),
+              itemBuilder: (_, i) =>
+                  SizedBox(height: 40, child: Text('Row $i')),
             ),
           ),
         ),

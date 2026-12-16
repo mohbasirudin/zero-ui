@@ -9,15 +9,14 @@ List<ShowcaseEntry> buildAiChatCodeEntries() {
       id: 'attachment',
       title: 'Attachment',
       category: 'AI, Chat & Code',
-      description: 'File/image attachment cards with upload progress and quick actions.',
+      description:
+          'File/image attachment cards with upload progress and quick actions.',
       builder: (_) => ShadAttachmentGroup(
         children: [
           ShadAttachment(
             state: ShadAttachmentState.done,
             children: [
-              const ShadAttachmentMedia(
-                child: ShadIcon(ShadIconData.file),
-              ),
+              const ShadAttachmentMedia(child: ShadIcon(ShadIconData.file)),
               const ShadAttachmentContent(
                 children: [
                   ShadAttachmentTitle(text: 'architecture.pdf'),
@@ -38,9 +37,7 @@ List<ShowcaseEntry> buildAiChatCodeEntries() {
             state: ShadAttachmentState.uploading,
             progress: 0.65,
             children: [
-              ShadAttachmentMedia(
-                child: ShadSpinner(size: 16),
-              ),
+              ShadAttachmentMedia(child: ShadSpinner(size: 16)),
               ShadAttachmentContent(
                 children: [
                   ShadAttachmentTitle(text: 'screenshot.png'),
@@ -130,9 +127,7 @@ List<ShowcaseEntry> buildAiChatCodeEntries() {
           ),
           ShadMarker(
             variant: ShadMarkerVariant.separator,
-            children: [
-              ShadMarkerContent(text: 'Today'),
-            ],
+            children: [ShadMarkerContent(text: 'Today')],
           ),
         ],
       ),
@@ -170,7 +165,8 @@ List<ShowcaseEntry> buildAiChatCodeEntries() {
       id: 'message-scroller',
       title: 'Message Scroller',
       category: 'AI, Chat & Code',
-      description: 'Chat scroll container with jump-to-bottom button and edge fade.',
+      description:
+          'Chat scroll container with jump-to-bottom button and edge fade.',
       builder: (_) => const _MessageScrollerShowcase(),
     ),
     ShowcaseEntry(

@@ -54,7 +54,8 @@ class ShadScrollBar extends StatelessWidget {
     final expectedAxis = orientation == ShadScrollBarOrientation.horizontal
         ? Axis.horizontal
         : Axis.vertical;
-    final effectiveOrientation = scrollbarOrientation ??
+    final effectiveOrientation =
+        scrollbarOrientation ??
         (orientation == ShadScrollBarOrientation.horizontal
             ? ScrollbarOrientation.bottom
             : null);
@@ -167,7 +168,8 @@ class _ShadScrollAreaState extends State<ShadScrollArea> {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final effectiveRadius = widget.borderRadius ??
+    final effectiveRadius =
+        widget.borderRadius ??
         (widget.bordered ? theme.radii.borderRadiusMd : BorderRadius.zero);
     final barOrientation = widget.scrollDirection == Axis.horizontal
         ? ShadScrollBarOrientation.horizontal
@@ -206,16 +208,14 @@ class _ShadScrollAreaState extends State<ShadScrollArea> {
     );
 
     if (effectiveRadius != BorderRadius.zero) {
-      content = ClipRRect(
-        borderRadius: effectiveRadius,
-        child: content,
-      );
+      content = ClipRRect(borderRadius: effectiveRadius, child: content);
     }
 
     return Container(
       width: widget.width,
       height: widget.height,
-      decoration: (widget.bordered ||
+      decoration:
+          (widget.bordered ||
               widget.backgroundColor != null ||
               widget.borderColor != null)
           ? BoxDecoration(

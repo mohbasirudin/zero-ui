@@ -7,17 +7,10 @@ import '../utils/shad_icons.dart';
 import 'button.dart';
 
 /// Scroll axis orientation for [ShadCarousel].
-enum ShadCarouselOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadCarouselOrientation { horizontal, vertical }
 
 /// Slide alignment within the carousel viewport.
-enum ShadCarouselAlign {
-  start,
-  center,
-  end,
-}
+enum ShadCarouselAlign { start, center, end }
 
 /// Configuration options for [ShadCarousel], mirroring Embla carousel options.
 @immutable
@@ -32,12 +25,12 @@ class ShadCarouselOptions {
     this.animationDuration = const Duration(milliseconds: 300),
     this.animationCurve = Curves.easeInOutCubic,
     this.dragEnabled = true,
-  })  : assert(slidesToScroll >= 1, 'slidesToScroll must be at least 1.'),
-        assert(
-          viewportFraction > 0.0 && viewportFraction <= 1.0,
-          'viewportFraction must be in (0.0, 1.0].',
-        ),
-        assert(initialPage >= 0, 'initialPage must be non-negative.');
+  }) : assert(slidesToScroll >= 1, 'slidesToScroll must be at least 1.'),
+       assert(
+         viewportFraction > 0.0 && viewportFraction <= 1.0,
+         'viewportFraction must be in (0.0, 1.0].',
+       ),
+       assert(initialPage >= 0, 'initialPage must be non-negative.');
 
   /// Wraps seamlessly from the last slide back to the first (and vice versa).
   final bool loop;
@@ -84,30 +77,30 @@ class ShadCarouselOptions {
 
   @override
   int get hashCode => Object.hash(
-        loop,
-        align,
-        slidesToScroll,
-        viewportFraction,
-        initialPage,
-        direction,
-        animationDuration,
-        animationCurve,
-        dragEnabled,
-      );
+    loop,
+    align,
+    slidesToScroll,
+    viewportFraction,
+    initialPage,
+    direction,
+    animationDuration,
+    animationCurve,
+    dragEnabled,
+  );
 }
 
 /// Imperative API and state notifier for [ShadCarousel], equivalent to
 /// shadcn/ui's `CarouselApi`.
 class ShadCarouselController extends ChangeNotifier {
   ShadCarouselController({int initialPage = 0})
-      : _selectedIndex = math.max(0, initialPage);
+    : _selectedIndex = math.max(0, initialPage);
 
   int _selectedIndex;
   int _itemCount = 0;
   bool _loop = false;
   int _slidesToScroll = 1;
   Future<void> Function(int targetIndex, {required bool jump, int? delta})?
-      _scrollHandler;
+  _scrollHandler;
 
   /// Zero-based index of the currently selected slide.
   int get selectedIndex => _selectedIndex;
@@ -134,7 +127,8 @@ class ShadCarouselController extends ChangeNotifier {
       int targetIndex, {
       required bool jump,
       int? delta,
-    }) scrollHandler,
+    })
+    scrollHandler,
   }) {
     _loop = loop;
     _slidesToScroll = slidesToScroll;
@@ -189,7 +183,7 @@ class ShadCarouselController extends ChangeNotifier {
     if (!canScrollPrev || _itemCount <= 0) return;
     final target = _loop
         ? ((_selectedIndex - _slidesToScroll) % _itemCount + _itemCount) %
-            _itemCount
+              _itemCount
         : math.max(0, _selectedIndex - _slidesToScroll);
     final handler = _scrollHandler;
     if (handler != null) {
@@ -271,9 +265,9 @@ class ShadCarousel extends StatefulWidget {
     this.child,
     this.children,
   }) : assert(
-          child != null || children != null,
-          'Either child or children must be provided.',
-        );
+         child != null || children != null,
+         'Either child or children must be provided.',
+       );
 
   /// Primary scroll axis (`horizontal` or `vertical`).
   final ShadCarouselOrientation orientation;
@@ -597,10 +591,7 @@ class _ShadCarouselState extends State<ShadCarousel> {
 
     final core = mainChildren.length == 1
         ? mainChildren.first
-        : Column(
-            mainAxisSize: MainAxisSize.min,
-            children: mainChildren,
-          );
+        : Column(mainAxisSize: MainAxisSize.min, children: mainChildren);
 
     if (prev == null && next == null) {
       return core;
@@ -610,15 +601,9 @@ class _ShadCarouselState extends State<ShadCarousel> {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          if (prev != null) ...[
-            prev,
-            SizedBox(width: widget.buttonGap),
-          ],
+          if (prev != null) ...[prev, SizedBox(width: widget.buttonGap)],
           Expanded(child: core),
-          if (next != null) ...[
-            SizedBox(width: widget.buttonGap),
-            next,
-          ],
+          if (next != null) ...[SizedBox(width: widget.buttonGap), next],
         ],
       );
     }
@@ -627,15 +612,9 @@ class _ShadCarouselState extends State<ShadCarousel> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (prev != null) ...[
-          prev,
-          SizedBox(height: widget.buttonGap),
-        ],
+        if (prev != null) ...[prev, SizedBox(height: widget.buttonGap)],
         Flexible(child: core),
-        if (next != null) ...[
-          SizedBox(height: widget.buttonGap),
-          next,
-        ],
+        if (next != null) ...[SizedBox(height: widget.buttonGap), next],
       ],
     );
   }
@@ -664,10 +643,7 @@ class _ShadCarouselState extends State<ShadCarousel> {
     );
 
     if (widget.textDirection != null || widget.opts.direction != null) {
-      content = Directionality(
-        textDirection: effectiveDir,
-        child: content,
-      );
+      content = Directionality(textDirection: effectiveDir, child: content);
     }
 
     return Semantics(
@@ -733,7 +709,8 @@ class ShadCarouselContent extends StatelessWidget {
     final isHorizontal =
         scope.orientation == ShadCarouselOrientation.horizontal;
     final scrollAxis = isHorizontal ? Axis.horizontal : Axis.vertical;
-    final effectivePhysics = physics ??
+    final effectivePhysics =
+        physics ??
         (scope.opts.dragEnabled
             ? const PageScrollPhysics()
             : const NeverScrollableScrollPhysics());
@@ -765,11 +742,13 @@ class ShadCarouselContent extends StatelessWidget {
 
     Widget viewport = LayoutBuilder(
       builder: (context, constraints) {
-        final effectiveHeight = height ??
+        final effectiveHeight =
+            height ??
             (constraints.hasBoundedHeight
                 ? constraints.maxHeight
                 : (isHorizontal ? 240.0 : 270.0));
-        final effectiveWidth = width ??
+        final effectiveWidth =
+            width ??
             (constraints.hasBoundedWidth ? constraints.maxWidth : 300.0);
 
         return SizedBox(
@@ -806,9 +785,9 @@ class ShadCarouselItem extends StatelessWidget {
     this.padding,
     this.semanticLabel,
   }) : assert(
-          basis == null || (basis > 0.0 && basis <= 1.0),
-          'basis must be in (0.0, 1.0].',
-        );
+         basis == null || (basis > 0.0 && basis <= 1.0),
+         'basis must be in (0.0, 1.0].',
+       );
 
   /// Content of this slide.
   final Widget child;
@@ -829,11 +808,7 @@ class ShadCarouselItem extends StatelessWidget {
     if (padding != null) {
       result = Padding(padding: padding!, child: result);
     }
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: result,
-    );
+    return Semantics(container: true, label: semanticLabel, child: result);
   }
 }
 
@@ -871,7 +846,7 @@ class ShadCarouselPrevious extends StatelessWidget {
         scope.orientation == ShadCarouselOrientation.horizontal;
     final isRtl =
         (Directionality.maybeOf(context) ?? TextDirection.ltr) ==
-            TextDirection.rtl;
+        TextDirection.rtl;
 
     final defaultIcon = isHorizontal
         ? (isRtl ? ShadIconData.arrowRight : ShadIconData.arrowLeft)
@@ -929,7 +904,7 @@ class ShadCarouselNext extends StatelessWidget {
         scope.orientation == ShadCarouselOrientation.horizontal;
     final isRtl =
         (Directionality.maybeOf(context) ?? TextDirection.ltr) ==
-            TextDirection.rtl;
+        TextDirection.rtl;
 
     final defaultIcon = isHorizontal
         ? (isRtl ? ShadIconData.arrowLeft : ShadIconData.arrowRight)

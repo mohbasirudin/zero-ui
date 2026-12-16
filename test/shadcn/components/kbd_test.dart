@@ -8,8 +8,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadKbd & ShadKbdGroup', () {
-    testWidgets('renders text, child icon, border, and custom semanticLabel',
-        (tester) async {
+    testWidgets('renders text, child icon, border, and custom semanticLabel', (
+      tester,
+    ) async {
       const light = ShadThemeData.light();
 
       await pumpShadApp(
@@ -19,10 +20,7 @@ void main() {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              ShadKbd(
-                key: Key('text-kbd'),
-                text: 'Ctrl',
-              ),
+              ShadKbd(key: Key('text-kbd'), text: 'Ctrl'),
               ShadKbd(
                 key: Key('icon-kbd'),
                 bordered: true,
@@ -73,47 +71,50 @@ void main() {
       expect(sem.label, 'Search key');
     });
 
-    testWidgets('ShadKbdGroup groups keys with inline and automatic separators',
-        (tester) async {
-      await pumpShadApp(
-        tester,
-        const Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 12,
-            children: [
-              ShadKbdGroup(
-                children: [
-                  ShadKbd(text: '⌘'),
-                  ShadKbd(text: '⇧'),
-                  ShadKbd(text: 'K'),
-                ],
-              ),
-              ShadKbdGroup(
-                separator: Text('+'),
-                children: [
-                  ShadKbd(text: 'Ctrl'),
-                  ShadKbd(text: 'B'),
-                ],
-              ),
-            ],
+    testWidgets(
+      'ShadKbdGroup groups keys with inline and automatic separators',
+      (tester) async {
+        await pumpShadApp(
+          tester,
+          const Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
+              children: [
+                ShadKbdGroup(
+                  children: [
+                    ShadKbd(text: '⌘'),
+                    ShadKbd(text: '⇧'),
+                    ShadKbd(text: 'K'),
+                  ],
+                ),
+                ShadKbdGroup(
+                  separator: Text('+'),
+                  children: [
+                    ShadKbd(text: 'Ctrl'),
+                    ShadKbd(text: 'B'),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.byType(ShadKbdGroup), findsNWidgets(2));
-      expect(find.byType(ShadKbd), findsNWidgets(5));
-      expect(find.text('+'), findsOneWidget);
+        expect(find.byType(ShadKbdGroup), findsNWidgets(2));
+        expect(find.byType(ShadKbd), findsNWidgets(5));
+        expect(find.text('+'), findsOneWidget);
 
-      // In LTR, Ctrl is to the left of B.
-      expect(
-        tester.getTopLeft(find.text('Ctrl')).dx,
-        lessThan(tester.getTopLeft(find.text('B')).dx),
-      );
-    });
+        // In LTR, Ctrl is to the left of B.
+        expect(
+          tester.getTopLeft(find.text('Ctrl')).dx,
+          lessThan(tester.getTopLeft(find.text('B')).dx),
+        );
+      },
+    );
 
-    testWidgets('respects RTL directionality and dark theme tokens',
-        (tester) async {
+    testWidgets('respects RTL directionality and dark theme tokens', (
+      tester,
+    ) async {
       const dark = ShadThemeData.dark();
 
       await pumpShadApp(

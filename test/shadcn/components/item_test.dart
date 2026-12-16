@@ -80,9 +80,7 @@ void main() {
                 ShadItem(
                   size: ShadItemSize.defaultSize,
                   children: [
-                    ShadItemContent(
-                      children: [ShadItemTitle(text: 'Default')],
-                    ),
+                    ShadItemContent(children: [ShadItemTitle(text: 'Default')]),
                   ],
                 ),
                 ShadItem(
@@ -201,8 +199,7 @@ void main() {
       // Image media in xs item sizes to 32x32.
       final imageSize = tester.getSize(
         find.byWidgetPredicate(
-          (w) =>
-              w is ShadItemMedia && w.variant == ShadItemMediaVariant.image,
+          (w) => w is ShadItemMedia && w.variant == ShadItemMediaVariant.image,
         ),
       );
       expect(imageSize, const Size(32.0, 32.0));
@@ -212,62 +209,63 @@ void main() {
       expect(actionPressed, isTrue);
     });
 
-    testWidgets('supports interactive onTap, keyboard activation, and disabled', (
-      tester,
-    ) async {
-      var tapCount = 0;
-      var disabledTapCount = 0;
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+    testWidgets(
+      'supports interactive onTap, keyboard activation, and disabled',
+      (tester) async {
+        var tapCount = 0;
+        var disabledTapCount = 0;
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: SizedBox(
-            width: 360,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ShadItem(
-                  variant: ShadItemVariant.outline,
-                  focusNode: focusNode,
-                  onTap: () => tapCount++,
-                  children: const [
-                    ShadItemContent(
-                      children: [ShadItemTitle(text: 'Clickable Item')],
-                    ),
-                  ],
-                ),
-                ShadItem(
-                  variant: ShadItemVariant.outline,
-                  disabled: true,
-                  onTap: () => disabledTapCount++,
-                  children: const [
-                    ShadItemContent(
-                      children: [ShadItemTitle(text: 'Disabled Item')],
-                    ),
-                  ],
-                ),
-              ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: SizedBox(
+              width: 360,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ShadItem(
+                    variant: ShadItemVariant.outline,
+                    focusNode: focusNode,
+                    onTap: () => tapCount++,
+                    children: const [
+                      ShadItemContent(
+                        children: [ShadItemTitle(text: 'Clickable Item')],
+                      ),
+                    ],
+                  ),
+                  ShadItem(
+                    variant: ShadItemVariant.outline,
+                    disabled: true,
+                    onTap: () => disabledTapCount++,
+                    children: const [
+                      ShadItemContent(
+                        children: [ShadItemTitle(text: 'Disabled Item')],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Clickable Item'));
-      await tester.pump();
-      expect(tapCount, 1);
+        await tester.tap(find.text('Clickable Item'));
+        await tester.pump();
+        expect(tapCount, 1);
 
-      focusNode.requestFocus();
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pump();
-      expect(tapCount, 2);
+        focusNode.requestFocus();
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        expect(tapCount, 2);
 
-      await tester.tap(find.text('Disabled Item'));
-      await tester.pump();
-      expect(disabledTapCount, 0);
-    });
+        await tester.tap(find.text('Disabled Item'));
+        await tester.pump();
+        expect(disabledTapCount, 0);
+      },
+    );
 
     testWidgets('reverses media and actions layout order in RTL', (
       tester,
@@ -285,9 +283,7 @@ void main() {
                   variant: ShadItemMediaVariant.icon,
                   child: ShadIcon(ShadIconData.check),
                 ),
-                ShadItemContent(
-                  children: [ShadItemTitle(text: 'عنصر أساسي')],
-                ),
+                ShadItemContent(children: [ShadItemTitle(text: 'عنصر أساسي')]),
                 ShadItemActions(child: Text('إجراء')),
               ],
             ),

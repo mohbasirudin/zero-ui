@@ -72,11 +72,11 @@ class ShadRadioGroup<T> extends StatefulWidget {
     this.children,
     this.child,
     this.semanticLabel,
-  })  : assert(
-          (children != null) != (child != null),
-          'Provide either children or child, but not both.',
-        ),
-        assert(gap >= 0, 'gap must be non-negative.');
+  }) : assert(
+         (children != null) != (child != null),
+         'Provide either children or child, but not both.',
+       ),
+       assert(gap >= 0, 'gap must be non-negative.');
 
   /// Controlled selected value. Leave `null` for uncontrolled selection
   /// initialized from [defaultValue].
@@ -160,9 +160,7 @@ class _ShadRadioGroupState<T> extends State<ShadRadioGroup<T>> {
     final enabled = _entries.where((e) => !e.isDisabled).toList();
     if (enabled.isEmpty) return;
     final currentIdx = enabled.indexOf(current);
-    final nextIdx = currentIdx < 0
-        ? 0
-        : (currentIdx + delta) % enabled.length;
+    final nextIdx = currentIdx < 0 ? 0 : (currentIdx + delta) % enabled.length;
     final target = enabled[nextIdx < 0 ? nextIdx + enabled.length : nextIdx];
     target.focusNode.requestFocus();
     _handleSelect(target.value);
@@ -170,7 +168,8 @@ class _ShadRadioGroupState<T> extends State<ShadRadioGroup<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget layout = widget.child ??
+    final Widget layout =
+        widget.child ??
         (widget.orientation == Axis.vertical
             ? Column(
                 mainAxisSize: MainAxisSize.min,
@@ -218,11 +217,11 @@ class ShadRadioGroupItem<T> extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
-  })  : assert(
-          child == null || label == null,
-          'Provide either child or label, not both.',
-        ),
-        assert(size > 0, 'size must be greater than zero.');
+  }) : assert(
+         child == null || label == null,
+         'Provide either child or label, not both.',
+       ),
+       assert(size > 0, 'size must be greater than zero.');
 
   /// Option value represented by this radio item.
   final T value;
@@ -319,10 +318,7 @@ class _ShadRadioGroupItemState<T> extends State<ShadRadioGroupItem<T>> {
     super.dispose();
   }
 
-  KeyEventResult _handleArrowKeys(
-    TextDirection textDirection,
-    KeyEvent event,
-  ) {
+  KeyEventResult _handleArrowKeys(TextDirection textDirection, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final scope = _scope;
     if (scope == null || _entry.isDisabled) return KeyEventResult.ignored;
@@ -362,8 +358,9 @@ class _ShadRadioGroupItemState<T> extends State<ShadRadioGroupItem<T>> {
     final effectiveInvalid = widget.invalid || (scope?.invalid ?? false);
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final animDuration =
-        disableAnimations ? Duration.zero : theme.animationDuration;
+    final animDuration = disableAnimations
+        ? Duration.zero
+        : theme.animationDuration;
 
     final Widget interactive = Focus(
       canRequestFocus: false,
@@ -386,9 +383,7 @@ class _ShadRadioGroupItemState<T> extends State<ShadRadioGroupItem<T>> {
               : const Color(0x00000000);
           final borderColor = effectiveInvalid
               ? c.destructive
-              : (isSelected
-                  ? c.primary
-                  : (state.focused ? c.ring : c.input));
+              : (isSelected ? c.primary : (state.focused ? c.ring : c.input));
           final dotColor = effectiveInvalid ? c.destructive : c.primary;
 
           final shadows = shadFocusRingShadows(
@@ -424,7 +419,8 @@ class _ShadRadioGroupItemState<T> extends State<ShadRadioGroupItem<T>> {
             ),
           );
 
-          final Widget? labelWidget = widget.child ??
+          final Widget? labelWidget =
+              widget.child ??
               (widget.label != null ? Text(widget.label!) : null);
 
           Widget content = indicator;

@@ -314,58 +314,59 @@ void main() {
       },
     );
 
-    testWidgets('ShadCommandDialog opens via trigger and dismisses with Escape', (
-      tester,
-    ) async {
-      String? picked;
+    testWidgets(
+      'ShadCommandDialog opens via trigger and dismisses with Escape',
+      (tester) async {
+        String? picked;
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadCommandDialog(
-            trigger: ShadButton(
-              variant: ShadButtonVariant.outline,
-              onPressed: () {},
-              child: const Text('Open Menu'),
-            ),
-            child: ShadCommand(
-              children: [
-                const ShadCommandInput(placeholder: 'Run command...'),
-                ShadCommandList(
-                  children: [
-                    const ShadCommandEmpty(),
-                    ShadCommandGroup(
-                      heading: 'Quick Actions',
-                      children: [
-                        ShadCommandItem(
-                          value: 'new-file',
-                          onSelect: (v) => picked = v,
-                          child: const Text('New File'),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadCommandDialog(
+              trigger: ShadButton(
+                variant: ShadButtonVariant.outline,
+                onPressed: () {},
+                child: const Text('Open Menu'),
+              ),
+              child: ShadCommand(
+                children: [
+                  const ShadCommandInput(placeholder: 'Run command...'),
+                  ShadCommandList(
+                    children: [
+                      const ShadCommandEmpty(),
+                      ShadCommandGroup(
+                        heading: 'Quick Actions',
+                        children: [
+                          ShadCommandItem(
+                            value: 'new-file',
+                            onSelect: (v) => picked = v,
+                            child: const Text('New File'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('New File'), findsNothing);
+        expect(find.text('New File'), findsNothing);
 
-      await tester.tap(find.text('Open Menu'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Open Menu'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('New File'), findsOneWidget);
-      await tester.tap(find.text('New File'));
-      await tester.pump();
-      expect(picked, 'new-file');
+        expect(find.text('New File'), findsOneWidget);
+        await tester.tap(find.text('New File'));
+        await tester.pump();
+        expect(picked, 'new-file');
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(find.text('New File'), findsNothing);
-    });
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(find.text('New File'), findsNothing);
+      },
+    );
 
     testWidgets('showShadCommandDialog presents command palette imperatively', (
       tester,

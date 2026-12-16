@@ -3,10 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/shad_theme.dart';
 
 /// Size presets for [ShadCard], matching shadcn/ui `Card` (`default` and `sm`).
-enum ShadCardSize {
-  defaultSize,
-  sm,
-}
+enum ShadCardSize { defaultSize, sm }
 
 class _ShadCardScope extends InheritedWidget {
   const _ShadCardScope({
@@ -134,25 +131,22 @@ class ShadCard extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final colors = theme.colors;
 
-    final effectiveSpacing = spacing ??
+    final effectiveSpacing =
+        spacing ??
         switch (size) {
           ShadCardSize.defaultSize => theme.spacing * 4.0,
           ShadCardSize.sm => theme.spacing * 3.0,
         };
 
-    final items = <Widget>[
-      ?header,
-      ?content,
-      ?footer,
-      ?child,
-      ...?children,
-    ];
+    final items = <Widget>[?header, ?content, ?footer, ?child, ...?children];
 
-    final startsWithMedia = flushTop ||
+    final startsWithMedia =
+        flushTop ||
         (items.isNotEmpty && (items.first is Image || items.first is RawImage));
     final endsWithFooter = items.isNotEmpty && items.last is ShadCardFooter;
 
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         EdgeInsets.only(
           top: startsWithMedia ? 0.0 : effectiveSpacing,
           bottom: endsWithFooter ? 0.0 : effectiveSpacing,
@@ -163,8 +157,7 @@ class ShadCard extends StatelessWidget {
       final current = items[i];
       spacedChildren.add(current);
       if (i < items.length - 1) {
-        final omitGap =
-            current is ShadCardContent && current.removeBottomGap;
+        final omitGap = current is ShadCardContent && current.removeBottomGap;
         if (!omitGap) {
           spacedChildren.add(SizedBox(height: effectiveSpacing));
         }
@@ -172,11 +165,8 @@ class ShadCard extends StatelessWidget {
     }
 
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusXl;
-    final effectiveBorder = border ??
-        Border.all(
-          color: borderColor ?? colors.border,
-          width: 1.0,
-        );
+    final effectiveBorder =
+        border ?? Border.all(color: borderColor ?? colors.border, width: 1.0);
 
     Widget body = Column(
       mainAxisSize: MainAxisSize.min,
@@ -322,10 +312,7 @@ class ShadCardHeader extends StatelessWidget {
     if (actionItems.isNotEmpty) {
       final Widget trailingAction = actionItems.length == 1
           ? actionItems.first
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: actionItems,
-            );
+          : Row(mainAxisSize: MainAxisSize.min, children: actionItems);
       content = Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -336,17 +323,15 @@ class ShadCardHeader extends StatelessWidget {
       );
     }
 
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         EdgeInsets.only(
           left: cardSpacing,
           right: cardSpacing,
           bottom: showBorder ? cardSpacing : 0.0,
         );
 
-    Widget header = Padding(
-      padding: effectivePadding,
-      child: content,
-    );
+    Widget header = Padding(padding: effectivePadding, child: content);
 
     if (showBorder) {
       header = DecoratedBox(
@@ -397,10 +382,7 @@ class ShadCardTitle extends StatelessWidget {
         )
         .merge(style);
 
-    Widget result = DefaultTextStyle.merge(
-      style: effectiveStyle,
-      child: child,
-    );
+    Widget result = DefaultTextStyle.merge(style: effectiveStyle, child: child);
 
     if (semanticHeader) {
       result = Semantics(header: true, child: result);
@@ -413,11 +395,7 @@ class ShadCardTitle extends StatelessWidget {
 /// Helper text displayed beneath [ShadCardTitle], matching shadcn/ui
 /// `CardDescription`.
 class ShadCardDescription extends StatelessWidget {
-  const ShadCardDescription({
-    super.key,
-    required this.child,
-    this.style,
-  });
+  const ShadCardDescription({super.key, required this.child, this.style});
 
   final Widget child;
   final TextStyle? style;
@@ -426,16 +404,10 @@ class ShadCardDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
-    return DefaultTextStyle.merge(
-      style: effectiveStyle,
-      child: child,
-    );
+    return DefaultTextStyle.merge(style: effectiveStyle, child: child);
   }
 }
 
@@ -488,7 +460,8 @@ class ShadCardContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cardSpacing = ShadCard.spacingOf(context);
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (edgeToEdge
             ? EdgeInsets.zero
             : EdgeInsets.symmetric(horizontal: cardSpacing));
@@ -497,10 +470,7 @@ class ShadCardContent extends StatelessWidget {
       return child;
     }
 
-    return Padding(
-      padding: effectivePadding,
-      child: child,
-    );
+    return Padding(padding: effectivePadding, child: child);
   }
 }
 
@@ -561,8 +531,7 @@ class ShadCardFooter extends StatelessWidget {
     final cardSpacing = ShadCard.spacingOf(context);
 
     final effectivePadding = padding ?? EdgeInsets.all(cardSpacing);
-    final effectiveBg =
-        backgroundColor ?? colors.muted.withValues(alpha: 0.5);
+    final effectiveBg = backgroundColor ?? colors.muted.withValues(alpha: 0.5);
 
     Widget content;
     if (children != null) {
@@ -608,10 +577,7 @@ class ShadCardFooter extends StatelessWidget {
               )
             : null,
       ),
-      child: Padding(
-        padding: effectivePadding,
-        child: content,
-      ),
+      child: Padding(padding: effectivePadding, child: content),
     );
   }
 }

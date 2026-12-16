@@ -213,8 +213,7 @@ class _ShadInputGroupState extends State<ShadInputGroup> {
     }
 
     final hasBlock = blockStart.isNotEmpty || blockEnd.isNotEmpty;
-    final hasTextarea =
-        widget.children.any((w) => w is ShadInputGroupTextarea);
+    final hasTextarea = widget.children.any((w) => w is ShadInputGroupTextarea);
     final effectiveMinHeight =
         widget.minHeight ?? ((hasBlock || hasTextarea) ? 0.0 : 36.0);
     final effectiveRadius = widget.borderRadius ?? theme.radii.borderRadiusMd;
@@ -228,7 +227,8 @@ class _ShadInputGroupState extends State<ShadInputGroup> {
       resolvedBorderColor = widget.borderColor ?? c.input;
     }
 
-    final bgColor = widget.backgroundColor ??
+    final bgColor =
+        widget.backgroundColor ??
         (isDark ? c.input.withValues(alpha: 0.3) : const Color(0x00000000));
 
     Widget buildMiddleRow(bool hasBoundedWidth) {
@@ -265,11 +265,7 @@ class _ShadInputGroupState extends State<ShadInputGroup> {
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ...blockStart,
-            middle,
-            ...blockEnd,
-          ],
+          children: [...blockStart, middle, ...blockEnd],
         );
       },
     );
@@ -291,18 +287,13 @@ class _ShadInputGroupState extends State<ShadInputGroup> {
           baseShadows: theme.shadows.xs,
         ),
       ),
-      child: ClipRRect(
-        borderRadius: effectiveRadius,
-        child: body,
-      ),
+      child: ClipRRect(borderRadius: effectiveRadius, child: body),
     );
 
     if (widget.disabled) {
       container = ExcludeFocus(
         excluding: true,
-        child: IgnorePointer(
-          child: Opacity(opacity: 0.5, child: container),
-        ),
+        child: IgnorePointer(child: Opacity(opacity: 0.5, child: container)),
       );
     }
 
@@ -342,9 +333,9 @@ class ShadInputGroupAddon extends StatelessWidget {
     this.mainAxisAlignment = MainAxisAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.center,
   }) : assert(
-          child != null || children != null,
-          'Provide either child or children.',
-        );
+         child != null || children != null,
+         'Provide either child or children.',
+       );
 
   /// Visual alignment relative to the input or textarea.
   final ShadInputGroupAddonAlign align;
@@ -371,10 +362,18 @@ class ShadInputGroupAddon extends StatelessWidget {
         const EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 4.0, 0.0),
       ShadInputGroupAddonAlign.inlineEnd =>
         const EdgeInsetsDirectional.fromSTEB(4.0, 0.0, 10.0, 0.0),
-      ShadInputGroupAddonAlign.blockStart =>
-        const EdgeInsets.fromLTRB(12.0, 8.0, 12.0, 8.0),
-      ShadInputGroupAddonAlign.blockEnd =>
-        const EdgeInsets.fromLTRB(12.0, 8.0, 12.0, 8.0),
+      ShadInputGroupAddonAlign.blockStart => const EdgeInsets.fromLTRB(
+        12.0,
+        8.0,
+        12.0,
+        8.0,
+      ),
+      ShadInputGroupAddonAlign.blockEnd => const EdgeInsets.fromLTRB(
+        12.0,
+        8.0,
+        12.0,
+        8.0,
+      ),
     };
   }
 
@@ -385,11 +384,7 @@ class ShadInputGroupAddon extends StatelessWidget {
     final scope = ShadInputGroupScope.maybeOf(context);
 
     final textStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 13.0,
-        fontWeight: FontWeight.w500,
-        height: 1.3,
-      ),
+      const TextStyle(fontSize: 13.0, fontWeight: FontWeight.w500, height: 1.3),
       color: colors.mutedForeground,
     );
 
@@ -472,11 +467,11 @@ class ShadInputGroupButton extends StatelessWidget {
   final String? semanticLabel;
 
   ShadButtonSize get _buttonSize => switch (size) {
-        ShadInputGroupButtonSize.xs => ShadButtonSize.xs,
-        ShadInputGroupButtonSize.sm => ShadButtonSize.sm,
-        ShadInputGroupButtonSize.iconXs => ShadButtonSize.iconXs,
-        ShadInputGroupButtonSize.iconSm => ShadButtonSize.iconSm,
-      };
+    ShadInputGroupButtonSize.xs => ShadButtonSize.xs,
+    ShadInputGroupButtonSize.sm => ShadButtonSize.sm,
+    ShadInputGroupButtonSize.iconXs => ShadButtonSize.iconXs,
+    ShadInputGroupButtonSize.iconSm => ShadButtonSize.iconSm,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -515,9 +510,9 @@ class ShadInputGroupText extends StatelessWidget {
     this.style,
     this.gap = 6.0,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -531,10 +526,7 @@ class ShadInputGroupText extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final colors = theme.colors;
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.body,
-          color: colors.mutedForeground,
-        )
+        .resolve(theme.typography.body, color: colors.mutedForeground)
         .merge(style);
 
     final mainWidget = child ?? Text(text!);
@@ -543,11 +535,7 @@ class ShadInputGroupText extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             spacing: gap,
-            children: [
-              ?leading,
-              mainWidget,
-              ?trailing,
-            ],
+            children: [?leading, mainWidget, ?trailing],
           )
         : mainWidget;
 
@@ -712,7 +700,8 @@ class _ShadInputGroupInputState extends State<ShadInputGroupInput> {
     final scope = ShadInputGroupScope.maybeOf(context);
     final effectiveEnabled = widget.enabled && !(scope?.disabled ?? false);
 
-    final effectivePadding = widget.padding ??
+    final effectivePadding =
+        widget.padding ??
         EdgeInsetsDirectional.fromSTEB(
           (scope?.hasInlineStart ?? false) ? 6.0 : 12.0,
           0.0,
@@ -909,7 +898,8 @@ class _ShadInputGroupTextareaState extends State<ShadInputGroupTextarea> {
       maxLength: widget.maxLength,
       autofocus: widget.autofocus,
       focusNode: _effectiveFocusNode,
-      padding: widget.padding ??
+      padding:
+          widget.padding ??
           const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
       borderless: true,
       style: widget.style,

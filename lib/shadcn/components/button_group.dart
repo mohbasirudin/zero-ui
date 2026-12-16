@@ -9,10 +9,7 @@ import 'input.dart';
 import 'separator.dart';
 
 /// Layout orientation for [ShadButtonGroup] and [ShadButtonGroupSeparator].
-enum ShadButtonGroupOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadButtonGroupOrientation { horizontal, vertical }
 
 class _ShadButtonGroupDefaults extends InheritedWidget {
   const _ShadButtonGroupDefaults({
@@ -73,7 +70,8 @@ class ShadButtonGroup extends StatelessWidget {
   /// Accessible label for screen readers (`aria-label` on `role="group"`).
   final String? semanticLabel;
 
-  bool get _isHorizontal => orientation == ShadButtonGroupOrientation.horizontal;
+  bool get _isHorizontal =>
+      orientation == ShadButtonGroupOrientation.horizontal;
 
   static bool _isBorderedChild(Widget widget) {
     if (widget is ShadButton) {
@@ -105,10 +103,12 @@ class ShadButtonGroup extends StatelessWidget {
     final isLtr = textDirection == TextDirection.ltr;
     final topStart = isLtr ? resolvedBase.topLeft : resolvedBase.topRight;
     final topEnd = isLtr ? resolvedBase.topRight : resolvedBase.topLeft;
-    final bottomStart =
-        isLtr ? resolvedBase.bottomLeft : resolvedBase.bottomRight;
-    final bottomEnd =
-        isLtr ? resolvedBase.bottomRight : resolvedBase.bottomLeft;
+    final bottomStart = isLtr
+        ? resolvedBase.bottomLeft
+        : resolvedBase.bottomRight;
+    final bottomEnd = isLtr
+        ? resolvedBase.bottomRight
+        : resolvedBase.bottomLeft;
 
     if (_isHorizontal) {
       if (isFirst) {
@@ -126,10 +126,7 @@ class ShadButtonGroup extends StatelessWidget {
       return BorderRadius.zero;
     } else {
       if (isFirst) {
-        return BorderRadiusDirectional.only(
-          topStart: topStart,
-          topEnd: topEnd,
-        );
+        return BorderRadiusDirectional.only(topStart: topStart, topEnd: topEnd);
       }
       if (isLast) {
         return BorderRadiusDirectional.only(
@@ -146,7 +143,8 @@ class ShadButtonGroup extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final textDirection = Directionality.of(context);
     final inheritedDefaults = _ShadButtonGroupDefaults.maybeOf(context);
-    final effectiveBaseRadius = borderRadius ??
+    final effectiveBaseRadius =
+        borderRadius ??
         inheritedDefaults?.borderRadius ??
         theme.radii.borderRadiusMd;
     final resolvedBaseRadius = effectiveBaseRadius.resolve(textDirection);
@@ -192,7 +190,8 @@ class ShadButtonGroup extends StatelessWidget {
       );
 
       final prevInner = (!isFirstInRun) ? _unwrapChild(children[i - 1]) : null;
-      final shouldOverlap = rawChild is! Flexible &&
+      final shouldOverlap =
+          rawChild is! Flexible &&
           !isFirstInRun &&
           inner is! ShadButtonGroupSeparator &&
           prevInner != null &&
@@ -211,11 +210,7 @@ class ShadButtonGroup extends StatelessWidget {
 
       if (rawChild is Flexible) {
         builtChildren.add(
-          Flexible(
-            flex: rawChild.flex,
-            fit: rawChild.fit,
-            child: scoped,
-          ),
+          Flexible(flex: rawChild.flex, fit: rawChild.fit, child: scoped),
         );
       } else {
         builtChildren.add(scoped);
@@ -287,7 +282,8 @@ class ShadButtonGroupSeparator extends StatelessWidget {
 
     final ShadSeparatorOrientation effectiveOrientation;
     if (orientation != null) {
-      effectiveOrientation = orientation == ShadButtonGroupOrientation.horizontal
+      effectiveOrientation =
+          orientation == ShadButtonGroupOrientation.horizontal
           ? ShadSeparatorOrientation.horizontal
           : ShadSeparatorOrientation.vertical;
     } else if (groupScope?.orientation == Axis.vertical) {
@@ -325,9 +321,9 @@ class ShadButtonGroupText extends StatelessWidget {
     this.textStyle,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   /// Custom widget content (mutually exclusive with [text]).
   final Widget? child;
@@ -377,18 +373,13 @@ class ShadButtonGroupText extends StatelessWidget {
     final fg = foregroundColor ?? c.foreground;
     final bg = backgroundColor ?? c.muted;
     final resolvedBorderColor = borderColor ?? (isDark ? c.input : c.border);
-    final effectiveRadius = borderRadius ??
-        groupScope?.borderRadius ??
-        theme.radii.borderRadiusMd;
+    final effectiveRadius =
+        borderRadius ?? groupScope?.borderRadius ?? theme.radii.borderRadiusMd;
     final effectiveStyle = theme.typography
         .resolve(theme.typography.label, color: fg)
         .merge(textStyle);
 
-    final items = <Widget>[
-      ?leading,
-      child ?? Text(text!),
-      ?trailing,
-    ];
+    final items = <Widget>[?leading, child ?? Text(text!), ?trailing];
 
     final Widget content = Row(
       mainAxisSize: MainAxisSize.min,
@@ -400,8 +391,9 @@ class ShadButtonGroupText extends StatelessWidget {
 
     final Widget box = Container(
       height: height,
-      constraints:
-          height == null ? const BoxConstraints(minHeight: 36.0) : null,
+      constraints: height == null
+          ? const BoxConstraints(minHeight: 36.0)
+          : null,
       padding: padding ?? const EdgeInsets.symmetric(horizontal: 16.0),
       alignment: Alignment.center,
       decoration: BoxDecoration(

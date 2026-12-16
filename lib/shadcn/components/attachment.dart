@@ -42,10 +42,7 @@ enum ShadAttachmentSize {
 
 /// Layout direction for [ShadAttachment], placing media beside or above
 /// content.
-enum ShadAttachmentOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadAttachmentOrientation { horizontal, vertical }
 
 /// Surface variants for [ShadAttachment].
 enum ShadAttachmentVariant {
@@ -198,12 +195,18 @@ class ShadAttachment extends StatelessWidget {
       };
     }
     return switch (size) {
-      ShadAttachmentSize.defaultSize =>
-        const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
-      ShadAttachmentSize.sm =>
-        const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
-      ShadAttachmentSize.xs =>
-        const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
+      ShadAttachmentSize.defaultSize => const EdgeInsets.symmetric(
+        horizontal: 10.0,
+        vertical: 8.0,
+      ),
+      ShadAttachmentSize.sm => const EdgeInsets.symmetric(
+        horizontal: 8.0,
+        vertical: 6.0,
+      ),
+      ShadAttachmentSize.xs => const EdgeInsets.symmetric(
+        horizontal: 6.0,
+        vertical: 4.0,
+      ),
     };
   }
 
@@ -244,7 +247,8 @@ class ShadAttachment extends StatelessWidget {
     Color resolvedBg;
     Color resolvedBorder;
     if (isError) {
-      resolvedBg = backgroundColor ??
+      resolvedBg =
+          backgroundColor ??
           colors.destructive.withValues(alpha: isDark ? 0.14 : 0.06);
       resolvedBorder =
           borderColor ?? colors.destructive.withValues(alpha: 0.45);
@@ -319,19 +323,16 @@ class ShadAttachment extends StatelessWidget {
         innerLayout = Stack(
           children: [
             columnBody,
-            PositionedDirectional(
-              top: 6.0,
-              end: 6.0,
-              child: resolvedActions,
-            ),
+            PositionedDirectional(top: 6.0, end: 6.0, child: resolvedActions),
           ],
         );
       } else {
         innerLayout = columnBody;
       }
     } else {
-      final mediaWidget =
-          resolvedMedia != null ? maybeIgnoreForTrigger(resolvedMedia) : null;
+      final mediaWidget = resolvedMedia != null
+          ? maybeIgnoreForTrigger(resolvedMedia)
+          : null;
       final contentWidget = resolvedContent != null
           ? maybeIgnoreForTrigger(resolvedContent)
           : null;
@@ -403,7 +404,8 @@ class ShadAttachment extends StatelessWidget {
       ],
     );
 
-    final effectiveWidth = width ??
+    final effectiveWidth =
+        width ??
         (orientation == ShadAttachmentOrientation.vertical
             ? _defaultVerticalWidth()
             : null);
@@ -437,18 +439,11 @@ class ShadAttachment extends StatelessWidget {
       orientation: orientation,
       variant: variant,
       progress: clampedProgress,
-      child: Semantics(
-        container: true,
-        label: semanticLabel,
-        child: surface,
-      ),
+      child: Semantics(container: true, label: semanticLabel, child: surface),
     );
 
     if (textDirection != null) {
-      surface = Directionality(
-        textDirection: textDirection!,
-        child: surface,
-      );
+      surface = Directionality(textDirection: textDirection!, child: surface);
     }
 
     return surface;
@@ -495,7 +490,8 @@ class ShadAttachmentMedia extends StatelessWidget {
     final isError = scope?.isError ?? false;
     final isVertical = orientation == ShadAttachmentOrientation.vertical;
 
-    final effectiveRadius = borderRadius ??
+    final effectiveRadius =
+        borderRadius ??
         (attachmentSize == ShadAttachmentSize.xs
             ? theme.radii.borderRadiusXs
             : theme.radii.borderRadiusSm);
@@ -512,18 +508,15 @@ class ShadAttachmentMedia extends StatelessWidget {
               ShadAttachmentSize.sm => 32.0,
               ShadAttachmentSize.xs => 20.0,
             };
-      final effectiveW = width ?? (isVertical ? double.infinity : (size ?? defaultH));
+      final effectiveW =
+          width ?? (isVertical ? double.infinity : (size ?? defaultH));
       final effectiveH = height ?? size ?? defaultH;
 
       return ClipRRect(
         borderRadius: effectiveRadius,
         child: ColoredBox(
           color: backgroundColor ?? colors.muted,
-          child: SizedBox(
-            width: effectiveW,
-            height: effectiveH,
-            child: child,
-          ),
+          child: SizedBox(width: effectiveW, height: effectiveH, child: child),
         ),
       );
     }
@@ -539,15 +532,17 @@ class ShadAttachmentMedia extends StatelessWidget {
       ShadAttachmentSize.xs => 12.0,
     };
 
-    final effectiveBg = backgroundColor ??
-        (isError
-            ? colors.destructive.withValues(alpha: 0.12)
-            : colors.muted);
-    final effectiveFg = foregroundColor ??
+    final effectiveBg =
+        backgroundColor ??
+        (isError ? colors.destructive.withValues(alpha: 0.12) : colors.muted);
+    final effectiveFg =
+        foregroundColor ??
         (isError ? colors.destructive : colors.mutedForeground);
 
-    final effectiveW = width ?? (isVertical ? double.infinity : (size ?? defaultBox));
-    final effectiveH = height ??
+    final effectiveW =
+        width ?? (isVertical ? double.infinity : (size ?? defaultBox));
+    final effectiveH =
+        height ??
         size ??
         (isVertical ? math.max(defaultBox * 2, 64.0) : defaultBox);
 
@@ -560,10 +555,7 @@ class ShadAttachmentMedia extends StatelessWidget {
         borderRadius: effectiveRadius,
       ),
       child: IconTheme(
-        data: IconThemeData(
-          size: iconSize ?? defaultIcon,
-          color: effectiveFg,
-        ),
+        data: IconThemeData(size: iconSize ?? defaultIcon, color: effectiveFg),
         child: DefaultTextStyle.merge(
           style: TextStyle(color: effectiveFg),
           child: child,
@@ -583,9 +575,9 @@ class ShadAttachmentContent extends StatelessWidget {
     this.gap = 2.0,
     this.crossAxisAlignment = CrossAxisAlignment.start,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -617,9 +609,9 @@ class ShadAttachmentTitle extends StatelessWidget {
     this.overflow = TextOverflow.ellipsis,
     this.shimmer,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -661,12 +653,7 @@ class ShadAttachmentTitle extends StatelessWidget {
       style: effectiveStyle,
       maxLines: maxLines,
       overflow: overflow,
-      child: child ??
-          Text(
-            text!,
-            maxLines: maxLines,
-            overflow: overflow,
-          ),
+      child: child ?? Text(text!, maxLines: maxLines, overflow: overflow),
     );
 
     if (shouldShimmer) {
@@ -688,9 +675,9 @@ class ShadAttachmentDescription extends StatelessWidget {
     this.maxLines = 1,
     this.overflow = TextOverflow.ellipsis,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -729,12 +716,7 @@ class ShadAttachmentDescription extends StatelessWidget {
       style: effectiveStyle,
       maxLines: maxLines,
       overflow: overflow,
-      child: child ??
-          Text(
-            text!,
-            maxLines: maxLines,
-            overflow: overflow,
-          ),
+      child: child ?? Text(text!, maxLines: maxLines, overflow: overflow),
     );
   }
 }
@@ -748,9 +730,9 @@ class ShadAttachmentActions extends StatelessWidget {
     this.children,
     this.gap = 2.0,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -805,7 +787,8 @@ class ShadAttachmentAction extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final scope = ShadAttachmentScope.maybeOf(context);
     final isVertical = scope?.orientation == ShadAttachmentOrientation.vertical;
-    final effectiveBg = backgroundColor ??
+    final effectiveBg =
+        backgroundColor ??
         (isVertical ? theme.colors.background.withValues(alpha: 0.85) : null);
 
     return ShadButton(
@@ -854,13 +837,14 @@ class ShadAttachmentTrigger extends StatelessWidget {
 
   /// Optional custom builder receiving `(context, interactiveState)`.
   final Widget Function(BuildContext context, ShadInteractiveState state)?
-      builder;
+  builder;
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final scope = ShadAttachmentScope.maybeOf(context);
-    final effectiveRadius = borderRadius ??
+    final effectiveRadius =
+        borderRadius ??
         switch (scope?.size ?? ShadAttachmentSize.defaultSize) {
           ShadAttachmentSize.defaultSize => theme.radii.borderRadiusLg,
           ShadAttachmentSize.sm => theme.radii.borderRadiusMd,
@@ -975,7 +959,9 @@ class _ShadAttachmentGroupState extends State<ShadAttachmentGroup> {
   Widget build(BuildContext context) {
     final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
     final ScrollPhysics? physics = (widget.snap && widget.snapExtent != null)
-        ? _ShadAttachmentSnapPhysics(itemExtent: widget.snapExtent! + widget.gap)
+        ? _ShadAttachmentSnapPhysics(
+            itemExtent: widget.snapExtent! + widget.gap,
+          )
         : null;
 
     Widget scrollable = SingleChildScrollView(
@@ -1029,10 +1015,7 @@ class _ShadAttachmentGroupState extends State<ShadAttachmentGroup> {
 }
 
 class _ShadAttachmentSnapPhysics extends ScrollPhysics {
-  const _ShadAttachmentSnapPhysics({
-    required this.itemExtent,
-    super.parent,
-  });
+  const _ShadAttachmentSnapPhysics({required this.itemExtent, super.parent});
 
   final double itemExtent;
 
@@ -1052,8 +1035,10 @@ class _ShadAttachmentSnapPhysics extends ScrollPhysics {
     } else if (velocity > toleranceFor(position).velocity) {
       page += 0.5;
     }
-    return (page.roundToDouble() * itemExtent)
-        .clamp(position.minScrollExtent, position.maxScrollExtent);
+    return (page.roundToDouble() * itemExtent).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
   }
 
   @override

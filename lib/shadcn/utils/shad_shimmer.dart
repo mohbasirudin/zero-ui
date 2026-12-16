@@ -88,7 +88,8 @@ class _ShadShimmerState extends State<ShadShimmer>
 
   @override
   Widget build(BuildContext context) {
-    final disableAnimations = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     if (!widget.enabled || disableAnimations) {
       return widget.child;
     }
@@ -96,7 +97,8 @@ class _ShadShimmerState extends State<ShadShimmer>
     final theme = ShadTheme.of(context);
     final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
     final effectiveReverse = isRtl ? !widget.reverse : widget.reverse;
-    final highlight = widget.color ??
+    final highlight =
+        widget.color ??
         (theme.brightness == Brightness.dark
             ? const Color(0xE6FFFFFF)
             : theme.colors.foreground.withValues(alpha: 0.95));

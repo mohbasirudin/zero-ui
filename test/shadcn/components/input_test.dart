@@ -11,8 +11,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadInput', () {
-    testWidgets('displays placeholder, enters text, and calls callbacks',
-        (tester) async {
+    testWidgets('displays placeholder, enters text, and calls callbacks', (
+      tester,
+    ) async {
       String? changed;
       String? submitted;
 
@@ -46,61 +47,66 @@ void main() {
       expect(submitted, 'alice');
     });
 
-    testWidgets('supports external controller, initialValue, maxLength & formatters',
-        (tester) async {
-      final controller = TextEditingController(text: 'init');
-      addTearDown(controller.dispose);
+    testWidgets(
+      'supports external controller, initialValue, maxLength & formatters',
+      (tester) async {
+        final controller = TextEditingController(text: 'init');
+        addTearDown(controller.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 12,
-            children: [
-              SizedBox(
-                width: 240,
-                child: ShadInput(
-                  key: const ValueKey('controlled'),
-                  controller: controller,
-                  placeholder: 'Controlled',
+        await pumpShadApp(
+          tester,
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
+              children: [
+                SizedBox(
+                  width: 240,
+                  child: ShadInput(
+                    key: const ValueKey('controlled'),
+                    controller: controller,
+                    placeholder: 'Controlled',
+                  ),
                 ),
-              ),
-              SizedBox(
-                width: 240,
-                child: ShadInput(
-                  key: const ValueKey('digits'),
-                  initialValue: '12',
-                  maxLength: 4,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                SizedBox(
+                  width: 240,
+                  child: ShadInput(
+                    key: const ValueKey('digits'),
+                    initialValue: '12',
+                    maxLength: 4,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      // Clearing controller programmatically restores placeholder.
-      expect(find.text('Controlled'), findsNothing);
-      controller.clear();
-      await tester.pump();
-      expect(find.text('Controlled'), findsOneWidget);
+        // Clearing controller programmatically restores placeholder.
+        expect(find.text('Controlled'), findsNothing);
+        controller.clear();
+        await tester.pump();
+        expect(find.text('Controlled'), findsOneWidget);
 
-      // maxLength + digitsOnly filters non-digits and truncates to 4.
-      await tester.enterText(
-          find.byKey(const ValueKey('digits')), '9a8b7c6d5');
-      await tester.pump();
-      final editable = tester.widget<EditableText>(
-        find.descendant(
-          of: find.byKey(const ValueKey('digits')),
-          matching: find.byType(EditableText),
-        ),
-      );
-      expect(editable.controller.text, '9876');
-    });
+        // maxLength + digitsOnly filters non-digits and truncates to 4.
+        await tester.enterText(
+          find.byKey(const ValueKey('digits')),
+          '9a8b7c6d5',
+        );
+        await tester.pump();
+        final editable = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('digits')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(editable.controller.text, '9876');
+      },
+    );
 
-    testWidgets('supports leading/trailing slots and mirrors in RTL',
-        (tester) async {
+    testWidgets('supports leading/trailing slots and mirrors in RTL', (
+      tester,
+    ) async {
       Future<void> pumpDir(TextDirection dir) async {
         await pumpShadApp(
           tester,
@@ -131,97 +137,105 @@ void main() {
       );
     });
 
-    testWidgets('handles focus ring, invalid border/ring, borderless, and dark theme',
-        (tester) async {
-      const dark = ShadThemeData.dark();
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+    testWidgets(
+      'handles focus ring, invalid border/ring, borderless, and dark theme',
+      (tester) async {
+        const dark = ShadThemeData.dark();
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: SizedBox(
-            width: 280,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 12,
-              children: [
-                ShadInput(
-                  key: const ValueKey('normal'),
-                  focusNode: focusNode,
-                  placeholder: 'API key',
-                  obscureText: true,
-                ),
-                const ShadInput(
-                  key: ValueKey('invalid'),
-                  invalid: true,
-                  placeholder: 'Error',
-                ),
-                const ShadInput(
-                  key: ValueKey('borderless'),
-                  borderless: true,
-                  height: 44.0,
-                  textAlign: TextAlign.center,
-                  placeholder: 'Borderless',
-                ),
-              ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: SizedBox(
+              width: 280,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 12,
+                children: [
+                  ShadInput(
+                    key: const ValueKey('normal'),
+                    focusNode: focusNode,
+                    placeholder: 'API key',
+                    obscureText: true,
+                  ),
+                  const ShadInput(
+                    key: ValueKey('invalid'),
+                    invalid: true,
+                    placeholder: 'Error',
+                  ),
+                  const ShadInput(
+                    key: ValueKey('borderless'),
+                    borderless: true,
+                    height: 44.0,
+                    textAlign: TextAlign.center,
+                    placeholder: 'Borderless',
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        theme: dark,
-      );
+          theme: dark,
+        );
 
-      // Obscure text propagated to EditableText.
-      final editable = tester.widget<EditableText>(
-        find.descendant(
-          of: find.byKey(const ValueKey('normal')),
-          matching: find.byType(EditableText),
-        ),
-      );
-      expect(editable.obscureText, isTrue);
+        // Obscure text propagated to EditableText.
+        final editable = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('normal')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(editable.obscureText, isTrue);
 
-      // Focus adds 3px ring shadow.
-      focusNode.requestFocus();
-      await tester.pumpAndSettle();
-      final focusedBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('normal')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final focusedDeco = focusedBox.decoration! as BoxDecoration;
-      expect((focusedDeco.border! as Border).top.color, dark.colors.ring);
-      expect(focusedDeco.boxShadow!.any((s) => s.spreadRadius == 3.0), isTrue);
+        // Focus adds 3px ring shadow.
+        focusNode.requestFocus();
+        await tester.pumpAndSettle();
+        final focusedBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('normal')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final focusedDeco = focusedBox.decoration! as BoxDecoration;
+        expect((focusedDeco.border! as Border).top.color, dark.colors.ring);
+        expect(
+          focusedDeco.boxShadow!.any((s) => s.spreadRadius == 3.0),
+          isTrue,
+        );
 
-      // Invalid shows destructive border and destructive 3px ring.
-      final invalidBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('invalid')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final invalidDeco = invalidBox.decoration! as BoxDecoration;
-      expect(
-        (invalidDeco.border! as Border).top.color,
-        dark.colors.destructive,
-      );
-      expect(invalidDeco.boxShadow!.any((s) => s.spreadRadius == 3.0), isTrue);
+        // Invalid shows destructive border and destructive 3px ring.
+        final invalidBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('invalid')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final invalidDeco = invalidBox.decoration! as BoxDecoration;
+        expect(
+          (invalidDeco.border! as Border).top.color,
+          dark.colors.destructive,
+        );
+        expect(
+          invalidDeco.boxShadow!.any((s) => s.spreadRadius == 3.0),
+          isTrue,
+        );
 
-      // Borderless omits border and shadows, uses custom height.
-      final borderlessBox = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('borderless')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final borderlessDeco = borderlessBox.decoration! as BoxDecoration;
-      expect(borderlessDeco.border, isNull);
-      expect(borderlessDeco.boxShadow, isNull);
-      expect(
-        tester.getSize(find.byKey(const ValueKey('borderless'))).height,
-        44.0,
-      );
-    });
+        // Borderless omits border and shadows, uses custom height.
+        final borderlessBox = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('borderless')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final borderlessDeco = borderlessBox.decoration! as BoxDecoration;
+        expect(borderlessDeco.border, isNull);
+        expect(borderlessDeco.boxShadow, isNull);
+        expect(
+          tester.getSize(find.byKey(const ValueKey('borderless'))).height,
+          44.0,
+        );
+      },
+    );
 
     testWidgets('respects disabled and readOnly states', (tester) async {
       var changed = 0;
@@ -253,8 +267,9 @@ void main() {
         ),
       );
 
-      final disabledSemantics =
-          tester.getSemantics(find.byKey(const ValueKey('disabled')));
+      final disabledSemantics = tester.getSemantics(
+        find.byKey(const ValueKey('disabled')),
+      );
       expect(disabledSemantics.flagsCollection.isEnabled, Tristate.isFalse);
 
       final readOnlyEditable = tester.widget<EditableText>(

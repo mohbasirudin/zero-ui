@@ -35,9 +35,9 @@ class ShadEmpty extends StatelessWidget {
     this.mainAxisSize = MainAxisSize.min,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final List<Widget>? children;
   final Widget? child;
@@ -70,7 +70,8 @@ class ShadEmpty extends StatelessWidget {
     final resolvedRadius = effectiveRadius.resolve(textDirection);
     final effectiveBorderColor = borderColor ?? theme.colors.border;
 
-    final content = child ??
+    final content =
+        child ??
         Column(
           mainAxisSize: mainAxisSize,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -113,11 +114,7 @@ class ShadEmpty extends StatelessWidget {
     }
 
     if (semanticLabel != null) {
-      box = Semantics(
-        container: true,
-        label: semanticLabel,
-        child: box,
-      );
+      box = Semantics(container: true, label: semanticLabel, child: box);
     }
 
     return box;
@@ -135,9 +132,9 @@ class ShadEmptyHeader extends StatelessWidget {
     this.gap = 8.0,
     this.crossAxisAlignment = CrossAxisAlignment.center,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final List<Widget>? children;
   final Widget? child;
@@ -147,7 +144,8 @@ class ShadEmptyHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = child ??
+    final content =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: crossAxisAlignment,
@@ -245,9 +243,9 @@ class ShadEmptyTitle extends StatelessWidget {
     this.style,
     this.textAlign = TextAlign.center,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -290,9 +288,9 @@ class ShadEmptyDescription extends StatelessWidget {
     this.textAlign = TextAlign.center,
     this.maxWidth,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -340,9 +338,9 @@ class ShadEmptyContent extends StatelessWidget {
     this.crossAxisAlignment = CrossAxisAlignment.center,
     this.wrap = true,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final List<Widget>? children;
   final Widget? child;

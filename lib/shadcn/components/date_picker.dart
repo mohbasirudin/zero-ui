@@ -131,11 +131,7 @@ DateTime _addMonthsClamped(DateTime base, int deltaMonths) {
   final targetYear = totalMonths ~/ 12;
   final targetMonth = (totalMonths % 12) + 1;
   final lastDayOfTarget = DateTime(targetYear, targetMonth + 1, 0).day;
-  return DateTime(
-    targetYear,
-    targetMonth,
-    base.day.clamp(1, lastDayOfTarget),
-  );
+  return DateTime(targetYear, targetMonth, base.day.clamp(1, lastDayOfTarget));
 }
 
 int? _parseCountToken(String token) {
@@ -248,8 +244,8 @@ DateTime? shadParseDate(String input, {DateTime? now}) {
   }
 
   // 4. "next/last/this <weekday>".
-  final weekdayMatch =
-      RegExp(r'^(next|last|this)\s+([a-z]+)$').firstMatch(lower);
+  final weekdayMatch = RegExp(r'^(next|last|this)\s+([a-z]+)$')
+      .firstMatch(lower);
   if (weekdayMatch != null) {
     final qualifier = weekdayMatch.group(1)!;
     final targetWd = _weekdayLookup[weekdayMatch.group(2)!];
@@ -270,8 +266,8 @@ DateTime? shadParseDate(String input, {DateTime? now}) {
   }
 
   // 5. ISO date: YYYY-MM-DD or YYYY/MM/DD.
-  final isoMatch =
-      RegExp(r'^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$').firstMatch(trimmed);
+  final isoMatch = RegExp(r'^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$')
+      .firstMatch(trimmed);
   if (isoMatch != null) {
     return _validatedDate(
       int.parse(isoMatch.group(1)!),
@@ -281,8 +277,8 @@ DateTime? shadParseDate(String input, {DateTime? now}) {
   }
 
   // 6. US numeric date: MM/DD/YYYY or MM-DD-YYYY.
-  final usMatch =
-      RegExp(r'^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$').firstMatch(trimmed);
+  final usMatch = RegExp(r'^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$')
+      .firstMatch(trimmed);
   if (usMatch != null) {
     return _validatedDate(
       int.parse(usMatch.group(3)!),
@@ -482,7 +478,8 @@ class _ShadDatePickerState extends State<ShadDatePicker> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final c = theme.colors;
-    final dir = widget.textDirection ??
+    final dir =
+        widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
     final current = _currentValue;
@@ -767,7 +764,8 @@ class _ShadDateRangePickerState extends State<ShadDateRangePicker> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final c = theme.colors;
-    final dir = widget.textDirection ??
+    final dir =
+        widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
     final current = _currentValue;
@@ -781,11 +779,7 @@ class _ShadDateRangePickerState extends State<ShadDateRangePicker> {
       mainAxisSize: hasExplicitWidth ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        ShadIcon(
-          ShadIconData.calendar,
-          size: 16.0,
-          color: c.mutedForeground,
-        ),
+        ShadIcon(ShadIconData.calendar, size: 16.0, color: c.mutedForeground),
         const SizedBox(width: 8.0),
         Flexible(
           fit: hasExplicitWidth ? FlexFit.tight : FlexFit.loose,
@@ -981,12 +975,15 @@ class _ShadDateTimePickerState extends State<ShadDateTimePicker> {
     _minute = initial?.minute ?? 0;
     _second = initial?.second ?? 0;
 
-    _hourController =
-        TextEditingController(text: _hour.toString().padLeft(2, '0'));
-    _minuteController =
-        TextEditingController(text: _minute.toString().padLeft(2, '0'));
-    _secondController =
-        TextEditingController(text: _second.toString().padLeft(2, '0'));
+    _hourController = TextEditingController(
+      text: _hour.toString().padLeft(2, '0'),
+    );
+    _minuteController = TextEditingController(
+      text: _minute.toString().padLeft(2, '0'),
+    );
+    _secondController = TextEditingController(
+      text: _second.toString().padLeft(2, '0'),
+    );
     _hourFocus = FocusNode(onKeyEvent: (_, e) => _handleTimeKey(e, 0));
     _minuteFocus = FocusNode(onKeyEvent: (_, e) => _handleTimeKey(e, 1));
     _secondFocus = FocusNode(onKeyEvent: (_, e) => _handleTimeKey(e, 2));
@@ -1077,8 +1074,8 @@ class _ShadDateTimePickerState extends State<ShadDateTimePicker> {
     final delta = event.logicalKey == LogicalKeyboardKey.arrowUp
         ? 1
         : event.logicalKey == LogicalKeyboardKey.arrowDown
-            ? -1
-            : 0;
+        ? -1
+        : 0;
     if (delta == 0) return KeyEventResult.ignored;
 
     if (part == 0) {
@@ -1140,7 +1137,8 @@ class _ShadDateTimePickerState extends State<ShadDateTimePicker> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final c = theme.colors;
-    final dir = widget.textDirection ??
+    final dir =
+        widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
 
@@ -1206,11 +1204,7 @@ class _ShadDateTimePickerState extends State<ShadDateTimePicker> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ShadIcon(
-              ShadIconData.clock,
-              size: 14.0,
-              color: c.mutedForeground,
-            ),
+            ShadIcon(ShadIconData.clock, size: 14.0, color: c.mutedForeground),
             const SizedBox(width: 4.0),
             _buildSegmentInput(
               controller: _hourController,
@@ -1266,7 +1260,10 @@ class _ShadDateTimePickerState extends State<ShadDateTimePicker> {
     );
 
     if (widget.textDirection != null) {
-      result = Directionality(textDirection: widget.textDirection!, child: result);
+      result = Directionality(
+        textDirection: widget.textDirection!,
+        child: result,
+      );
     }
 
     return Semantics(
@@ -1349,7 +1346,7 @@ class ShadDateInputPicker extends StatefulWidget {
   final ShadAlign align;
   final double sideOffset;
   final Widget Function(BuildContext context, DateTime? date)?
-      helperTextBuilder;
+  helperTextBuilder;
   final List<String>? monthNames;
   final List<String>? shortMonthNames;
   final List<String>? weekdayNames;
@@ -1382,8 +1379,9 @@ class _ShadDateInputPickerState extends State<ShadDateInputPicker> {
   String _format(DateTime? d) =>
       d == null ? '' : (widget.dateFormat?.call(d) ?? shadFormatDate(d));
 
-  DateTime? _parse(String text) =>
-      widget.dateParser != null ? widget.dateParser!(text) : shadParseDate(text);
+  DateTime? _parse(String text) => widget.dateParser != null
+      ? widget.dateParser!(text)
+      : shadParseDate(text);
 
   bool _isAllowedDate(DateTime date) {
     final d = DateTime(date.year, date.month, date.day);
@@ -1457,8 +1455,9 @@ class _ShadDateInputPickerState extends State<ShadDateInputPicker> {
         _internalController?.dispose();
         _internalController = null;
       } else if (oldWidget.controller != null && widget.controller == null) {
-        _internalController =
-            TextEditingController(text: _format(widget.value));
+        _internalController = TextEditingController(
+          text: _format(widget.value),
+        );
       }
     }
     if (widget.value != null) {
@@ -1559,7 +1558,8 @@ class _ShadDateInputPickerState extends State<ShadDateInputPicker> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final c = theme.colors;
-    final dir = widget.textDirection ??
+    final dir =
+        widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
     final current = _currentValue;

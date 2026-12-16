@@ -32,9 +32,7 @@ void main() {
           children: [
             ShadSidebar(
               children: [
-                const ShadSidebarHeader(
-                  child: Text('Acme Workspace'),
-                ),
+                const ShadSidebarHeader(child: Text('Acme Workspace')),
                 const ShadSidebarSeparator(),
                 ShadSidebarContent(
                   children: [
@@ -108,19 +106,14 @@ void main() {
                     ),
                   ],
                 ),
-                const ShadSidebarFooter(
-                  child: Text('user@acme.dev'),
-                ),
+                const ShadSidebarFooter(child: Text('user@acme.dev')),
                 const ShadSidebarRail(),
               ],
             ),
             const ShadSidebarInset(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ShadSidebarTrigger(),
-                  Text('Main Content'),
-                ],
+                children: [ShadSidebarTrigger(), Text('Main Content')],
               ),
             ),
           ],
@@ -186,190 +179,198 @@ void main() {
       expect(insideScope!.state, ShadSidebarState.collapsed);
     });
 
-    testWidgets('toggles desktop sidebar via trigger, rail, Ctrl+B, and Cmd+B', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(1280, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets(
+      'toggles desktop sidebar via trigger, rail, Ctrl+B, and Cmd+B',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      final changes = <bool>[];
-      late ShadSidebarScope scope;
+        final changes = <bool>[];
+        late ShadSidebarScope scope;
 
-      await pumpShadApp(
-        tester,
-        ShadSidebarProvider(
-          defaultOpen: true,
-          onOpenChange: changes.add,
-          children: [
-            const ShadSidebar(
-              collapsible: ShadSidebarCollapsible.offcanvas,
-              children: [
-                ShadSidebarContent(
-                  child: Text('Sidebar Body'),
-                ),
-                ShadSidebarRail(),
-              ],
-            ),
-            ShadSidebarInset(
-              child: Builder(
-                builder: (context) {
-                  scope = ShadSidebar.of(context);
-                  return const Align(
-                    alignment: Alignment.topLeft,
-                    child: ShadSidebarTrigger(),
-                  );
-                },
+        await pumpShadApp(
+          tester,
+          ShadSidebarProvider(
+            defaultOpen: true,
+            onOpenChange: changes.add,
+            children: [
+              const ShadSidebar(
+                collapsible: ShadSidebarCollapsible.offcanvas,
+                children: [
+                  ShadSidebarContent(child: Text('Sidebar Body')),
+                  ShadSidebarRail(),
+                ],
               ),
-            ),
-          ],
-        ),
-      );
+              ShadSidebarInset(
+                child: Builder(
+                  builder: (context) {
+                    scope = ShadSidebar.of(context);
+                    return const Align(
+                      alignment: Alignment.topLeft,
+                      child: ShadSidebarTrigger(),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
 
-      expect(scope.open, isTrue);
-      expect(scope.state, ShadSidebarState.expanded);
-      expect(find.text('Sidebar Body'), findsOneWidget);
+        expect(scope.open, isTrue);
+        expect(scope.state, ShadSidebarState.expanded);
+        expect(find.text('Sidebar Body'), findsOneWidget);
 
-      // 1. Toggle off via ShadSidebarRail while expanded
-      await tester.tap(find.byType(ShadSidebarRail));
-      await tester.pumpAndSettle();
-      expect(scope.open, isFalse);
-      expect(scope.state, ShadSidebarState.collapsed);
-      expect(find.text('Sidebar Body'), findsNothing);
-      expect(changes, [false]);
+        // 1. Toggle off via ShadSidebarRail while expanded
+        await tester.tap(find.byType(ShadSidebarRail));
+        await tester.pumpAndSettle();
+        expect(scope.open, isFalse);
+        expect(scope.state, ShadSidebarState.collapsed);
+        expect(find.text('Sidebar Body'), findsNothing);
+        expect(changes, [false]);
 
-      // 2. Toggle on via Ctrl+B
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.keyB);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.keyB);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
-      await tester.pumpAndSettle();
-      expect(scope.open, isTrue);
-      expect(find.text('Sidebar Body'), findsOneWidget);
-      expect(changes, [false, true]);
+        // 2. Toggle on via Ctrl+B
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.keyB);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.keyB);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        await tester.pumpAndSettle();
+        expect(scope.open, isTrue);
+        expect(find.text('Sidebar Body'), findsOneWidget);
+        expect(changes, [false, true]);
 
-      // 3. Toggle off via Cmd+B (Meta+B)
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.keyB);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.keyB);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
-      await tester.pumpAndSettle();
-      expect(scope.open, isFalse);
-      expect(changes, [false, true, false]);
+        // 3. Toggle off via Cmd+B (Meta+B)
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.keyB);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.keyB);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
+        await tester.pumpAndSettle();
+        expect(scope.open, isFalse);
+        expect(changes, [false, true, false]);
 
-      // 4. Toggle on via ShadSidebarTrigger
-      await tester.tap(find.byType(ShadSidebarTrigger));
-      await tester.pumpAndSettle();
-      expect(scope.open, isTrue);
-      expect(changes, [false, true, false, true]);
-    });
+        // 4. Toggle on via ShadSidebarTrigger
+        await tester.tap(find.byType(ShadSidebarTrigger));
+        await tester.pumpAndSettle();
+        expect(scope.open, isTrue);
+        expect(changes, [false, true, false, true]);
+      },
+    );
 
-    testWidgets('supports controlled open state and icon collapse with tooltips', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(1280, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets(
+      'supports controlled open state and icon collapse with tooltips',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      var open = true;
-      late StateSetter hostSetState;
+        var open = true;
+        late StateSetter hostSetState;
 
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            hostSetState = setState;
-            return ShadSidebarProvider(
-              open: open,
-              onOpenChange: (next) => setState(() => open = next),
-              children: [
-                ShadSidebar(
-                  collapsible: ShadSidebarCollapsible.icon,
-                  children: [
-                    ShadSidebarContent(
-                      children: [
-                        ShadSidebarGroup(
-                          children: [
-                            const ShadSidebarGroupLabel(text: 'Platform'),
-                            ShadSidebarMenu(
-                              children: [
-                                ShadSidebarMenuItem(
-                                  children: [
-                                    ShadSidebarMenuButton(
-                                      tooltip: 'Home Tooltip',
-                                      leading: const ShadIcon(
-                                        ShadIconData.globe,
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              hostSetState = setState;
+              return ShadSidebarProvider(
+                open: open,
+                onOpenChange: (next) => setState(() => open = next),
+                children: [
+                  ShadSidebar(
+                    collapsible: ShadSidebarCollapsible.icon,
+                    children: [
+                      ShadSidebarContent(
+                        children: [
+                          ShadSidebarGroup(
+                            children: [
+                              const ShadSidebarGroupLabel(text: 'Platform'),
+                              ShadSidebarMenu(
+                                children: [
+                                  ShadSidebarMenuItem(
+                                    children: [
+                                      ShadSidebarMenuButton(
+                                        tooltip: 'Home Tooltip',
+                                        leading: const ShadIcon(
+                                          ShadIconData.globe,
+                                        ),
+                                        onPressed: () {},
+                                        child: const Text('Home Label'),
                                       ),
-                                      onPressed: () {},
-                                      child: const Text('Home Label'),
-                                    ),
-                                    const ShadSidebarMenuBadge(text: '9'),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const ShadSidebarGroup(
-                          hideWhenCollapsed: true,
-                          children: [
-                            ShadSidebarGroupLabel(text: 'Hidden Group'),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const ShadSidebarInset(
-                  child: ShadSidebarTrigger(),
-                ),
-              ],
-            );
-          },
-        ),
-      );
+                                      const ShadSidebarMenuBadge(text: '9'),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const ShadSidebarGroup(
+                            hideWhenCollapsed: true,
+                            children: [
+                              ShadSidebarGroupLabel(text: 'Hidden Group'),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const ShadSidebarInset(child: ShadSidebarTrigger()),
+                ],
+              );
+            },
+          ),
+        );
 
-      // Expanded: width 256, labels/badges/hidden group visible.
-      expect(tester.getSize(find.byType(ShadSidebar)).width, shadSidebarWidth);
-      expect(find.text('Platform'), findsOneWidget);
-      expect(find.text('Home Label'), findsOneWidget);
-      expect(find.text('9'), findsOneWidget);
-      expect(find.text('Hidden Group'), findsOneWidget);
+        // Expanded: width 256, labels/badges/hidden group visible.
+        expect(
+          tester.getSize(find.byType(ShadSidebar)).width,
+          shadSidebarWidth,
+        );
+        expect(find.text('Platform'), findsOneWidget);
+        expect(find.text('Home Label'), findsOneWidget);
+        expect(find.text('9'), findsOneWidget);
+        expect(find.text('Hidden Group'), findsOneWidget);
 
-      // Collapse to icon rail
-      hostSetState(() => open = false);
-      await tester.pumpAndSettle();
+        // Collapse to icon rail
+        hostSetState(() => open = false);
+        await tester.pumpAndSettle();
 
-      expect(
-        tester.getSize(find.byType(ShadSidebar)).width,
-        shadSidebarWidthIcon,
-      );
-      expect(find.text('Platform'), findsNothing);
-      expect(find.text('Home Label'), findsNothing);
-      expect(find.text('9'), findsNothing);
-      expect(find.text('Hidden Group'), findsNothing);
-      expect(find.byType(ShadIcon), findsAtLeastNWidgets(1));
+        expect(
+          tester.getSize(find.byType(ShadSidebar)).width,
+          shadSidebarWidthIcon,
+        );
+        expect(find.text('Platform'), findsNothing);
+        expect(find.text('Home Label'), findsNothing);
+        expect(find.text('9'), findsNothing);
+        expect(find.text('Hidden Group'), findsNothing);
+        expect(find.byType(ShadIcon), findsAtLeastNWidgets(1));
 
-      // Hover icon button to show collapsed-only tooltip
-      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await gesture.addPointer(location: Offset.zero);
-      addTearDown(gesture.removePointer);
-      await gesture.moveTo(tester.getCenter(find.byType(ShadSidebarMenuButton)));
-      await tester.pump(const Duration(milliseconds: 350));
-      expect(find.text('Home Tooltip'), findsOneWidget);
+        // Hover icon button to show collapsed-only tooltip
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
+        await gesture.addPointer(location: Offset.zero);
+        addTearDown(gesture.removePointer);
+        await gesture.moveTo(
+          tester.getCenter(find.byType(ShadSidebarMenuButton)),
+        );
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(find.text('Home Tooltip'), findsOneWidget);
 
-      await gesture.moveTo(Offset.zero);
-      await tester.pumpAndSettle();
+        await gesture.moveTo(Offset.zero);
+        await tester.pumpAndSettle();
 
-      // Expand back smoothly without overflow
-      hostSetState(() => open = true);
-      await tester.pump(const Duration(milliseconds: 50));
-      await tester.pumpAndSettle();
-      expect(tester.getSize(find.byType(ShadSidebar)).width, shadSidebarWidth);
-      expect(find.text('Home Label'), findsOneWidget);
-    });
+        // Expand back smoothly without overflow
+        hostSetState(() => open = true);
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.pumpAndSettle();
+        expect(
+          tester.getSize(find.byType(ShadSidebar)).width,
+          shadSidebarWidth,
+        );
+        expect(find.text('Home Label'), findsOneWidget);
+      },
+    );
 
     testWidgets('supports mobile sheet mode below mobileBreakpoint', (
       tester,
@@ -438,180 +439,184 @@ void main() {
       expect(find.text('Mobile Nav Header'), findsNothing);
     });
 
-    testWidgets('renders all variants, sides, sizes, none-collapsible, and hover actions', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(1280, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets(
+      'renders all variants, sides, sizes, none-collapsible, and hover actions',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      // Floating + right side + collapsible none + menu button sizes + hover action
-      await pumpShadApp(
-        tester,
-        ShadSidebarProvider(
-          defaultOpen: false,
-          children: [
-            const ShadSidebarInset(child: Text('Center Area')),
-            ShadSidebar(
-              side: ShadSidebarSide.right,
-              variant: ShadSidebarVariant.floating,
-              collapsible: ShadSidebarCollapsible.none,
-              children: [
-                ShadSidebarContent(
-                  child: ShadSidebarMenu(
-                    children: [
-                      ShadSidebarMenuItem(
-                        children: [
-                          ShadSidebarMenuButton(
-                            size: ShadSidebarMenuButtonSize.lg,
-                            onPressed: () {},
-                            child: const Text('Large Item'),
-                          ),
-                          ShadSidebarMenuAction(
-                            showOnHover: true,
-                            onPressed: () {},
-                            child: const ShadIcon(ShadIconData.moreHorizontal),
-                          ),
-                        ],
-                      ),
-                      const ShadSidebarMenuItem(
-                        child: ShadSidebarMenuButton(
-                          size: ShadSidebarMenuButtonSize.sm,
-                          child: Text('Small Item'),
-                        ),
-                      ),
-                      const ShadSidebarMenuItem(
-                        child: ShadSidebarMenuSkeleton(showIcon: false),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-
-      // Even with defaultOpen: false, collapsible.none stays expanded at 256px
-      final sidebarRect = tester.getRect(find.byType(ShadSidebar));
-      final insetRect = tester.getRect(find.byType(ShadSidebarInset));
-      expect(sidebarRect.width, shadSidebarWidth);
-      expect(sidebarRect.left, greaterThanOrEqualTo(insetRect.right - 0.1));
-
-      // Button heights match lg (48) and sm (28)
-      expect(
-        tester.getSize(find.byType(ShadSidebarMenuButton).at(0)).height,
-        48.0,
-      );
-      expect(
-        tester.getSize(find.byType(ShadSidebarMenuButton).at(1)).height,
-        28.0,
-      );
-
-      // showOnHover action starts hidden (opacity 0) and becomes visible on hover
-      final opacityBefore = tester.widget<AnimatedOpacity>(
-        find.byType(AnimatedOpacity),
-      );
-      expect(opacityBefore.opacity, 0.0);
-
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(find.text('Large Item')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 250));
-
-      final opacityAfter = tester.widget<AnimatedOpacity>(
-        find.byType(AnimatedOpacity),
-      );
-      expect(opacityAfter.opacity, 1.0);
-    });
-
-    testWidgets('supports inset variant, collapsible submenu, and RTL mirroring', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(1280, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      const theme = ShadThemeData.light();
-
-      await pumpShadApp(
-        tester,
-        theme: theme,
-        textDirection: TextDirection.rtl,
-        ShadSidebarProvider(
-          children: [
-            ShadSidebar(
-              dir: TextDirection.rtl,
-              side: ShadSidebarSide.right,
-              variant: ShadSidebarVariant.inset,
-              children: [
-                ShadSidebarContent(
-                  child: ShadSidebarGroup(
+        // Floating + right side + collapsible none + menu button sizes + hover action
+        await pumpShadApp(
+          tester,
+          ShadSidebarProvider(
+            defaultOpen: false,
+            children: [
+              const ShadSidebarInset(child: Text('Center Area')),
+              ShadSidebar(
+                side: ShadSidebarSide.right,
+                variant: ShadSidebarVariant.floating,
+                collapsible: ShadSidebarCollapsible.none,
+                children: [
+                  ShadSidebarContent(
                     child: ShadSidebarMenu(
                       children: [
-                        ShadCollapsible(
-                          defaultOpen: true,
-                          child: ShadSidebarMenuItem(
-                            children: [
-                              ShadCollapsibleTrigger(
-                                builder: (context, isOpen, toggle) {
-                                  return ShadSidebarMenuButton(
-                                    onPressed: toggle,
-                                    child: const Text('القائمة'),
-                                  );
-                                },
+                        ShadSidebarMenuItem(
+                          children: [
+                            ShadSidebarMenuButton(
+                              size: ShadSidebarMenuButtonSize.lg,
+                              onPressed: () {},
+                              child: const Text('Large Item'),
+                            ),
+                            ShadSidebarMenuAction(
+                              showOnHover: true,
+                              onPressed: () {},
+                              child: const ShadIcon(
+                                ShadIconData.moreHorizontal,
                               ),
-                              const ShadCollapsibleContent(
-                                child: ShadSidebarMenuSub(
-                                  children: [
-                                    ShadSidebarMenuSubItem(
-                                      child: ShadSidebarMenuSubButton(
-                                        child: Text('فرعي'),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
+                            ),
+                          ],
+                        ),
+                        const ShadSidebarMenuItem(
+                          child: ShadSidebarMenuButton(
+                            size: ShadSidebarMenuButtonSize.sm,
+                            child: Text('Small Item'),
                           ),
+                        ),
+                        const ShadSidebarMenuItem(
+                          child: ShadSidebarMenuSkeleton(showIcon: false),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
-            ),
-            const ShadSidebarInset(
-              child: Align(
-                alignment: AlignmentDirectional.topStart,
-                child: ShadSidebarTrigger(),
+                ],
               ),
-            ),
-          ],
-        ),
-      );
+            ],
+          ),
+        );
 
-      // Right sidebar sits to the physical right of inset
-      final sidebarRect = tester.getRect(find.byType(ShadSidebar));
-      final insetRect = tester.getRect(find.byType(ShadSidebarInset));
-      expect(sidebarRect.left, greaterThanOrEqualTo(insetRect.right - 0.1));
+        // Even with defaultOpen: false, collapsible.none stays expanded at 256px
+        final sidebarRect = tester.getRect(find.byType(ShadSidebar));
+        final insetRect = tester.getRect(find.byType(ShadSidebarInset));
+        expect(sidebarRect.width, shadSidebarWidth);
+        expect(sidebarRect.left, greaterThanOrEqualTo(insetRect.right - 0.1));
 
-      // Trigger icon is rotated 180° in RTL
-      final triggerTransforms = find.descendant(
-        of: find.byType(ShadSidebarTrigger),
-        matching: find.byType(Transform),
-      );
-      expect(triggerTransforms, findsOneWidget);
+        // Button heights match lg (48) and sm (28)
+        expect(
+          tester.getSize(find.byType(ShadSidebarMenuButton).at(0)).height,
+          48.0,
+        );
+        expect(
+          tester.getSize(find.byType(ShadSidebarMenuButton).at(1)).height,
+          28.0,
+        );
 
-      // Collapsible submenu closes on tap
-      expect(find.text('فرعي'), findsOneWidget);
-      await tester.tap(find.text('القائمة'));
-      await tester.pumpAndSettle();
-      expect(find.text('فرعي'), findsNothing);
-    });
+        // showOnHover action starts hidden (opacity 0) and becomes visible on hover
+        final opacityBefore = tester.widget<AnimatedOpacity>(
+          find.byType(AnimatedOpacity),
+        );
+        expect(opacityBefore.opacity, 0.0);
+
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
+        await mouse.moveTo(tester.getCenter(find.text('Large Item')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+
+        final opacityAfter = tester.widget<AnimatedOpacity>(
+          find.byType(AnimatedOpacity),
+        );
+        expect(opacityAfter.opacity, 1.0);
+      },
+    );
+
+    testWidgets(
+      'supports inset variant, collapsible submenu, and RTL mirroring',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        const theme = ShadThemeData.light();
+
+        await pumpShadApp(
+          tester,
+          theme: theme,
+          textDirection: TextDirection.rtl,
+          ShadSidebarProvider(
+            children: [
+              ShadSidebar(
+                dir: TextDirection.rtl,
+                side: ShadSidebarSide.right,
+                variant: ShadSidebarVariant.inset,
+                children: [
+                  ShadSidebarContent(
+                    child: ShadSidebarGroup(
+                      child: ShadSidebarMenu(
+                        children: [
+                          ShadCollapsible(
+                            defaultOpen: true,
+                            child: ShadSidebarMenuItem(
+                              children: [
+                                ShadCollapsibleTrigger(
+                                  builder: (context, isOpen, toggle) {
+                                    return ShadSidebarMenuButton(
+                                      onPressed: toggle,
+                                      child: const Text('القائمة'),
+                                    );
+                                  },
+                                ),
+                                const ShadCollapsibleContent(
+                                  child: ShadSidebarMenuSub(
+                                    children: [
+                                      ShadSidebarMenuSubItem(
+                                        child: ShadSidebarMenuSubButton(
+                                          child: Text('فرعي'),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const ShadSidebarInset(
+                child: Align(
+                  alignment: AlignmentDirectional.topStart,
+                  child: ShadSidebarTrigger(),
+                ),
+              ),
+            ],
+          ),
+        );
+
+        // Right sidebar sits to the physical right of inset
+        final sidebarRect = tester.getRect(find.byType(ShadSidebar));
+        final insetRect = tester.getRect(find.byType(ShadSidebarInset));
+        expect(sidebarRect.left, greaterThanOrEqualTo(insetRect.right - 0.1));
+
+        // Trigger icon is rotated 180° in RTL
+        final triggerTransforms = find.descendant(
+          of: find.byType(ShadSidebarTrigger),
+          matching: find.byType(Transform),
+        );
+        expect(triggerTransforms, findsOneWidget);
+
+        // Collapsible submenu closes on tap
+        expect(find.text('فرعي'), findsOneWidget);
+        await tester.tap(find.text('القائمة'));
+        await tester.pumpAndSettle();
+        expect(find.text('فرعي'), findsNothing);
+      },
+    );
   });
 }

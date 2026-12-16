@@ -26,10 +26,7 @@ const double shadSidebarWidthIcon = 48.0;
 const double shadSidebarMobileBreakpoint = 768.0;
 
 /// Physical edge on which a [ShadSidebar] is anchored.
-enum ShadSidebarSide {
-  left,
-  right,
-}
+enum ShadSidebarSide { left, right }
 
 /// Visual presentation variant for [ShadSidebar].
 enum ShadSidebarVariant {
@@ -56,29 +53,16 @@ enum ShadSidebarCollapsible {
 }
 
 /// Expanded or collapsed desktop state of [ShadSidebar].
-enum ShadSidebarState {
-  expanded,
-  collapsed,
-}
+enum ShadSidebarState { expanded, collapsed }
 
 /// Visual variants for [ShadSidebarMenuButton].
-enum ShadSidebarMenuButtonVariant {
-  defaultVariant,
-  outline,
-}
+enum ShadSidebarMenuButtonVariant { defaultVariant, outline }
 
 /// Size presets for [ShadSidebarMenuButton].
-enum ShadSidebarMenuButtonSize {
-  defaultSize,
-  sm,
-  lg,
-}
+enum ShadSidebarMenuButtonSize { defaultSize, sm, lg }
 
 /// Size presets for [ShadSidebarMenuSubButton].
-enum ShadSidebarMenuSubButtonSize {
-  sm,
-  md,
-}
+enum ShadSidebarMenuSubButtonSize { sm, md }
 
 /// Sidebar state and controls exposed via [ShadSidebar.of],
 /// [ShadSidebar.maybeOf], [ShadSidebarScope.of], and [ShadSidebarScope.maybeOf]
@@ -250,9 +234,9 @@ class ShadSidebarProvider extends StatefulWidget {
     this.child,
     this.children,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   /// Controlled desktop open state. When `null`, managed internally.
   final bool? open;
@@ -400,7 +384,8 @@ class _ShadSidebarProviderState extends State<ShadSidebarProvider> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final viewportWidth = MediaQuery.maybeSizeOf(context)?.width ?? 1024.0;
-    final isMobile = widget.isMobile ?? (viewportWidth < widget.mobileBreakpoint);
+    final isMobile =
+        widget.isMobile ?? (viewportWidth < widget.mobileBreakpoint);
     _lastIsMobile = isMobile;
     final textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
 
@@ -417,7 +402,9 @@ class _ShadSidebarProviderState extends State<ShadSidebarProvider> {
       }
     }
 
-    final state = _isOpen ? ShadSidebarState.expanded : ShadSidebarState.collapsed;
+    final state = _isOpen
+        ? ShadSidebarState.expanded
+        : ShadSidebarState.collapsed;
 
     Widget body;
     if (widget.child != null) {
@@ -437,7 +424,8 @@ class _ShadSidebarProviderState extends State<ShadSidebarProvider> {
               } else {
                 leftSidebars.add(item);
               }
-            } else if (item is ShadSidebarInset && constraints.hasBoundedWidth) {
+            } else if (item is ShadSidebarInset &&
+                constraints.hasBoundedWidth) {
               middleItems.add(
                 Expanded(
                   child: Directionality(
@@ -448,10 +436,7 @@ class _ShadSidebarProviderState extends State<ShadSidebarProvider> {
               );
             } else {
               middleItems.add(
-                Directionality(
-                  textDirection: textDirection,
-                  child: item,
-                ),
+                Directionality(textDirection: textDirection, child: item),
               );
             }
           }
@@ -477,7 +462,8 @@ class _ShadSidebarProviderState extends State<ShadSidebarProvider> {
       );
     }
 
-    final bg = widget.backgroundColor ??
+    final bg =
+        widget.backgroundColor ??
         (hasInsetSidebar ? theme.colors.sidebar : null);
     if (bg != null) {
       body = ColoredBox(color: bg, child: body);
@@ -613,10 +599,7 @@ class ShadSidebar extends StatelessWidget {
         color: colors.sidebarForeground,
       ),
       child: IconTheme(
-        data: IconThemeData(
-          color: colors.sidebarForeground,
-          size: 16.0,
-        ),
+        data: IconThemeData(color: colors.sidebarForeground, size: 16.0),
         child: body,
       ),
     );
@@ -672,8 +655,8 @@ class ShadSidebar extends StatelessWidget {
                 color: effectiveBg,
                 border: variant == ShadSidebarVariant.sidebar
                     ? (side == ShadSidebarSide.left
-                        ? Border(right: BorderSide(color: effectiveBorder))
-                        : Border(left: BorderSide(color: effectiveBorder)))
+                          ? Border(right: BorderSide(color: effectiveBorder))
+                          : Border(left: BorderSide(color: effectiveBorder)))
                     : null,
               ),
               child: inner,
@@ -739,7 +722,8 @@ class ShadSidebar extends StatelessWidget {
     }
 
     // 3. Desktop collapsible sidebar (`offcanvas` or `icon`).
-    final isIconCollapsed = collapsible == ShadSidebarCollapsible.icon &&
+    final isIconCollapsed =
+        collapsible == ShadSidebarCollapsible.icon &&
         scope.state == ShadSidebarState.collapsed;
 
     return wrapDir(
@@ -797,7 +781,8 @@ class _ShadDesktopSidebarPanel extends StatefulWidget {
   final Color backgroundColor;
   final Color borderColor;
   final Widget? rail;
-  final Widget Function(BuildContext context, bool hasBoundedHeight) bodyBuilder;
+  final Widget Function(BuildContext context, bool hasBoundedHeight)
+  bodyBuilder;
 
   @override
   State<_ShadDesktopSidebarPanel> createState() =>
@@ -852,7 +837,8 @@ class _ShadDesktopSidebarPanelState extends State<_ShadDesktopSidebarPanel>
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final isFloatingOrInset = widget.variant == ShadSidebarVariant.floating ||
+    final isFloatingOrInset =
+        widget.variant == ShadSidebarVariant.floating ||
         widget.variant == ShadSidebarVariant.inset;
     final collapsedWidth = widget.collapsible == ShadSidebarCollapsible.icon
         ? (isFloatingOrInset ? widget.iconWidth + 16.0 : widget.iconWidth)
@@ -1024,9 +1010,9 @@ class ShadSidebarInset extends StatelessWidget {
     this.borderRadius,
     this.shadows,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -1050,7 +1036,8 @@ class ShadSidebarInset extends StatelessWidget {
     final isMobile = scope?.isMobile ?? false;
     final isInset = (inset ?? (scope?.hasInsetSidebar ?? false)) && !isMobile;
 
-    Widget content = child ??
+    Widget content =
+        child ??
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children!,
@@ -1071,20 +1058,25 @@ class ShadSidebarInset extends StatelessWidget {
         ),
         child: content,
       );
-      return margin != null ? Padding(padding: margin!, child: surface) : surface;
+      return margin != null
+          ? Padding(padding: margin!, child: surface)
+          : surface;
     }
 
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusXl;
-    final effectiveMargin = margin ??
+    final effectiveMargin =
+        margin ??
         EdgeInsets.only(
           top: 8.0,
           bottom: 8.0,
-          left: (scope != null &&
+          left:
+              (scope != null &&
                   scope.primarySide == ShadSidebarSide.left &&
                   scope.open)
               ? 0.0
               : 8.0,
-          right: (scope != null &&
+          right:
+              (scope != null &&
                   scope.primarySide == ShadSidebarSide.right &&
                   scope.open)
               ? 0.0
@@ -1099,10 +1091,7 @@ class ShadSidebarInset extends StatelessWidget {
           borderRadius: effectiveRadius,
           boxShadow: shadows ?? theme.shadows.sm,
         ),
-        child: ClipRRect(
-          borderRadius: effectiveRadius,
-          child: content,
-        ),
+        child: ClipRRect(borderRadius: effectiveRadius, child: content),
       ),
     );
   }
@@ -1182,8 +1171,7 @@ class ShadSidebarRail extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = ShadSidebarScope.of(context);
     final panel = _ShadSidebarPanelScope.maybeOf(context);
-    if (scope.isMobile ||
-        panel?.collapsible == ShadSidebarCollapsible.none) {
+    if (scope.isMobile || panel?.collapsible == ShadSidebarCollapsible.none) {
       return const SizedBox.shrink();
     }
 
@@ -1465,10 +1453,7 @@ class ShadSidebarGroupLabel extends StatelessWidget {
     this.onTap,
     this.padding = const EdgeInsets.symmetric(horizontal: 8.0),
     this.style,
-  }) : assert(
-          text != null || child != null,
-          'Provide either text or child.',
-        );
+  }) : assert(text != null || child != null, 'Provide either text or child.');
 
   final String? text;
   final Widget? child;
@@ -1502,12 +1487,8 @@ class ShadSidebarGroupLabel extends StatelessWidget {
         )
         .merge(style);
 
-    final labelWidget = child ??
-        Text(
-          text!,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        );
+    final labelWidget =
+        child ?? Text(text!, maxLines: 1, overflow: TextOverflow.ellipsis);
 
     Widget content = SizedBox(
       height: 32.0,
@@ -1651,11 +1632,7 @@ class ShadSidebarGroupContent extends StatelessWidget {
 /// Vertical navigation menu list inside a [ShadSidebarGroup], matching
 /// shadcn/ui `SidebarMenu`.
 class ShadSidebarMenu extends StatelessWidget {
-  const ShadSidebarMenu({
-    super.key,
-    required this.children,
-    this.gap = 4.0,
-  });
+  const ShadSidebarMenu({super.key, required this.children, this.gap = 4.0});
 
   final List<Widget> children;
   final double gap;
@@ -1675,14 +1652,11 @@ class ShadSidebarMenu extends StatelessWidget {
 /// [ShadSidebarMenuAction], [ShadSidebarMenuBadge], and nested
 /// [ShadSidebarMenuSub], matching shadcn/ui `SidebarMenuItem`.
 class ShadSidebarMenuItem extends StatefulWidget {
-  const ShadSidebarMenuItem({
-    super.key,
-    this.child,
-    this.children,
-  }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+  const ShadSidebarMenuItem({super.key, this.child, this.children})
+    : assert(
+        (child != null) != (children != null),
+        'Provide either child or children, but not both.',
+      );
 
   final Widget? child;
   final List<Widget>? children;
@@ -1847,8 +1821,7 @@ class ShadSidebarMenuButton extends StatelessWidget {
     return switch (size) {
       ShadSidebarMenuButtonSize.sm => 12.0,
       ShadSidebarMenuButtonSize.defaultSize ||
-      ShadSidebarMenuButtonSize.lg =>
-        14.0,
+      ShadSidebarMenuButtonSize.lg => 14.0,
     };
   }
 
@@ -1908,11 +1881,12 @@ class ShadSidebarMenuButton extends StatelessWidget {
     final isIconCollapsed = panel?.isIconCollapsed ?? false;
     final hasAction = itemScope?.hasAction ?? false;
     final effectiveHeight = _resolvedHeight(isIconCollapsed);
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (isIconCollapsed
             ? (size == ShadSidebarMenuButtonSize.lg
-                ? EdgeInsets.zero
-                : const EdgeInsets.all(8.0))
+                  ? EdgeInsets.zero
+                  : const EdgeInsets.all(8.0))
             : EdgeInsetsDirectional.only(
                 start: 8.0,
                 end: hasAction ? 32.0 : 8.0,
@@ -1936,19 +1910,21 @@ class ShadSidebarMenuButton extends StatelessWidget {
 
         switch (variant) {
           case ShadSidebarMenuButtonVariant.defaultVariant:
-            bg = backgroundColor ??
-                (highlighted
-                    ? colors.sidebarAccent
-                    : const Color(0x00000000));
-            fg = foregroundColor ??
+            bg =
+                backgroundColor ??
+                (highlighted ? colors.sidebarAccent : const Color(0x00000000));
+            fg =
+                foregroundColor ??
                 (highlighted
                     ? colors.sidebarAccentForeground
                     : colors.sidebarForeground);
             border = null;
           case ShadSidebarMenuButtonVariant.outline:
-            bg = backgroundColor ??
+            bg =
+                backgroundColor ??
                 (highlighted ? colors.sidebarAccent : colors.background);
-            fg = foregroundColor ??
+            fg =
+                foregroundColor ??
                 (highlighted
                     ? colors.sidebarAccentForeground
                     : colors.sidebarForeground);
@@ -2002,15 +1978,17 @@ class ShadSidebarMenuButton extends StatelessWidget {
       },
     );
 
-    final showTooltip = (tooltip != null || tooltipWidget != null) &&
+    final showTooltip =
+        (tooltip != null || tooltipWidget != null) &&
         scope != null &&
         scope.state == ShadSidebarState.collapsed &&
         !scope.isMobile;
 
     if (showTooltip) {
       final panelSide = panel?.side ?? ShadSidebarSide.left;
-      final tooltipSide =
-          panelSide == ShadSidebarSide.left ? ShadSide.right : ShadSide.left;
+      final tooltipSide = panelSide == ShadSidebarSide.left
+          ? ShadSide.right
+          : ShadSide.left;
       button = ShadTooltip(
         side: tooltipSide,
         message: tooltipWidget == null ? tooltip : null,
@@ -2070,7 +2048,8 @@ class ShadSidebarMenuAction extends StatelessWidget {
       semanticLabel: semanticLabel,
       semanticButton: true,
       builder: (context, state) {
-        final visible = !showOnHover ||
+        final visible =
+            !showOnHover ||
             (scope?.isMobile ?? false) ||
             (itemScope?.isHovered ?? false) ||
             (itemScope?.isActive ?? false) ||
@@ -2089,9 +2068,7 @@ class ShadSidebarMenuAction extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: highlighted
-                ? colors.sidebarAccent
-                : const Color(0x00000000),
+            color: highlighted ? colors.sidebarAccent : const Color(0x00000000),
             borderRadius: theme.radii.borderRadiusMd,
             boxShadow: shadFocusRingShadows(theme, focused: state.focused),
           ),
@@ -2128,10 +2105,7 @@ class ShadSidebarMenuBadge extends StatelessWidget {
     this.child,
     this.style,
     this.padding = const EdgeInsets.symmetric(horizontal: 4.0),
-  }) : assert(
-          text != null || child != null,
-          'Provide either text or child.',
-        );
+  }) : assert(text != null || child != null, 'Provide either text or child.');
 
   final String? text;
   final Widget? child;
@@ -2256,11 +2230,7 @@ class _ShadSidebarMenuSkeletonState extends State<ShadSidebarMenuSkeleton> {
 /// shadcn/ui `SidebarMenuSub`. Automatically hides in icon-collapsed mode and
 /// mirrors its border in RTL layouts.
 class ShadSidebarMenuSub extends StatelessWidget {
-  const ShadSidebarMenuSub({
-    super.key,
-    required this.children,
-    this.gap = 4.0,
-  });
+  const ShadSidebarMenuSub({super.key, required this.children, this.gap = 4.0});
 
   final List<Widget> children;
   final double gap;
@@ -2307,10 +2277,7 @@ class ShadSidebarMenuSub extends StatelessWidget {
 /// Individual row wrapper inside [ShadSidebarMenuSub], matching shadcn/ui
 /// `SidebarMenuSubItem`.
 class ShadSidebarMenuSubItem extends StatelessWidget {
-  const ShadSidebarMenuSubItem({
-    super.key,
-    required this.child,
-  });
+  const ShadSidebarMenuSubItem({super.key, required this.child});
 
   final Widget child;
 
@@ -2392,9 +2359,7 @@ class ShadSidebarMenuSubButton extends StatelessWidget {
       semanticSelected: isActive,
       builder: (context, state) {
         final highlighted = isActive || state.hovered || state.pressed;
-        final bg = highlighted
-            ? colors.sidebarAccent
-            : const Color(0x00000000);
+        final bg = highlighted ? colors.sidebarAccent : const Color(0x00000000);
         final fg = highlighted
             ? colors.sidebarAccentForeground
             : colors.sidebarForeground;

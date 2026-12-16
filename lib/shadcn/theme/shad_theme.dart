@@ -81,23 +81,11 @@ class ShadRadii {
 class ShadShadows {
   const ShadShadows({
     this.xs = const [
-      BoxShadow(
-        color: Color(0x0D000000),
-        blurRadius: 2,
-        offset: Offset(0, 1),
-      ),
+      BoxShadow(color: Color(0x0D000000), blurRadius: 2, offset: Offset(0, 1)),
     ],
     this.sm = const [
-      BoxShadow(
-        color: Color(0x14000000),
-        blurRadius: 3,
-        offset: Offset(0, 1),
-      ),
-      BoxShadow(
-        color: Color(0x0A000000),
-        blurRadius: 2,
-        offset: Offset(0, 1),
-      ),
+      BoxShadow(color: Color(0x14000000), blurRadius: 3, offset: Offset(0, 1)),
+      BoxShadow(color: Color(0x0A000000), blurRadius: 2, offset: Offset(0, 1)),
     ],
     this.md = const [
       BoxShadow(
@@ -234,11 +222,7 @@ class ShadThemeData {
 
 /// Provides a [ShadThemeData] to descendant shadcn widgets.
 class ShadTheme extends InheritedTheme {
-  const ShadTheme({
-    super.key,
-    required this.data,
-    required super.child,
-  });
+  const ShadTheme({super.key, required this.data, required super.child});
 
   final ShadThemeData data;
 

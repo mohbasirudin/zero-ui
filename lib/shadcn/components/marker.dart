@@ -88,11 +88,7 @@ ShadMarkerStyle shadMarkerStyle(
       : null;
 
   final textStyle = theme.typography.resolve(
-    const TextStyle(
-      fontSize: 12.0,
-      fontWeight: FontWeight.w400,
-      height: 1.35,
-    ),
+    const TextStyle(fontSize: 12.0, fontWeight: FontWeight.w400, height: 1.35),
     color: fg,
   );
 
@@ -220,12 +216,7 @@ class ShadMarker extends StatelessWidget {
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-    final rawItems = <Widget>[
-      ?icon,
-      ?content,
-      ?child,
-      ...?children,
-    ];
+    final rawItems = <Widget>[?icon, ?content, ?child, ...?children];
 
     Widget buildCluster(ShadMarkerStyle resolvedStyle) {
       final effectiveGap = gap ?? resolvedStyle.gap;
@@ -272,10 +263,7 @@ class ShadMarker extends StatelessWidget {
       );
     }
 
-    Widget buildPresentation({
-      required bool hovered,
-      required bool focused,
-    }) {
+    Widget buildPresentation({required bool hovered, required bool focused}) {
       final resolvedStyle = shadMarkerStyle(
         theme,
         variant: variant,
@@ -311,7 +299,10 @@ class ShadMarker extends StatelessWidget {
           body = LayoutBuilder(
             builder: (context, constraints) {
               if (constraints.hasBoundedWidth) {
-                final maxLabelWidth = math.max(0.0, constraints.maxWidth - 48.0);
+                final maxLabelWidth = math.max(
+                  0.0,
+                  constraints.maxWidth - 48.0,
+                );
                 return Padding(
                   padding: resolvedStyle.padding,
                   child: Row(
@@ -347,8 +338,7 @@ class ShadMarker extends StatelessWidget {
 
       if (focused) {
         body = AnimatedContainer(
-          duration:
-              disableAnimations ? Duration.zero : theme.animationDuration,
+          duration: disableAnimations ? Duration.zero : theme.animationDuration,
           decoration: BoxDecoration(
             borderRadius: theme.radii.borderRadiusSm,
             boxShadow: shadFocusRingShadows(theme, focused: true),
@@ -405,18 +395,11 @@ class ShadMarker extends StatelessWidget {
         child: result,
       );
     } else if (semanticLabel != null && !isInteractive) {
-      result = Semantics(
-        container: true,
-        label: semanticLabel,
-        child: result,
-      );
+      result = Semantics(container: true, label: semanticLabel, child: result);
     }
 
     if (textDirection != null) {
-      result = Directionality(
-        textDirection: textDirection!,
-        child: result,
-      );
+      result = Directionality(textDirection: textDirection!, child: result);
     }
 
     return result;
@@ -426,12 +409,7 @@ class ShadMarker extends StatelessWidget {
 /// Decorative icon slot inside [ShadMarker], automatically excluded from
 /// assistive technology (`aria-hidden`), matching shadcn/ui `MarkerIcon`.
 class ShadMarkerIcon extends StatelessWidget {
-  const ShadMarkerIcon({
-    super.key,
-    required this.child,
-    this.size,
-    this.color,
-  });
+  const ShadMarkerIcon({super.key, required this.child, this.size, this.color});
 
   final Widget child;
   final double? size;
@@ -451,10 +429,7 @@ class ShadMarkerIcon extends StatelessWidget {
         height: effectiveSize,
         child: Center(
           child: IconTheme(
-            data: IconThemeData(
-              size: effectiveSize,
-              color: effectiveColor,
-            ),
+            data: IconThemeData(size: effectiveSize, color: effectiveColor),
             child: DefaultTextStyle.merge(
               style: TextStyle(color: effectiveColor),
               child: child,
@@ -479,9 +454,9 @@ class ShadMarkerContent extends StatelessWidget {
     this.overflow,
     this.textAlign,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -519,7 +494,8 @@ class ShadMarkerContent extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow ?? (maxLines != null ? TextOverflow.ellipsis : null),
       textAlign: textAlign,
-      child: child ??
+      child:
+          child ??
           Text(
             text!,
             maxLines: maxLines,

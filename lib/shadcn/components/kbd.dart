@@ -19,9 +19,9 @@ class ShadKbd extends StatelessWidget {
     this.style,
     this.semanticLabel,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;

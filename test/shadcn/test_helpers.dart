@@ -34,10 +34,7 @@ Widget buildShadTestApp(
             ),
           );
         },
-        home: Directionality(
-          textDirection: textDirection,
-          child: child,
-        ),
+        home: Directionality(textDirection: textDirection, child: child),
       ),
     ),
   );
@@ -50,10 +47,6 @@ Future<void> pumpShadApp(
   TextDirection textDirection = TextDirection.ltr,
 }) async {
   await tester.pumpWidget(
-    buildShadTestApp(
-      child,
-      theme: theme,
-      textDirection: textDirection,
-    ),
+    buildShadTestApp(child, theme: theme, textDirection: textDirection),
   );
 }

@@ -10,157 +10,160 @@ import '../test_helpers.dart';
 void main() {
   group('ShadHoverCard', () {
     testWidgets(
-        'opens after openDelay, stays open while hovering popup content, and closes after closeDelay',
-        (tester) async {
-      final changes = <bool>[];
+      'opens after openDelay, stays open while hovering popup content, and closes after closeDelay',
+      (tester) async {
+        final changes = <bool>[];
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadHoverCard(
-            onOpenChange: changes.add,
-            children: [
-              ShadHoverCardTrigger(
-                child: ShadButton(
-                  key: const ValueKey('hc-trigger'),
-                  variant: ShadButtonVariant.link,
-                  onPressed: () {},
-                  child: const Text('@nextjs'),
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadHoverCard(
+              onOpenChange: changes.add,
+              children: [
+                ShadHoverCardTrigger(
+                  child: ShadButton(
+                    key: const ValueKey('hc-trigger'),
+                    variant: ShadButtonVariant.link,
+                    onPressed: () {},
+                    child: const Text('@nextjs'),
+                  ),
                 ),
-              ),
-              const ShadHoverCardContent(
-                key: ValueKey('hc-content'),
-                children: [
-                  Text('The React Framework'),
-                  Text('Joined December 2021'),
-                ],
+                const ShadHoverCardContent(
+                  key: ValueKey('hc-content'),
+                  children: [
+                    Text('The React Framework'),
+                    Text('Joined December 2021'),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+
+        expect(find.text('The React Framework'), findsNothing);
+
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
+
+        // Hover trigger -> waits default 300ms openDelay.
+        await mouse.moveTo(
+          tester.getCenter(find.byKey(const ValueKey('hc-trigger'))),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(find.text('The React Framework'), findsNothing);
+
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text('The React Framework'), findsOneWidget);
+        expect(changes, [true]);
+
+        // Move pointer from trigger onto popup content within closeDelay -> stays open!
+        await mouse.moveTo(
+          tester.getCenter(find.byKey(const ValueKey('hc-content'))),
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('The React Framework'), findsOneWidget);
+        expect(changes, [true]);
+
+        // Move pointer away -> stays open during closeDelay (200ms), then closes.
+        await mouse.moveTo(const Offset(5, 5));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text('The React Framework'), findsOneWidget);
+
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text('The React Framework'), findsNothing);
+        expect(changes, [true, false]);
+      },
+    );
+
+    testWidgets(
+      'supports trigger delay overrides, Escape dismissal, outside tap, and controlled mode',
+      (tester) async {
+        var controlledOpen = true;
+        late StateSetter update;
+
+        await pumpShadApp(
+          tester,
+          Stack(
+            children: [
+              const Positioned(top: 12, left: 12, child: Text('Outside')),
+              Center(
+                child: ShadHoverCard(
+                  trigger: const ShadHoverCardTrigger(
+                    openDelay: Duration(milliseconds: 50),
+                    closeDelay: Duration(milliseconds: 50),
+                    child: ShadButton(
+                      key: ValueKey('fast-trigger'),
+                      child: Text('Fast Hover'),
+                    ),
+                  ),
+                  content: const ShadHoverCardContent(
+                    child: Text('Quick Preview'),
+                  ),
+                ),
               ),
             ],
           ),
-        ),
-      );
+        );
 
-      expect(find.text('The React Framework'), findsNothing);
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
 
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
+        await mouse.moveTo(
+          tester.getCenter(find.byKey(const ValueKey('fast-trigger'))),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.text('Quick Preview'), findsOneWidget);
 
-      // Hover trigger -> waits default 300ms openDelay.
-      await mouse.moveTo(
-        tester.getCenter(find.byKey(const ValueKey('hc-trigger'))),
-      );
-      await tester.pump(const Duration(milliseconds: 200));
-      expect(find.text('The React Framework'), findsNothing);
+        // Escape dismisses immediately.
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pump();
+        expect(find.text('Quick Preview'), findsNothing);
 
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('The React Framework'), findsOneWidget);
-      expect(changes, [true]);
+        // Move off and back on, then dismiss via outside tap.
+        await mouse.moveTo(const Offset(2, 2));
+        await tester.pump();
+        await mouse.moveTo(
+          tester.getCenter(find.byKey(const ValueKey('fast-trigger'))),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(find.text('Quick Preview'), findsOneWidget);
 
-      // Move pointer from trigger onto popup content within closeDelay -> stays open!
-      await mouse.moveTo(
-        tester.getCenter(find.byKey(const ValueKey('hc-content'))),
-      );
-      await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('The React Framework'), findsOneWidget);
-      expect(changes, [true]);
+        await tester.tap(find.text('Outside'));
+        await tester.pump();
+        expect(find.text('Quick Preview'), findsNothing);
 
-      // Move pointer away -> stays open during closeDelay (200ms), then closes.
-      await mouse.moveTo(const Offset(5, 5));
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('The React Framework'), findsOneWidget);
-
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('The React Framework'), findsNothing);
-      expect(changes, [true, false]);
-    });
-
-    testWidgets(
-        'supports trigger delay overrides, Escape dismissal, outside tap, and controlled mode',
-        (tester) async {
-      var controlledOpen = true;
-      late StateSetter update;
-
-      await pumpShadApp(
-        tester,
-        Stack(
-          children: [
-            const Positioned(top: 12, left: 12, child: Text('Outside')),
-            Center(
-              child: ShadHoverCard(
-                trigger: const ShadHoverCardTrigger(
-                  openDelay: Duration(milliseconds: 50),
-                  closeDelay: Duration(milliseconds: 50),
-                  child: ShadButton(
-                    key: ValueKey('fast-trigger'),
-                    child: Text('Fast Hover'),
+        // Controlled mode.
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              update = setState;
+              return Center(
+                child: ShadHoverCard(
+                  open: controlledOpen,
+                  onOpenChange: (v) => setState(() => controlledOpen = v),
+                  content: const ShadHoverCardContent(
+                    child: Text('Controlled Card'),
                   ),
+                  child: const Text('Anchor'),
                 ),
-                content: const ShadHoverCardContent(
-                  child: Text('Quick Preview'),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
+              );
+            },
+          ),
+        );
 
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
+        expect(find.text('Controlled Card'), findsOneWidget);
+        update(() => controlledOpen = false);
+        await tester.pump();
+        expect(find.text('Controlled Card'), findsNothing);
+      },
+    );
 
-      await mouse.moveTo(
-        tester.getCenter(find.byKey(const ValueKey('fast-trigger'))),
-      );
-      await tester.pump(const Duration(milliseconds: 50));
-      expect(find.text('Quick Preview'), findsOneWidget);
-
-      // Escape dismisses immediately.
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pump();
-      expect(find.text('Quick Preview'), findsNothing);
-
-      // Move off and back on, then dismiss via outside tap.
-      await mouse.moveTo(const Offset(2, 2));
-      await tester.pump();
-      await mouse.moveTo(
-        tester.getCenter(find.byKey(const ValueKey('fast-trigger'))),
-      );
-      await tester.pump(const Duration(milliseconds: 50));
-      expect(find.text('Quick Preview'), findsOneWidget);
-
-      await tester.tap(find.text('Outside'));
-      await tester.pump();
-      expect(find.text('Quick Preview'), findsNothing);
-
-      // Controlled mode.
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            update = setState;
-            return Center(
-              child: ShadHoverCard(
-                open: controlledOpen,
-                onOpenChange: (v) => setState(() => controlledOpen = v),
-                content: const ShadHoverCardContent(
-                  child: Text('Controlled Card'),
-                ),
-                child: const Text('Anchor'),
-              ),
-            );
-          },
-        ),
-      );
-
-      expect(find.text('Controlled Card'), findsOneWidget);
-      update(() => controlledOpen = false);
-      await tester.pump();
-      expect(find.text('Controlled Card'), findsNothing);
-    });
-
-    testWidgets('positions on all 4 sides and mirrors ShadAlign.start in RTL',
-        (tester) async {
+    testWidgets('positions on all 4 sides and mirrors ShadAlign.start in RTL', (
+      tester,
+    ) async {
       for (final side in ShadSide.values) {
         await pumpShadApp(
           tester,
@@ -182,10 +185,12 @@ void main() {
           ),
         );
 
-        final anchorRect =
-            tester.getRect(find.byKey(const ValueKey('side-anchor')));
-        final cardRect =
-            tester.getRect(find.byKey(const ValueKey('side-card')));
+        final anchorRect = tester.getRect(
+          find.byKey(const ValueKey('side-anchor')),
+        );
+        final cardRect = tester.getRect(
+          find.byKey(const ValueKey('side-card')),
+        );
 
         switch (side) {
           case ShadSide.top:
@@ -221,8 +226,9 @@ void main() {
         textDirection: TextDirection.rtl,
       );
 
-      final anchorRtl =
-          tester.getRect(find.byKey(const ValueKey('rtl-hc-anchor')));
+      final anchorRtl = tester.getRect(
+        find.byKey(const ValueKey('rtl-hc-anchor')),
+      );
       final cardRtl = tester.getRect(find.byKey(const ValueKey('rtl-hc-card')));
       expect(cardRtl.right, closeTo(anchorRtl.right, 1.0));
     });

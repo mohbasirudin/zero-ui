@@ -29,22 +29,13 @@ enum ShadBubbleVariant {
 }
 
 /// Inline alignment for [ShadBubble], automatically mirroring in RTL layouts.
-enum ShadBubbleAlign {
-  start,
-  end,
-}
+enum ShadBubbleAlign { start, end }
 
 /// Vertical anchor edge for [ShadBubbleReactions].
-enum ShadBubbleReactionsSide {
-  top,
-  bottom,
-}
+enum ShadBubbleReactionsSide { top, bottom }
 
 /// Inline alignment for [ShadBubbleReactions] along the bubble edge.
-enum ShadBubbleReactionsAlign {
-  start,
-  end,
-}
+enum ShadBubbleReactionsAlign { start, end }
 
 class _ShadBubbleGroupPositionScope extends InheritedWidget {
   const _ShadBubbleGroupPositionScope({
@@ -223,7 +214,8 @@ class ShadBubble extends StatelessWidget {
         );
       case ShadBubbleVariant.tinted:
         return (
-          bg: backgroundColor ??
+          bg:
+              backgroundColor ??
               c.primary.withValues(alpha: isDark ? 0.16 : 0.1),
           fg: foregroundColor ?? c.primary,
           border: borderColor != null ? Border.all(color: borderColor!) : null,
@@ -242,7 +234,8 @@ class ShadBubble extends StatelessWidget {
         );
       case ShadBubbleVariant.destructive:
         return (
-          bg: backgroundColor ??
+          bg:
+              backgroundColor ??
               c.destructive.withValues(alpha: isDark ? 0.2 : 0.1),
           fg: foregroundColor ?? c.destructive,
           border: Border.all(
@@ -259,16 +252,19 @@ class ShadBubble extends StatelessWidget {
     final groupPos = _ShadBubbleGroupPositionScope.maybeOf(context);
     final resolvedRadius = _computeGroupedRadius(groupPos);
     final colors = _resolveColors(theme);
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (variant == ShadBubbleVariant.ghost
             ? EdgeInsets.zero
             : const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0));
 
     Widget? resolvedContent = content ?? child;
-    ShadBubbleReactions? resolvedReactions =
-        reactions is ShadBubbleReactions ? reactions as ShadBubbleReactions : null;
-    Widget? customReactions =
-        reactions is ShadBubbleReactions ? null : reactions;
+    ShadBubbleReactions? resolvedReactions = reactions is ShadBubbleReactions
+        ? reactions as ShadBubbleReactions
+        : null;
+    Widget? customReactions = reactions is ShadBubbleReactions
+        ? null
+        : reactions;
     final bodyParts = <Widget>[];
 
     if (children != null) {
@@ -292,10 +288,7 @@ class ShadBubble extends StatelessWidget {
       mainContent = Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ?resolvedContent,
-          ...bodyParts,
-        ],
+        children: [?resolvedContent, ...bodyParts],
       );
     }
 
@@ -326,8 +319,7 @@ class ShadBubble extends StatelessWidget {
           ),
           PositionedDirectional(
             top: reactionSide == ShadBubbleReactionsSide.top ? 0.0 : null,
-            bottom:
-                reactionSide == ShadBubbleReactionsSide.bottom ? 0.0 : null,
+            bottom: reactionSide == ShadBubbleReactionsSide.bottom ? 0.0 : null,
             start: reactionAlign == ShadBubbleReactionsAlign.start ? 8.0 : null,
             end: reactionAlign == ShadBubbleReactionsAlign.end ? 8.0 : null,
             child: reactionsWidget,
@@ -369,7 +361,8 @@ class ShadBubble extends StatelessWidget {
         final Widget constrained = resolvedMaxW != null
             ? ConstrainedBox(
                 constraints: BoxConstraints(
-                  minWidth: variant == ShadBubbleVariant.ghost &&
+                  minWidth:
+                      variant == ShadBubbleVariant.ghost &&
                           constraints.hasBoundedWidth &&
                           maxWidth == null
                       ? constraints.maxWidth
@@ -383,10 +376,7 @@ class ShadBubble extends StatelessWidget {
         if (constraints.hasBoundedWidth) {
           return SizedBox(
             width: constraints.maxWidth,
-            child: Align(
-              alignment: alignment,
-              child: constrained,
-            ),
+            child: Align(alignment: alignment, child: constrained),
           );
         }
         return Align(
@@ -397,17 +387,10 @@ class ShadBubble extends StatelessWidget {
       },
     );
 
-    result = Semantics(
-      container: true,
-      label: semanticLabel,
-      child: result,
-    );
+    result = Semantics(container: true, label: semanticLabel, child: result);
 
     if (textDirection != null) {
-      result = Directionality(
-        textDirection: textDirection!,
-        child: result,
-      );
+      result = Directionality(textDirection: textDirection!, child: result);
     }
 
     return result;
@@ -440,9 +423,9 @@ class ShadBubbleContent extends StatelessWidget {
     this.style,
     this.semanticLabel,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -470,24 +453,24 @@ class ShadBubbleContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final scope = _ShadBubbleScope.maybeOf(context);
-    final effectiveBg = backgroundColor ??
-        scope?.backgroundColor ??
-        theme.colors.primary;
-    final effectiveFg = foregroundColor ??
+    final effectiveBg =
+        backgroundColor ?? scope?.backgroundColor ?? theme.colors.primary;
+    final effectiveFg =
+        foregroundColor ??
         scope?.foregroundColor ??
         theme.colors.primaryForeground;
     final effectiveRadius =
-        borderRadius ?? scope?.borderRadius ?? const BorderRadius.all(Radius.circular(18.0));
+        borderRadius ??
+        scope?.borderRadius ??
+        const BorderRadius.all(Radius.circular(18.0));
     final effectiveBorder = border ?? scope?.border;
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         scope?.padding ??
         const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0);
 
     final textStyle = theme.typography
-        .resolve(
-          theme.typography.body,
-          color: effectiveFg,
-        )
+        .resolve(theme.typography.body, color: effectiveFg)
         .merge(style);
 
     final innerContent = DefaultTextStyle.merge(
@@ -506,10 +489,7 @@ class ShadBubbleContent extends StatelessWidget {
           borderRadius: effectiveRadius,
           border: effectiveBorder,
         ),
-        child: Padding(
-          padding: effectivePadding,
-          child: innerContent,
-        ),
+        child: Padding(padding: effectivePadding, child: innerContent),
       );
     }
 
@@ -534,8 +514,7 @@ class ShadBubbleContent extends StatelessWidget {
             : effectiveBg;
 
         Widget box = AnimatedContainer(
-          duration:
-              disableAnimations ? Duration.zero : theme.animationDuration,
+          duration: disableAnimations ? Duration.zero : theme.animationDuration,
           padding: effectivePadding,
           decoration: BoxDecoration(
             color: hoverTint,
@@ -645,9 +624,9 @@ class ShadBubbleReactions extends StatelessWidget {
     this.isImageSemantics = false,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   /// Bubble edge to anchor the reactions (`top` or `bottom`).
   final ShadBubbleReactionsSide side;
@@ -675,7 +654,8 @@ class ShadBubbleReactions extends StatelessWidget {
     final colors = theme.colors;
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusFull;
 
-    final Widget inner = child ??
+    final Widget inner =
+        child ??
         Row(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -717,11 +697,7 @@ class ShadBubbleReactions extends StatelessWidget {
     }
 
     if (semanticLabel != null) {
-      return Semantics(
-        container: true,
-        label: semanticLabel,
-        child: pill,
-      );
+      return Semantics(container: true, label: semanticLabel, child: pill);
     }
 
     return pill;

@@ -7,8 +7,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadSeparator', () {
-    testWidgets('renders horizontal separator filling bounded width',
-        (tester) async {
+    testWidgets('renders horizontal separator filling bounded width', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -16,11 +17,7 @@ void main() {
             width: 240,
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('Header'),
-                ShadSeparator(),
-                Text('Body'),
-              ],
+              children: [Text('Header'), ShadSeparator(), Text('Body')],
             ),
           ),
         ),
@@ -31,8 +28,9 @@ void main() {
       expect(size.height, closeTo(1.0, 0.01));
     });
 
-    testWidgets('renders vertical separator inside fixed-height Row',
-        (tester) async {
+    testWidgets('renders vertical separator inside fixed-height Row', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -61,62 +59,64 @@ void main() {
     });
 
     testWidgets(
-        'works safely inside IntrinsicHeight, IntrinsicWidth, and unbounded axes',
-        (tester) async {
-      await pumpShadApp(
-        tester,
-        const Column(
-          children: [
-            IntrinsicHeight(
-              child: Row(
+      'works safely inside IntrinsicHeight, IntrinsicWidth, and unbounded axes',
+      (tester) async {
+        await pumpShadApp(
+          tester,
+          const Column(
+            children: [
+              IntrinsicHeight(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(width: 60, height: 36, child: Text('Settings')),
+                    ShadSeparator.vertical(),
+                    SizedBox(width: 60, height: 36, child: Text('Account')),
+                  ],
+                ),
+              ),
+              IntrinsicWidth(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(width: 150, height: 20),
+                    ShadSeparator.horizontal(),
+                  ],
+                ),
+              ),
+              // Unbounded vertical height inside Column -> Row
+              Row(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SizedBox(width: 60, height: 36, child: Text('Settings')),
-                  ShadSeparator.vertical(),
-                  SizedBox(width: 60, height: 36, child: Text('Account')),
+                  Text('A'),
+                  ShadSeparator.vertical(key: ValueKey('unbounded-v')),
+                  Text('B'),
                 ],
               ),
-            ),
-            IntrinsicWidth(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(width: 150, height: 20),
-                  ShadSeparator.horizontal(),
-                ],
-              ),
-            ),
-            // Unbounded vertical height inside Column -> Row
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('A'),
-                ShadSeparator.vertical(key: ValueKey('unbounded-v')),
-                Text('B'),
-              ],
-            ),
-          ],
-        ),
-      );
+            ],
+          ),
+        );
 
-      expect(
-        tester.getSize(find.byType(ShadSeparator).at(0)),
-        const Size(1.0, 36.0),
-      );
-      expect(
-        tester.getSize(find.byType(ShadSeparator).at(1)),
-        const Size(150.0, 1.0),
-      );
-      expect(
-        tester.getSize(find.byKey(const ValueKey('unbounded-v'))),
-        const Size(1.0, 16.0),
-      );
-    });
+        expect(
+          tester.getSize(find.byType(ShadSeparator).at(0)),
+          const Size(1.0, 36.0),
+        );
+        expect(
+          tester.getSize(find.byType(ShadSeparator).at(1)),
+          const Size(150.0, 1.0),
+        );
+        expect(
+          tester.getSize(find.byKey(const ValueKey('unbounded-v'))),
+          const Size(1.0, 16.0),
+        );
+      },
+    );
 
-    testWidgets('supports thickness, length, color, margin, and dark theme',
-        (tester) async {
+    testWidgets('supports thickness, length, color, margin, and dark theme', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -143,10 +143,7 @@ void main() {
         tester,
         const Column(
           children: [
-            ShadSeparator(
-              key: ValueKey('decorative'),
-              decorative: true,
-            ),
+            ShadSeparator(key: ValueKey('decorative'), decorative: true),
             ShadSeparator(
               key: ValueKey('semantic'),
               decorative: false,
@@ -164,8 +161,9 @@ void main() {
         findsOneWidget,
       );
 
-      final semantics =
-          tester.getSemantics(find.byKey(const ValueKey('semantic')));
+      final semantics = tester.getSemantics(
+        find.byKey(const ValueKey('semantic')),
+      );
       expect(semantics.label, 'Section divider');
 
       handle.dispose();

@@ -6,10 +6,7 @@ import 'button.dart';
 
 /// Size presets for [ShadAlertDialogContent], matching shadcn/ui `AlertDialog`
 /// (`default` and `sm`).
-enum ShadAlertDialogSize {
-  defaultSize,
-  sm,
-}
+enum ShadAlertDialogSize { defaultSize, sm }
 
 /// Controller interface exposed via [ShadAlertDialog.of] /
 /// [ShadAlertDialog.maybeOf] for programmatically opening or closing an alert
@@ -44,10 +41,7 @@ class ShadAlertDialogScope extends InheritedWidget {
 }
 
 class _ShadAlertDialogSizeScope extends InheritedWidget {
-  const _ShadAlertDialogSizeScope({
-    required this.size,
-    required super.child,
-  });
+  const _ShadAlertDialogSizeScope({required this.size, required super.child});
 
   final ShadAlertDialogSize size;
 
@@ -354,8 +348,10 @@ class _ShadAlertDialogState extends State<ShadAlertDialog>
                               child: FadeTransition(
                                 opacity: curved,
                                 child: ScaleTransition(
-                                  scale: Tween<double>(begin: 0.95, end: 1.0)
-                                      .animate(curved),
+                                  scale: Tween<double>(
+                                    begin: 0.95,
+                                    end: 1.0,
+                                  ).animate(curved),
                                   child: contentWidget,
                                 ),
                               ),
@@ -385,9 +381,9 @@ class ShadAlertDialogTrigger extends StatelessWidget {
     this.enabled = true,
     this.onTap,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback open)? builder;
@@ -407,11 +403,7 @@ class ShadAlertDialogTrigger extends StatelessWidget {
       return builder!(context, handleOpen);
     }
 
-    return _wrapTriggerChild(
-      child!,
-      enabled: enabled,
-      onActivate: handleOpen,
-    );
+    return _wrapTriggerChild(child!, enabled: enabled, onActivate: handleOpen);
   }
 }
 
@@ -484,16 +476,10 @@ class ShadAlertDialogContent extends StatelessWidget {
     final isSm = size == ShadAlertDialogSize.sm;
 
     final effectiveMaxWidth = maxWidth ?? (isSm ? 320.0 : 512.0);
-    final effectivePadding =
-        padding ?? EdgeInsets.all(isSm ? 16.0 : 24.0);
+    final effectivePadding = padding ?? EdgeInsets.all(isSm ? 16.0 : 24.0);
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusXl;
 
-    final items = <Widget>[
-      ?header,
-      ?child,
-      ...?children,
-      ?footer,
-    ];
+    final items = <Widget>[?header, ?child, ...?children, ?footer];
 
     final spaced = <Widget>[];
     for (var i = 0; i < items.length; i++) {
@@ -589,7 +575,8 @@ class ShadAlertDialogHeader extends StatelessWidget {
       }
     }
 
-    final effectiveAlignment = crossAxisAlignment ??
+    final effectiveAlignment =
+        crossAxisAlignment ??
         (isSm ? CrossAxisAlignment.center : CrossAxisAlignment.start);
 
     final spacedText = <Widget>[];
@@ -661,11 +648,13 @@ class ShadAlertDialogMedia extends StatelessWidget {
     final colors = theme.colors;
     final isDark = theme.brightness == Brightness.dark;
 
-    final effectiveBg = backgroundColor ??
+    final effectiveBg =
+        backgroundColor ??
         (destructive
             ? colors.destructive.withValues(alpha: isDark ? 0.2 : 0.1)
             : colors.muted);
-    final effectiveFg = foregroundColor ??
+    final effectiveFg =
+        foregroundColor ??
         (destructive ? colors.destructive : colors.foreground);
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusLg;
 
@@ -678,10 +667,7 @@ class ShadAlertDialogMedia extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: IconTheme(
-        data: IconThemeData(
-          size: iconSize,
-          color: effectiveFg,
-        ),
+        data: IconThemeData(size: iconSize, color: effectiveFg),
         child: DefaultTextStyle.merge(
           style: TextStyle(color: effectiveFg),
           child: child,
@@ -755,10 +741,7 @@ class ShadAlertDialogDescription extends StatelessWidget {
     final isSm = dialogSize == ShadAlertDialogSize.sm;
 
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return DefaultTextStyle.merge(
@@ -796,7 +779,8 @@ class ShadAlertDialogFooter extends StatelessWidget {
 
     return Row(
       mainAxisAlignment:
-          mainAxisAlignment ?? (isSm ? MainAxisAlignment.center : MainAxisAlignment.end),
+          mainAxisAlignment ??
+          (isSm ? MainAxisAlignment.center : MainAxisAlignment.end),
       crossAxisAlignment: CrossAxisAlignment.center,
       children: spaced,
     );

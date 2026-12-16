@@ -11,12 +11,10 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadButton', () {
-    testWidgets('renders all 6 variants in light and dark themes',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
+    testWidgets('renders all 6 variants in light and dark themes', (
+      tester,
+    ) async {
+      for (final theme in const [ShadThemeData.light(), ShadThemeData.dark()]) {
         await pumpShadApp(
           tester,
           Wrap(
@@ -44,8 +42,9 @@ void main() {
       }
     });
 
-    testWidgets('renders all 8 sizes with exact shadcn dimensions',
-        (tester) async {
+    testWidgets('renders all 8 sizes with exact shadcn dimensions', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         SingleChildScrollView(
@@ -136,48 +135,50 @@ void main() {
     });
 
     testWidgets(
-        'fires onPressed on tap, longPress, and Enter/Space keyboard activation',
-        (tester) async {
-      var presses = 0;
-      var longPresses = 0;
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+      'fires onPressed on tap, longPress, and Enter/Space keyboard activation',
+      (tester) async {
+        var presses = 0;
+        var longPresses = 0;
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadButton(
-            focusNode: focusNode,
-            onPressed: () => presses++,
-            onLongPress: () => longPresses++,
-            child: const Text('Submit'),
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadButton(
+              focusNode: focusNode,
+              onPressed: () => presses++,
+              onLongPress: () => longPresses++,
+              child: const Text('Submit'),
+            ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Submit'));
-      await tester.pump();
-      expect(presses, 1);
+        await tester.tap(find.text('Submit'));
+        await tester.pump();
+        expect(presses, 1);
 
-      await tester.longPress(find.text('Submit'));
-      await tester.pump();
-      expect(longPresses, 1);
+        await tester.longPress(find.text('Submit'));
+        await tester.pump();
+        expect(longPresses, 1);
 
-      focusNode.requestFocus();
-      await tester.pump();
-      expect(focusNode.hasFocus, isTrue);
+        focusNode.requestFocus();
+        await tester.pump();
+        expect(focusNode.hasFocus, isTrue);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pump();
-      expect(presses, 2);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        expect(presses, 2);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      await tester.pump();
-      expect(presses, 3);
-    });
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pump();
+        expect(presses, 3);
+      },
+    );
 
-    testWidgets('respects disabled flag, null onPressed, and loading state',
-        (tester) async {
+    testWidgets('respects disabled flag, null onPressed, and loading state', (
+      tester,
+    ) async {
       var taps = 0;
 
       await pumpShadApp(
@@ -238,8 +239,9 @@ void main() {
       );
     });
 
-    testWidgets('renders leading and trailing widgets and mirrors in RTL',
-        (tester) async {
+    testWidgets('renders leading and trailing widgets and mirrors in RTL', (
+      tester,
+    ) async {
       Future<void> pumpWithIcons(TextDirection dir) async {
         await pumpShadApp(
           tester,
@@ -278,133 +280,138 @@ void main() {
     });
 
     testWidgets(
-        'supports rounded, borderRadius, fullWidth, hover/focus ring, and ShadButtonGroupScope',
-        (tester) async {
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+      'supports rounded, borderRadius, fullWidth, hover/focus ring, and ShadButtonGroupScope',
+      (tester) async {
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: SizedBox(
-            width: 300,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-              ShadButton(
-                key: const ValueKey('rounded'),
-                rounded: true,
-                fullWidth: true,
-                focusNode: focusNode,
-                onPressed: () {},
-                child: const Text('Get Started'),
+        await pumpShadApp(
+          tester,
+          Center(
+            child: SizedBox(
+              width: 300,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ShadButton(
+                    key: const ValueKey('rounded'),
+                    rounded: true,
+                    fullWidth: true,
+                    focusNode: focusNode,
+                    onPressed: () {},
+                    child: const Text('Get Started'),
+                  ),
+                  ShadButtonGroupScope(
+                    borderRadius: BorderRadius.zero,
+                    border: const Border(
+                      top: BorderSide(color: Color(0xFFE5E5E5)),
+                      bottom: BorderSide(color: Color(0xFFE5E5E5)),
+                      right: BorderSide(color: Color(0xFFE5E5E5)),
+                    ),
+                    orientation: Axis.horizontal,
+                    child: ShadButton(
+                      key: const ValueKey('grouped'),
+                      variant: ShadButtonVariant.outline,
+                      onPressed: () {},
+                      child: const Text('Report'),
+                    ),
+                  ),
+                ],
               ),
-              ShadButtonGroupScope(
-                borderRadius: BorderRadius.zero,
-                border: const Border(
-                  top: BorderSide(color: Color(0xFFE5E5E5)),
-                  bottom: BorderSide(color: Color(0xFFE5E5E5)),
-                  right: BorderSide(color: Color(0xFFE5E5E5)),
-                ),
-                orientation: Axis.horizontal,
-                child: ShadButton(
-                  key: const ValueKey('grouped'),
-                  variant: ShadButtonVariant.outline,
-                  onPressed: () {},
-                  child: const Text('Report'),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-        ),
-      );
+        );
 
-      expect(
-        tester.getSize(find.byKey(const ValueKey('rounded'))).width,
-        closeTo(300.0, 0.01),
-      );
+        expect(
+          tester.getSize(find.byKey(const ValueKey('rounded'))).width,
+          closeTo(300.0, 0.01),
+        );
 
-      final roundedContainer = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('rounded')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      expect(
-        (roundedContainer.decoration! as BoxDecoration).borderRadius,
-        const ShadThemeData.light().radii.borderRadiusFull,
-      );
+        final roundedContainer = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('rounded')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        expect(
+          (roundedContainer.decoration! as BoxDecoration).borderRadius,
+          const ShadThemeData.light().radii.borderRadiusFull,
+        );
 
-      final groupedContainer = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('grouped')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      expect(
-        (groupedContainer.decoration! as BoxDecoration).borderRadius,
-        BorderRadius.zero,
-      );
+        final groupedContainer = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('grouped')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        expect(
+          (groupedContainer.decoration! as BoxDecoration).borderRadius,
+          BorderRadius.zero,
+        );
 
-      // Focus adds focus ring shadow
-      focusNode.requestFocus();
-      await tester.pumpAndSettle();
-      final focusedContainer = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byKey(const ValueKey('rounded')),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final shadows =
-          (focusedContainer.decoration! as BoxDecoration).boxShadow ?? [];
-      expect(shadows.any((s) => s.spreadRadius == 3.0), isTrue);
+        // Focus adds focus ring shadow
+        focusNode.requestFocus();
+        await tester.pumpAndSettle();
+        final focusedContainer = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byKey(const ValueKey('rounded')),
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        final shadows =
+            (focusedContainer.decoration! as BoxDecoration).boxShadow ?? [];
+        expect(shadows.any((s) => s.spreadRadius == 3.0), isTrue);
 
-      // Hover state test
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(find.byKey(const ValueKey('rounded'))));
-      await tester.pumpAndSettle();
-    });
+        // Hover state test
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
+        await mouse.moveTo(
+          tester.getCenter(find.byKey(const ValueKey('rounded'))),
+        );
+        await tester.pumpAndSettle();
+      },
+    );
 
-    test('shadButtonStyle & shadButtonDecoration match all variants and states',
-        () {
-      const light = ShadThemeData.light();
-      const dark = ShadThemeData.dark();
+    test(
+      'shadButtonStyle & shadButtonDecoration match all variants and states',
+      () {
+        const light = ShadThemeData.light();
+        const dark = ShadThemeData.dark();
 
-      for (final theme in const [light, dark]) {
-        for (final variant in ShadButtonVariant.values) {
-          for (final size in ShadButtonSize.values) {
-            final style = shadButtonStyle(
-              theme,
-              variant: variant,
-              size: size,
-              hovered: true,
-              focused: true,
-            );
-            final deco = shadButtonDecoration(
-              theme,
-              variant: variant,
-              size: size,
-              hovered: true,
-              focused: true,
-            );
-            expect(deco, style.decoration);
-            expect(style.height, greaterThan(0));
-            if (size.isIcon) {
-              expect(style.width, style.height);
+        for (final theme in const [light, dark]) {
+          for (final variant in ShadButtonVariant.values) {
+            for (final size in ShadButtonSize.values) {
+              final style = shadButtonStyle(
+                theme,
+                variant: variant,
+                size: size,
+                hovered: true,
+                focused: true,
+              );
+              final deco = shadButtonDecoration(
+                theme,
+                variant: variant,
+                size: size,
+                hovered: true,
+                focused: true,
+              );
+              expect(deco, style.decoration);
+              expect(style.height, greaterThan(0));
+              if (size.isIcon) {
+                expect(style.width, style.height);
+              }
             }
           }
         }
-      }
 
-      final linkHover = shadButtonStyle(
-        light,
-        variant: ShadButtonVariant.link,
-        hovered: true,
-      );
-      expect(linkHover.textStyle.decoration, TextDecoration.underline);
-    });
+        final linkHover = shadButtonStyle(
+          light,
+          variant: ShadButtonVariant.link,
+          hovered: true,
+        );
+        expect(linkHover.textStyle.decoration, TextDecoration.underline);
+      },
+    );
   });
 }

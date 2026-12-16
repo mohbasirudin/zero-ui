@@ -10,8 +10,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadRadioGroup', () {
-    testWidgets('supports uncontrolled selection and fires onChanged',
-        (tester) async {
+    testWidgets('supports uncontrolled selection and fires onChanged', (
+      tester,
+    ) async {
       final selected = <String>[];
 
       await pumpShadApp(
@@ -42,8 +43,9 @@ void main() {
         ),
       );
 
-      final comfortableSemantics =
-          tester.getSemantics(find.byKey(const ValueKey('comfortable')));
+      final comfortableSemantics = tester.getSemantics(
+        find.byKey(const ValueKey('comfortable')),
+      );
       expect(
         comfortableSemantics.flagsCollection.isInMutuallyExclusiveGroup,
         isTrue,
@@ -63,108 +65,117 @@ void main() {
       await tester.pumpAndSettle();
       expect(selected, ['compact']);
 
-      final compactSemantics =
-          tester.getSemantics(find.byKey(const ValueKey('compact')));
+      final compactSemantics = tester.getSemantics(
+        find.byKey(const ValueKey('compact')),
+      );
       expect(compactSemantics.flagsCollection.isChecked, CheckedState.isTrue);
     });
 
-    testWidgets('supports controlled selection, horizontal orientation, and custom child',
-        (tester) async {
-      var plan = 'monthly';
+    testWidgets(
+      'supports controlled selection, horizontal orientation, and custom child',
+      (tester) async {
+        var plan = 'monthly';
 
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            return Center(
-              child: ShadRadioGroup<String>(
-                value: plan,
-                orientation: Axis.horizontal,
-                gap: 20,
-                onChanged: (v) => setState(() => plan = v),
-                children: const [
-                  ShadRadioGroupItem<String>(
-                    key: ValueKey('monthly'),
-                    value: 'monthly',
-                    label: 'Monthly',
-                  ),
-                  ShadRadioGroupItem<String>(
-                    key: ValueKey('yearly'),
-                    value: 'yearly',
-                    child: Text('Yearly'),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
-      );
-
-      // Horizontal layout places items side-by-side.
-      expect(
-        tester.getCenter(find.byKey(const ValueKey('monthly'))).dy,
-        closeTo(tester.getCenter(find.byKey(const ValueKey('yearly'))).dy, 0.5),
-      );
-
-      await tester.tap(find.text('Yearly'));
-      await tester.pumpAndSettle();
-      expect(plan, 'yearly');
-    });
-
-    testWidgets('navigates and selects via arrow keys, wrapping and skipping disabled items',
-        (tester) async {
-      final focusA = FocusNode();
-      final focusC = FocusNode();
-      addTearDown(focusA.dispose);
-      addTearDown(focusC.dispose);
-      final changes = <String>[];
-
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadRadioGroup<String>(
-            defaultValue: 'a',
-            onChanged: changes.add,
-            children: [
-              ShadRadioGroupItem<String>(
-                value: 'a',
-                label: 'A',
-                focusNode: focusA,
-              ),
-              const ShadRadioGroupItem<String>(
-                value: 'b',
-                label: 'B',
-                disabled: true,
-              ),
-              ShadRadioGroupItem<String>(
-                value: 'c',
-                label: 'C',
-                focusNode: focusC,
-              ),
-            ],
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              return Center(
+                child: ShadRadioGroup<String>(
+                  value: plan,
+                  orientation: Axis.horizontal,
+                  gap: 20,
+                  onChanged: (v) => setState(() => plan = v),
+                  children: const [
+                    ShadRadioGroupItem<String>(
+                      key: ValueKey('monthly'),
+                      value: 'monthly',
+                      label: 'Monthly',
+                    ),
+                    ShadRadioGroupItem<String>(
+                      key: ValueKey('yearly'),
+                      value: 'yearly',
+                      child: Text('Yearly'),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
-        ),
-      );
+        );
 
-      focusA.requestFocus();
-      await tester.pump();
-      expect(focusA.hasFocus, isTrue);
+        // Horizontal layout places items side-by-side.
+        expect(
+          tester.getCenter(find.byKey(const ValueKey('monthly'))).dy,
+          closeTo(
+            tester.getCenter(find.byKey(const ValueKey('yearly'))).dy,
+            0.5,
+          ),
+        );
 
-      // ArrowDown skips disabled 'b' and selects 'c'.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pumpAndSettle();
-      expect(changes, ['c']);
-      expect(focusC.hasFocus, isTrue);
+        await tester.tap(find.text('Yearly'));
+        await tester.pumpAndSettle();
+        expect(plan, 'yearly');
+      },
+    );
 
-      // ArrowDown wraps back to 'a'.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pumpAndSettle();
-      expect(changes, ['c', 'a']);
-      expect(focusA.hasFocus, isTrue);
-    });
+    testWidgets(
+      'navigates and selects via arrow keys, wrapping and skipping disabled items',
+      (tester) async {
+        final focusA = FocusNode();
+        final focusC = FocusNode();
+        addTearDown(focusA.dispose);
+        addTearDown(focusC.dispose);
+        final changes = <String>[];
 
-    testWidgets('respects group/item disabled, invalid, dark theme, and RTL',
-        (tester) async {
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadRadioGroup<String>(
+              defaultValue: 'a',
+              onChanged: changes.add,
+              children: [
+                ShadRadioGroupItem<String>(
+                  value: 'a',
+                  label: 'A',
+                  focusNode: focusA,
+                ),
+                const ShadRadioGroupItem<String>(
+                  value: 'b',
+                  label: 'B',
+                  disabled: true,
+                ),
+                ShadRadioGroupItem<String>(
+                  value: 'c',
+                  label: 'C',
+                  focusNode: focusC,
+                ),
+              ],
+            ),
+          ),
+        );
+
+        focusA.requestFocus();
+        await tester.pump();
+        expect(focusA.hasFocus, isTrue);
+
+        // ArrowDown skips disabled 'b' and selects 'c'.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+        expect(changes, ['c']);
+        expect(focusC.hasFocus, isTrue);
+
+        // ArrowDown wraps back to 'a'.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+        expect(changes, ['c', 'a']);
+        expect(focusA.hasFocus, isTrue);
+      },
+    );
+
+    testWidgets('respects group/item disabled, invalid, dark theme, and RTL', (
+      tester,
+    ) async {
       const dark = ShadThemeData.dark();
       var disabledChanges = 0;
 

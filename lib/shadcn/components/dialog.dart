@@ -340,8 +340,10 @@ class _ShadDialogState extends State<ShadDialog>
                       child: FadeTransition(
                         opacity: curved,
                         child: ScaleTransition(
-                          scale: Tween<double>(begin: 0.95, end: 1.0)
-                              .animate(curved),
+                          scale: Tween<double>(
+                            begin: 0.95,
+                            end: 1.0,
+                          ).animate(curved),
                           child: contentWidget,
                         ),
                       ),
@@ -375,10 +377,7 @@ class _ShadDialogState extends State<ShadDialog>
             open: _handleOpen,
             close: _handleClose,
             child: Positioned.fill(
-              child: IgnorePointer(
-                ignoring: !_isOpen,
-                child: modalLayer,
-              ),
+              child: IgnorePointer(ignoring: !_isOpen, child: modalLayer),
             ),
           );
         },
@@ -397,9 +396,9 @@ class ShadDialogTrigger extends StatelessWidget {
     this.enabled = true,
     this.onTap,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback open)? builder;
@@ -518,12 +517,7 @@ class ShadDialogContent extends StatelessWidget {
 
     Widget buildBody() {
       if (!scrollable) {
-        final items = <Widget>[
-          ?header,
-          ?child,
-          ...?children,
-          ?footer,
-        ];
+        final items = <Widget>[?header, ?child, ...?children, ?footer];
         final spaced = <Widget>[];
         for (var i = 0; i < items.length; i++) {
           if (i > 0) spaced.add(SizedBox(height: gap));
@@ -539,9 +533,7 @@ class ShadDialogContent extends StatelessWidget {
       // Sticky header & footer with scrollable middle section.
       Widget? resolvedHeader = header;
       Widget? resolvedFooter = footer;
-      final bodyItems = <Widget>[
-        ?child,
-      ];
+      final bodyItems = <Widget>[?child];
 
       if (children != null) {
         for (final item in children!) {
@@ -591,10 +583,7 @@ class ShadDialogContent extends StatelessWidget {
       );
     }
 
-    Widget surface = Padding(
-      padding: padding,
-      child: buildBody(),
-    );
+    Widget surface = Padding(padding: padding, child: buildBody());
 
     if (showCloseButton) {
       surface = Stack(
@@ -634,10 +623,7 @@ class ShadDialogContent extends StatelessWidget {
           decoration: BoxDecoration(
             color: backgroundColor ?? colors.background,
             borderRadius: effectiveRadius,
-            border: Border.all(
-              color: borderColor ?? colors.border,
-              width: 1.0,
-            ),
+            border: Border.all(color: borderColor ?? colors.border, width: 1.0),
             boxShadow: shadows ?? theme.shadows.lg,
           ),
           child: ClipRRect(
@@ -675,11 +661,7 @@ class ShadDialogHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[
-      ?title,
-      ?description,
-      ...?children,
-    ];
+    final items = <Widget>[?title, ?description, ...?children];
     final spaced = <Widget>[];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) spaced.add(SizedBox(height: gap));
@@ -753,10 +735,7 @@ class ShadDialogDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return DefaultTextStyle.merge(
@@ -831,9 +810,9 @@ class ShadDialogClose extends StatelessWidget {
     this.result,
     this.enabled = true,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback close)? builder;

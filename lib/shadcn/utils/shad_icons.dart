@@ -236,7 +236,11 @@ class _ShadIconPainter extends CustomPainter {
         );
       case ShadIconData.search:
         canvas.drawCircle(const Offset(11, 11), 8, paint);
-        canvas.drawLine(const Offset(21, 21), const Offset(16.65, 16.65), paint);
+        canvas.drawLine(
+          const Offset(21, 21),
+          const Offset(16.65, 16.65),
+          paint,
+        );
       case ShadIconData.copy:
         canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -492,10 +496,7 @@ class _ShadIconPainter extends CustomPainter {
           p()
             ..moveTo(3, 12)
             ..lineTo(18, 12)
-            ..arcToPoint(
-              const Offset(18, 18),
-              radius: const Radius.circular(3),
-            )
+            ..arcToPoint(const Offset(18, 18), radius: const Radius.circular(3))
             ..lineTo(13, 18),
           paint,
         );

@@ -6,10 +6,7 @@ import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
 
 /// Selection mode for [ShadAccordion].
-enum ShadAccordionType {
-  single,
-  multiple,
-}
+enum ShadAccordionType { single, multiple }
 
 /// A vertically stacked set of interactive headings that each reveal a section
 /// of content, matching the shadcn/ui `Accordion` component.
@@ -310,8 +307,8 @@ class _ShadAccordionItemScope extends InheritedWidget {
   final VoidCallback toggle;
 
   static _ShadAccordionItemScope of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<_ShadAccordionItemScope>();
+    final scope = context
+        .dependOnInheritedWidgetOfExactType<_ShadAccordionItemScope>();
     if (scope == null) {
       throw FlutterError(
         'ShadAccordionTrigger and ShadAccordionContent must be descendants of ShadAccordionItem.',
@@ -338,14 +335,14 @@ class ShadAccordionItem extends StatelessWidget {
     this.children,
     this.padding,
     this.showBorder,
-  })  : assert(
-          child != null || children != null,
-          'Provide either child or children.',
-        ),
-        assert(
-          child == null || children == null,
-          'Cannot provide both child and children.',
-        );
+  }) : assert(
+         child != null || children != null,
+         'Provide either child or children.',
+       ),
+       assert(
+         child == null || children == null,
+         'Cannot provide both child and children.',
+       );
 
   /// Unique string value identifying this item inside [ShadAccordion].
   final String value;
@@ -378,12 +375,14 @@ class ShadAccordionItem extends StatelessWidget {
     final isBordered = accordion?.bordered ?? false;
     final shouldShowBorder = showBorder ?? !(slot?.isLast ?? false);
 
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (isBordered
             ? const EdgeInsets.symmetric(horizontal: 16.0)
             : EdgeInsets.zero);
 
-    final Widget body = child ??
+    final Widget body =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -404,10 +403,7 @@ class ShadAccordionItem extends StatelessWidget {
         decoration: shouldShowBorder
             ? BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(
-                    color: theme.colors.border,
-                    width: 1.0,
-                  ),
+                  bottom: BorderSide(color: theme.colors.border, width: 1.0),
                 ),
               )
             : null,
@@ -555,7 +551,8 @@ class _ShadAccordionTriggerState extends State<ShadAccordionTrigger> {
     final effectivePadding =
         widget.padding ?? const EdgeInsets.symmetric(vertical: 16.0);
 
-    final Widget indicator = widget.icon ??
+    final Widget indicator =
+        widget.icon ??
         ShadIcon(
           ShadIconData.chevronDown,
           size: 16.0,
@@ -588,10 +585,7 @@ class _ShadAccordionTriggerState extends State<ShadAccordionTrigger> {
           semanticButton: true,
           builder: (context, state) {
             final labelStyle = theme.typography
-                .resolve(
-                  theme.typography.label,
-                  color: c.foreground,
-                )
+                .resolve(theme.typography.label, color: c.foreground)
                 .copyWith(
                   decoration: (!state.disabled && state.hovered)
                       ? TextDecoration.underline
@@ -604,10 +598,7 @@ class _ShadAccordionTriggerState extends State<ShadAccordionTrigger> {
               padding: effectivePadding,
               decoration: BoxDecoration(
                 borderRadius: theme.radii.borderRadiusSm,
-                boxShadow: shadFocusRingShadows(
-                  theme,
-                  focused: state.focused,
-                ),
+                boxShadow: shadFocusRingShadows(theme, focused: state.focused),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -681,10 +672,7 @@ class _ShadAccordionContentState extends State<ShadAccordionContent>
       vsync: this,
       duration: widget.duration ?? const Duration(milliseconds: 200),
     );
-    _heightFactor = CurvedAnimation(
-      parent: _controller,
-      curve: widget.curve,
-    );
+    _heightFactor = CurvedAnimation(parent: _controller, curve: widget.curve);
     _controller.addStatusListener(_handleStatusChange);
   }
 
@@ -722,10 +710,7 @@ class _ShadAccordionContentState extends State<ShadAccordionContent>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.curve != widget.curve) {
       _heightFactor.dispose();
-      _heightFactor = CurvedAnimation(
-        parent: _controller,
-        curve: widget.curve,
-      );
+      _heightFactor = CurvedAnimation(parent: _controller, curve: widget.curve);
     }
     if (oldWidget.duration != widget.duration && widget.duration != null) {
       _controller.duration = widget.duration;
@@ -769,10 +754,7 @@ class _ShadAccordionContentState extends State<ShadAccordionContent>
 
     final Widget paddedChild = Padding(
       padding: effectivePadding,
-      child: DefaultTextStyle.merge(
-        style: bodyStyle,
-        child: widget.child,
-      ),
+      child: DefaultTextStyle.merge(style: bodyStyle, child: widget.child),
     );
 
     final Widget animated = AnimatedBuilder(
@@ -792,10 +774,7 @@ class _ShadAccordionContentState extends State<ShadAccordionContent>
     if (widget.maintainState) {
       return Offstage(
         offstage: closed,
-        child: TickerMode(
-          enabled: !closed,
-          child: animated,
-        ),
+        child: TickerMode(enabled: !closed, child: animated),
       );
     }
 

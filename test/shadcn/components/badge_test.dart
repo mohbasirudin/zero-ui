@@ -11,22 +11,17 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadBadge', () {
-    testWidgets('renders all 6 variants in light and dark themes',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
+    testWidgets('renders all 6 variants in light and dark themes', (
+      tester,
+    ) async {
+      for (final theme in const [ShadThemeData.light(), ShadThemeData.dark()]) {
         await pumpShadApp(
           tester,
           Wrap(
             spacing: 8,
             children: [
               for (final variant in ShadBadgeVariant.values)
-                ShadBadge(
-                  variant: variant,
-                  child: Text(variant.name),
-                ),
+                ShadBadge(variant: variant, child: Text(variant.name)),
             ],
           ),
           theme: theme,
@@ -42,8 +37,9 @@ void main() {
       }
     });
 
-    testWidgets('renders leading and trailing icons and mirrors them in RTL',
-        (tester) async {
+    testWidgets('renders leading and trailing icons and mirrors them in RTL', (
+      tester,
+    ) async {
       Future<void> pumpBadge(TextDirection dir) async {
         await pumpShadApp(
           tester,
@@ -77,64 +73,66 @@ void main() {
     });
 
     testWidgets(
-        'handles onTap, onLongPress, hover underline on link, and keyboard activation',
-        (tester) async {
-      var taps = 0;
-      var longPresses = 0;
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+      'handles onTap, onLongPress, hover underline on link, and keyboard activation',
+      (tester) async {
+        var taps = 0;
+        var longPresses = 0;
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadBadge(
-            variant: ShadBadgeVariant.link,
-            focusNode: focusNode,
-            onTap: () => taps++,
-            onLongPress: () => longPresses++,
-            semanticLabel: 'Open Link',
-            child: const Text('Open Link'),
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadBadge(
+              variant: ShadBadgeVariant.link,
+              focusNode: focusNode,
+              onTap: () => taps++,
+              onLongPress: () => longPresses++,
+              semanticLabel: 'Open Link',
+              child: const Text('Open Link'),
+            ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Open Link'));
-      await tester.pump();
-      expect(taps, 1);
+        await tester.tap(find.text('Open Link'));
+        await tester.pump();
+        expect(taps, 1);
 
-      await tester.longPress(find.text('Open Link'));
-      await tester.pump();
-      expect(longPresses, 1);
+        await tester.longPress(find.text('Open Link'));
+        await tester.pump();
+        expect(longPresses, 1);
 
-      // Focus + Enter activation
-      focusNode.requestFocus();
-      await tester.pump();
-      expect(focusNode.hasFocus, isTrue);
+        // Focus + Enter activation
+        focusNode.requestFocus();
+        await tester.pump();
+        expect(focusNode.hasFocus, isTrue);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pump();
-      expect(taps, 2);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pump();
+        expect(taps, 2);
 
-      // Hover over link badge triggers underline
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
-      await mouse.addPointer(location: Offset.zero);
-      addTearDown(mouse.removePointer);
-      await mouse.moveTo(tester.getCenter(find.byType(ShadBadge)));
-      await tester.pumpAndSettle();
+        // Hover over link badge triggers underline
+        final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        await mouse.addPointer(location: Offset.zero);
+        addTearDown(mouse.removePointer);
+        await mouse.moveTo(tester.getCenter(find.byType(ShadBadge)));
+        await tester.pumpAndSettle();
 
-      final defaultText = tester.widget<DefaultTextStyle>(
-        find
-            .descendant(
-              of: find.byType(ShadBadge),
-              matching: find.byType(DefaultTextStyle),
-            )
-            .last,
-      );
-      expect(defaultText.style.decoration, TextDecoration.underline);
-    });
+        final defaultText = tester.widget<DefaultTextStyle>(
+          find
+              .descendant(
+                of: find.byType(ShadBadge),
+                matching: find.byType(DefaultTextStyle),
+              )
+              .last,
+        );
+        expect(defaultText.style.decoration, TextDecoration.underline);
+      },
+    );
 
-    testWidgets('supports custom colors, borderRadius, and semanticLabel',
-        (tester) async {
+    testWidgets('supports custom colors, borderRadius, and semanticLabel', (
+      tester,
+    ) async {
       const customBg = Color(0xFFEFF6FF);
       const customFg = Color(0xFF1D4ED8);
       const customBorder = Color(0xFF93C5FD);

@@ -10,18 +10,10 @@ import 'kbd.dart';
 import 'progress.dart';
 
 /// Answer status for an individual [ShadQuestionnaireItem].
-enum ShadQuestionnaireItemStatus {
-  unanswered,
-  answered,
-  skipped,
-}
+enum ShadQuestionnaireItemStatus { unanswered, answered, skipped }
 
 /// Auto-assigned shortcut style for fixed choices in [ShadQuestionnaire].
-enum ShadQuestionnaireShortcutMode {
-  none,
-  numbers,
-  letters,
-}
+enum ShadQuestionnaireShortcutMode { none, numbers, letters }
 
 /// Validator callback returning an error message string when invalid, or `null`
 /// when valid.
@@ -178,15 +170,13 @@ class ShadQuestionnaireScope {
   bool get isLast => total == 0 || step >= total - 1;
   String? get activeItemId => _state._activeItem?.id;
   bool get activeIsSkippable => _state._activeItem?.isSkippable ?? false;
-  ShadQuestionnaireItemStatus get activeStatus =>
-      activeItemId == null
-          ? ShadQuestionnaireItemStatus.unanswered
-          : _state._statusFor(activeItemId!);
+  ShadQuestionnaireItemStatus get activeStatus => activeItemId == null
+      ? ShadQuestionnaireItemStatus.unanswered
+      : _state._statusFor(activeItemId!);
   bool get shortcutsEnabled => _state.widget.shortcuts;
-  ShadQuestionnaireShortcutMode get shortcutMode =>
-      _state.widget.shortcuts
-          ? _state.widget.shortcutMode
-          : ShadQuestionnaireShortcutMode.none;
+  ShadQuestionnaireShortcutMode get shortcutMode => _state.widget.shortcuts
+      ? _state.widget.shortcutMode
+      : ShadQuestionnaireShortcutMode.none;
 
   Map<String, dynamic> get answers =>
       Map<String, dynamic>.unmodifiable(_state._currentAnswers);
@@ -297,9 +287,9 @@ class ShadQuestionnaire extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
   }) : assert(
-          (children != null) != (child != null),
-          'Provide either children or child, but not both.',
-        );
+         (children != null) != (child != null),
+         'Provide either children or child, but not both.',
+       );
 
   /// Called when all enabled items pass validation upon submission.
   final ValueChanged<Map<String, dynamic>>? onSubmit;
@@ -417,8 +407,7 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
   FocusNode get _focusNode =>
       widget.focusNode ?? (_internalFocusNode ??= FocusNode());
 
-  Map<String, dynamic> get _currentAnswers =>
-      widget.value ?? _internalAnswers;
+  Map<String, dynamic> get _currentAnswers => widget.value ?? _internalAnswers;
 
   @override
   void initState() {
@@ -760,8 +749,7 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
       final val = _currentAnswers[itemId];
       if (val is String && val.isNotEmpty) {
         final meta = _metaFor(itemId);
-        final isFixed =
-            meta?.choices.any((c) => c.value == val) ?? false;
+        final isFixed = meta?.choices.any((c) => c.value == val) ?? false;
         if (!isFixed) return val;
       }
     }
@@ -803,10 +791,7 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
         fixedSet.add(choiceValue);
       }
       _multiChoices[itemId] = List<String>.from(fixedSet);
-      final combined = <String>[
-        ...fixedSet,
-        if (freeform.isNotEmpty) freeform,
-      ];
+      final combined = <String>[...fixedSet, if (freeform.isNotEmpty) freeform];
       _updateAnswerMap((draft) {
         if (combined.isEmpty) {
           draft.remove(itemId);
@@ -833,12 +818,13 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
     if (multiple) {
       final meta = _metaFor(itemId);
       final fixedValues = meta?.choices.map((c) => c.value).toSet() ?? const {};
-      final existingFixed = _multiChoices[itemId] ??
+      final existingFixed =
+          _multiChoices[itemId] ??
           (_currentAnswers[itemId] is List
               ? (_currentAnswers[itemId] as List)
-                  .map((e) => e.toString())
-                  .where(fixedValues.contains)
-                  .toList()
+                    .map((e) => e.toString())
+                    .where(fixedValues.contains)
+                    .toList()
               : <String>[]);
       _multiChoices[itemId] = List<String>.from(existingFixed);
       final combined = <String>[
@@ -984,8 +970,9 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
       _errors
         ..clear()
         ..addAll(nextErrors);
-      final invalidIdx =
-          _enabledItems.indexWhere((e) => e.id == firstInvalidId);
+      final invalidIdx = _enabledItems.indexWhere(
+        (e) => e.id == firstInvalidId,
+      );
       if (invalidIdx >= 0 && invalidIdx != _activeStepIndex) {
         _setActiveStepIndex(invalidIdx);
       } else {
@@ -1002,7 +989,8 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
     final enabledIds = _enabledItems.map((e) => e.id).toSet();
     final submitted = <String, dynamic>{};
     for (final entry in _currentAnswers.entries) {
-      if (enabledIds.contains(entry.key) && !_skippedItems.contains(entry.key)) {
+      if (enabledIds.contains(entry.key) &&
+          !_skippedItems.contains(entry.key)) {
         submitted[entry.key] = entry.value;
       }
     }
@@ -1042,7 +1030,8 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
     }
 
     final key = event.logicalKey;
-    final isControlOrMeta = HardwareKeyboard.instance.isControlPressed ||
+    final isControlOrMeta =
+        HardwareKeyboard.instance.isControlPressed ||
         HardwareKeyboard.instance.isMetaPressed;
     final inEditable = _isPrimaryFocusInEditableText();
 
@@ -1107,7 +1096,9 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
 
     // Choice shortcuts (1-9 or A-Z or explicit choice shortcut)
     final active = _activeItem;
-    if (active != null && !isControlOrMeta && !HardwareKeyboard.instance.isAltPressed) {
+    if (active != null &&
+        !isControlOrMeta &&
+        !HardwareKeyboard.instance.isAltPressed) {
       final keyLabel = _keyToShortcutChar(key, event.character);
       if (keyLabel != null) {
         final shortcuts = _computeShortcutsFor(active);
@@ -1175,7 +1166,8 @@ class _ShadQuestionnaireState extends State<ShadQuestionnaire> {
     _recomputeEnabledItems();
     _clampActivePosition();
 
-    Widget body = widget.child ??
+    Widget body =
+        widget.child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1222,7 +1214,8 @@ class ShadQuestionnaireProgress extends StatelessWidget {
   final Widget Function(
     BuildContext context,
     ShadQuestionnaireProgressState state,
-  )? builder;
+  )?
+  builder;
 
   /// Optional custom text formatter (defaults to `'Question $current of $total'`).
   final String Function(int current, int total)? labelBuilder;
@@ -1258,7 +1251,8 @@ class ShadQuestionnaireProgress extends StatelessWidget {
       );
     }
 
-    final text = labelBuilder?.call(state.current, state.total) ??
+    final text =
+        labelBuilder?.call(state.current, state.total) ??
         'Question ${state.current} of ${state.total}';
     final effectiveStyle = theme.typography
         .resolve(
@@ -1312,9 +1306,9 @@ class ShadQuestionnaireItem extends StatelessWidget {
     this.child,
     this.gap = 12.0,
   }) : assert(
-          (children != null) != (child != null),
-          'Provide either children or child, but not both.',
-        );
+         (children != null) != (child != null),
+         'Provide either children or child, but not both.',
+       );
 
   /// Unique step identifier and key in the submitted answers map.
   final String id;
@@ -1369,13 +1363,15 @@ class ShadQuestionnaireItem extends StatelessWidget {
     }
 
     final meta = state._metaFor(id);
-    final shortcutMap =
-        meta != null ? state._computeShortcutsFor(meta) : const <String, String>{};
+    final shortcutMap = meta != null
+        ? state._computeShortcutsFor(meta)
+        : const <String, String>{};
     final effectiveError = state._errorFor(id);
     final isInvalid = state._isItemInvalid(id);
     final status = state._statusFor(id);
 
-    final Widget content = child ??
+    final Widget content =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1393,25 +1389,18 @@ class ShadQuestionnaireItem extends StatelessWidget {
       errorMessage: effectiveError,
       status: status,
       shortcutMap: shortcutMap,
-      child: Semantics(
-        container: true,
-        child: content,
-      ),
+      child: Semantics(container: true, child: content),
     );
   }
 }
 
 /// Question heading inside a [ShadQuestionnaireItem].
 class ShadQuestionnaireTitle extends StatelessWidget {
-  const ShadQuestionnaireTitle({
-    super.key,
-    this.text,
-    this.child,
-    this.style,
-  }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+  const ShadQuestionnaireTitle({super.key, this.text, this.child, this.style})
+    : assert(
+        (text != null) != (child != null),
+        'Provide either text or child, but not both.',
+      );
 
   /// Plain text question prompt.
   final String? text;
@@ -1450,9 +1439,9 @@ class ShadQuestionnaireDescription extends StatelessWidget {
     this.child,
     this.style,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   /// Plain text supporting description.
   final String? text;
@@ -1470,10 +1459,7 @@ class ShadQuestionnaireDescription extends StatelessWidget {
         .resolve(theme.typography.body, color: theme.colors.mutedForeground)
         .merge(style);
 
-    return DefaultTextStyle(
-      style: effectiveStyle,
-      child: child ?? Text(text!),
-    );
+    return DefaultTextStyle(style: effectiveStyle, child: child ?? Text(text!));
   }
 }
 
@@ -1521,10 +1507,7 @@ class ShadQuestionnaireChoice extends StatelessWidget {
     this.onChanged,
     this.child,
     this.focusNode,
-  }) : assert(
-          label != null || child != null,
-          'Provide either label or child.',
-        );
+  }) : assert(label != null || child != null, 'Provide either label or child.');
 
   /// Submitted value for this choice.
   final String value;
@@ -1566,8 +1549,8 @@ class ShadQuestionnaireChoice extends StatelessWidget {
     final itemInvalid = itemScope?.invalid ?? false;
     final effectiveDisabled = disabled || (itemScope?.disabled ?? false);
 
-    final isSelected = checked ??
-        rootScope._state._isChoiceSelected(itemId, value, multiple);
+    final isSelected =
+        checked ?? rootScope._state._isChoiceSelected(itemId, value, multiple);
     final assignedShortcut = effectiveDisabled
         ? null
         : (shortcut ?? itemScope?.shortcutMap[value]);
@@ -1590,16 +1573,16 @@ class ShadQuestionnaireChoice extends StatelessWidget {
         final borderColor = itemInvalid
             ? theme.colors.destructive
             : isSelected
-                ? theme.colors.primary
-                : state.hovered
-                    ? theme.colors.ring
-                    : theme.colors.border;
+            ? theme.colors.primary
+            : state.hovered
+            ? theme.colors.ring
+            : theme.colors.border;
 
         final bgColor = isSelected
             ? theme.colors.accent.withValues(alpha: 0.7)
             : state.hovered
-                ? theme.colors.accent.withValues(alpha: 0.45)
-                : theme.colors.background;
+            ? theme.colors.accent.withValues(alpha: 0.45)
+            : theme.colors.background;
 
         Widget indicator;
         if (multiple) {
@@ -1608,14 +1591,16 @@ class ShadQuestionnaireChoice extends StatelessWidget {
             width: 16.0,
             height: 16.0,
             decoration: BoxDecoration(
-              color: isSelected ? theme.colors.primary : theme.colors.background,
+              color: isSelected
+                  ? theme.colors.primary
+                  : theme.colors.background,
               borderRadius: theme.radii.borderRadiusXs,
               border: Border.all(
                 color: isSelected
                     ? theme.colors.primary
                     : itemInvalid
-                        ? theme.colors.destructive
-                        : theme.colors.input,
+                    ? theme.colors.destructive
+                    : theme.colors.input,
                 width: 1.25,
               ),
             ),
@@ -1642,8 +1627,8 @@ class ShadQuestionnaireChoice extends StatelessWidget {
                 color: isSelected
                     ? theme.colors.primary
                     : itemInvalid
-                        ? theme.colors.destructive
-                        : theme.colors.input,
+                    ? theme.colors.destructive
+                    : theme.colors.input,
                 width: isSelected ? 1.5 : 1.25,
               ),
             ),
@@ -1662,7 +1647,8 @@ class ShadQuestionnaireChoice extends StatelessWidget {
           );
         }
 
-        final Widget body = child ??
+        final Widget body =
+            child ??
             Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1711,10 +1697,7 @@ class ShadQuestionnaireChoice extends StatelessWidget {
               ),
               Expanded(child: body),
               if (assignedShortcut != null && assignedShortcut.isNotEmpty)
-                ShadKbd(
-                  text: assignedShortcut,
-                  bordered: true,
-                ),
+                ShadKbd(text: assignedShortcut, bordered: true),
             ],
           ),
         );
@@ -1814,11 +1797,17 @@ class _ShadQuestionnaireInputState extends State<ShadQuestionnaireInput> {
     final itemScope = _ShadQuestionnaireItemScope.maybeOf(context);
     if (rootScope == null || itemScope == null) return;
 
-    final expected = widget.value ??
-        rootScope._state._freeformValueFor(itemScope.itemId, itemScope.multiple);
+    final expected =
+        widget.value ??
+        rootScope._state._freeformValueFor(
+          itemScope.itemId,
+          itemScope.multiple,
+        );
     if (!_initializedFromScope) {
       _initializedFromScope = true;
-      final initial = expected.isNotEmpty ? expected : (widget.defaultValue ?? '');
+      final initial = expected.isNotEmpty
+          ? expected
+          : (widget.defaultValue ?? '');
       if (_effectiveController.text != initial) {
         _effectiveController.text = initial;
       }
@@ -1898,15 +1887,11 @@ class _ShadQuestionnaireInputState extends State<ShadQuestionnaireInput> {
 /// Remains hidden until its item fails validation or is explicitly marked
 /// `invalid: true`.
 class ShadQuestionnaireError extends StatelessWidget {
-  const ShadQuestionnaireError({
-    super.key,
-    this.text,
-    this.child,
-    this.style,
-  }) : assert(
-          text == null || child == null,
-          'Provide either text or child, not both.',
-        );
+  const ShadQuestionnaireError({super.key, this.text, this.child, this.style})
+    : assert(
+        text == null || child == null,
+        'Provide either text or child, not both.',
+      );
 
   /// Optional custom error message overriding the item's validation message.
   final String? text;
@@ -1926,7 +1911,9 @@ class ShadQuestionnaireError extends StatelessWidget {
     }
 
     final resolvedText =
-        text ?? itemScope.errorMessage ?? 'Please select an answer to continue.';
+        text ??
+        itemScope.errorMessage ??
+        'Please select an answer to continue.';
     final effectiveStyle = theme.typography
         .resolve(theme.typography.bodySm, color: theme.colors.destructive)
         .merge(style);
@@ -1984,14 +1971,17 @@ class ShadQuestionnaireActions extends StatelessWidget {
     final scope = ShadQuestionnaire.maybeOf(context);
 
     if (alignPreviousToStart) {
-      final hasVisiblePrevious = scope != null &&
+      final hasVisiblePrevious =
+          scope != null &&
           !scope.isFirst &&
           children.any((w) => w is ShadQuestionnairePrevious);
       if (hasVisiblePrevious) {
-        final prevWidgets =
-            children.whereType<ShadQuestionnairePrevious>().toList();
-        final otherWidgets =
-            children.where((w) => w is! ShadQuestionnairePrevious).toList();
+        final prevWidgets = children
+            .whereType<ShadQuestionnairePrevious>()
+            .toList();
+        final otherWidgets = children
+            .where((w) => w is! ShadQuestionnairePrevious)
+            .toList();
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

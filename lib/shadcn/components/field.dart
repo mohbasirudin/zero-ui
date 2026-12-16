@@ -101,9 +101,9 @@ class ShadFieldSet extends StatelessWidget {
     this.crossAxisAlignment = CrossAxisAlignment.stretch,
     this.semanticLabel,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   final List<Widget>? children;
   final Widget? child;
@@ -114,7 +114,8 @@ class ShadFieldSet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget content = child ??
+    Widget content =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: crossAxisAlignment,
@@ -126,11 +127,7 @@ class ShadFieldSet extends StatelessWidget {
       content = Padding(padding: padding!, child: content);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }
 
@@ -149,9 +146,9 @@ class ShadFieldLegend extends StatelessWidget {
     this.padding,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -166,10 +163,10 @@ class ShadFieldLegend extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final baseStyle = switch (variant) {
       ShadFieldLegendVariant.legend => const TextStyle(
-          fontSize: 16.0,
-          fontWeight: FontWeight.w500,
-          height: 1.3,
-        ),
+        fontSize: 16.0,
+        fontWeight: FontWeight.w500,
+        height: 1.3,
+      ),
       ShadFieldLegendVariant.label => theme.typography.label,
     };
 
@@ -187,11 +184,7 @@ class ShadFieldLegend extends StatelessWidget {
       content = Padding(padding: padding!, child: content);
     }
 
-    return Semantics(
-      header: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(header: true, label: semanticLabel, child: content);
   }
 }
 
@@ -209,9 +202,9 @@ class ShadFieldGroup extends StatelessWidget {
     this.crossAxisAlignment = CrossAxisAlignment.stretch,
     this.semanticLabel,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   final List<Widget>? children;
   final Widget? child;
@@ -228,7 +221,8 @@ class ShadFieldGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget content = child ??
+    Widget content =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: crossAxisAlignment,
@@ -242,8 +236,7 @@ class ShadFieldGroup extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width =
-            constraints.hasBoundedWidth ? constraints.maxWidth : null;
+        final width = constraints.hasBoundedWidth ? constraints.maxWidth : null;
         return Semantics(
           container: true,
           label: semanticLabel,
@@ -275,9 +268,9 @@ class ShadField extends StatelessWidget {
     this.child,
     this.semanticLabel,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   /// Controls whether children stack vertically, align horizontally, or switch
   /// responsively based on container width.
@@ -318,7 +311,8 @@ class ShadField extends StatelessWidget {
     } else if (resolved == ShadFieldOrientation.horizontal) {
       final items = children!;
       final hasFieldContent = items.any((w) => w is ShadFieldContent);
-      final effectiveCross = crossAxisAlignment ??
+      final effectiveCross =
+          crossAxisAlignment ??
           (hasFieldContent
               ? CrossAxisAlignment.start
               : CrossAxisAlignment.center);
@@ -357,9 +351,7 @@ class ShadField extends StatelessWidget {
     if (disabled) {
       body = ExcludeFocus(
         excluding: true,
-        child: IgnorePointer(
-          child: Opacity(opacity: 0.5, child: body),
-        ),
+        child: IgnorePointer(child: Opacity(opacity: 0.5, child: body)),
       );
     }
 
@@ -401,7 +393,8 @@ class ShadField extends StatelessWidget {
         final hasBoundedWidth = constraints.hasBoundedWidth;
         final ShadFieldOrientation resolved;
         if (orientation == ShadFieldOrientation.responsive) {
-          final width = groupScope?.containerWidth ??
+          final width =
+              groupScope?.containerWidth ??
               (hasBoundedWidth ? constraints.maxWidth : 0.0);
           resolved = width >= breakpoint
               ? ShadFieldOrientation.horizontal
@@ -426,9 +419,9 @@ class ShadFieldContent extends StatelessWidget {
     this.gap = 4.0,
     this.crossAxisAlignment = CrossAxisAlignment.start,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   final List<Widget>? children;
   final Widget? child;
@@ -464,9 +457,9 @@ class ShadFieldLabel extends StatelessWidget {
     this.borderRadius,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -518,8 +511,8 @@ class ShadFieldLabel extends StatelessWidget {
           final Color bgColor = selected
               ? colors.primary.withValues(alpha: 0.05)
               : (state.hovered && onTap != null
-                  ? colors.accent.withValues(alpha: 0.5)
-                  : const Color(0x00000000));
+                    ? colors.accent.withValues(alpha: 0.5)
+                    : const Color(0x00000000));
 
           Widget card = AnimatedContainer(
             duration: theme.animationDuration,
@@ -573,9 +566,9 @@ class ShadFieldTitle extends StatelessWidget {
     this.style,
     this.textAlign,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -613,9 +606,9 @@ class ShadFieldDescription extends StatelessWidget {
     this.style,
     this.textAlign,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -626,10 +619,7 @@ class ShadFieldDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return DefaultTextStyle.merge(
@@ -654,9 +644,9 @@ class ShadFieldSeparator extends StatelessWidget {
     this.labelPadding = const EdgeInsets.symmetric(horizontal: 8.0),
     this.style,
   }) : assert(
-          label == null || child == null,
-          'Provide either label or child, not both.',
-        );
+         label == null || child == null,
+         'Provide either label or child, not both.',
+       );
 
   final String? label;
   final Widget? child;
@@ -680,10 +670,7 @@ class ShadFieldSeparator extends StatelessWidget {
     }
 
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.bodySm,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.bodySm, color: theme.colors.mutedForeground)
         .merge(style);
 
     return Padding(
@@ -692,10 +679,7 @@ class ShadFieldSeparator extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
-            child: ShadSeparator.horizontal(
-              color: color,
-              thickness: thickness,
-            ),
+            child: ShadSeparator.horizontal(color: color, thickness: thickness),
           ),
           Padding(
             padding: labelPadding,
@@ -705,10 +689,7 @@ class ShadFieldSeparator extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: ShadSeparator.horizontal(
-              color: color,
-              thickness: thickness,
-            ),
+            child: ShadSeparator.horizontal(color: color, thickness: thickness),
           ),
         ],
       ),
@@ -776,10 +757,7 @@ class ShadFieldError extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.body,
-          color: theme.colors.destructive,
-        )
+        .resolve(theme.typography.body, color: theme.colors.destructive)
         .merge(style);
 
     if (child != null) {
@@ -833,10 +811,6 @@ class ShadFieldError extends StatelessWidget {
       );
     }
 
-    return Semantics(
-      liveRegion: true,
-      container: true,
-      child: body,
-    );
+    return Semantics(liveRegion: true, container: true, child: body);
   }
 }

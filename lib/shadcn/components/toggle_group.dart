@@ -5,16 +5,10 @@ import '../theme/shad_theme.dart';
 import 'toggle.dart';
 
 /// Selection mode for [ShadToggleGroup].
-enum ShadToggleGroupType {
-  single,
-  multiple,
-}
+enum ShadToggleGroupType { single, multiple }
 
 /// Layout direction for [ShadToggleGroup].
-enum ShadToggleGroupOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadToggleGroupOrientation { horizontal, vertical }
 
 /// A set of two-state toggle buttons that can be toggled on or off in single
 /// or multiple selection mode, matching the shadcn/ui `ToggleGroup` component.
@@ -262,10 +256,7 @@ class _ShadToggleGroupState<T> extends State<ShadToggleGroup<T>> {
       unregisterNode: _unregisterNode,
       moveFocus: _moveFocus,
       focusEdge: _focusEdge,
-      child: Semantics(
-        container: true,
-        child: layout,
-      ),
+      child: Semantics(container: true, child: layout),
     );
   }
 }
@@ -586,8 +577,9 @@ class _ShadToggleGroupItemState<T> extends State<ShadToggleGroupItem<T>> {
 
     final Widget toggle = ShadToggle(
       pressed: isSelected,
-      onPressedChange:
-          scope != null ? (_) => scope.onToggle(widget.value) : null,
+      onPressedChange: scope != null
+          ? (_) => scope.onToggle(widget.value)
+          : null,
       variant: scope?.variant ?? ShadToggleVariant.defaultVariant,
       size: scope?.size ?? ShadToggleSize.defaultSize,
       disabled: isDisabled,
@@ -614,7 +606,8 @@ class _ShadToggleGroupItemState<T> extends State<ShadToggleGroupItem<T>> {
     return Focus(
       canRequestFocus: false,
       skipTraversal: true,
-      onKeyEvent: (node, event) => _handleKeyEvent(scope, pos.index, event, dir),
+      onKeyEvent: (node, event) =>
+          _handleKeyEvent(scope, pos.index, event, dir),
       child: toggle,
     );
   }

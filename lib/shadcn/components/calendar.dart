@@ -7,11 +7,7 @@ import '../utils/shad_icons.dart';
 import 'button.dart';
 
 /// Selection mode for [ShadCalendar], matching shadcn/ui & React DayPicker.
-enum ShadCalendarMode {
-  single,
-  multiple,
-  range,
-}
+enum ShadCalendarMode { single, multiple, range }
 
 /// Caption header layout for [ShadCalendar].
 enum ShadCalendarCaptionLayout {
@@ -25,10 +21,7 @@ enum ShadCalendarCaptionLayout {
 /// and `ShadDateRangePicker`.
 @immutable
 class ShadDateRange {
-  const ShadDateRange({
-    this.start,
-    this.end,
-  });
+  const ShadDateRange({this.start, this.end});
 
   /// Inclusive start date of the range.
   final DateTime? start;
@@ -78,20 +71,22 @@ class ShadDateRange {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ShadDateRange) return false;
-    final sameStart = (start == null && other.start == null) ||
+    final sameStart =
+        (start == null && other.start == null) ||
         (start != null &&
             other.start != null &&
             _isSameDay(start!, other.start!));
-    final sameEnd = (end == null && other.end == null) ||
+    final sameEnd =
+        (end == null && other.end == null) ||
         (end != null && other.end != null && _isSameDay(end!, other.end!));
     return sameStart && sameEnd;
   }
 
   @override
   int get hashCode => Object.hash(
-        start == null ? null : _dateKey(start!),
-        end == null ? null : _dateKey(end!),
-      );
+    start == null ? null : _dateKey(start!),
+    end == null ? null : _dateKey(end!),
+  );
 
   @override
   String toString() => 'ShadDateRange(start: $start, end: $end)';
@@ -276,7 +271,8 @@ class ShadCalendarDayButton extends StatelessWidget {
       effectiveRadius = BorderRadius.all(radius);
     }
 
-    final defaultLabel = semanticLabel ??
+    final defaultLabel =
+        semanticLabel ??
         '${_defaultMonthNames[date.month - 1]} ${date.day}, ${date.year}'
             '${today ? ', today' : ''}'
             '${booked ? ', booked' : ''}';
@@ -326,8 +322,9 @@ class ShadCalendarDayButton extends StatelessWidget {
               color: fgColor,
             )
             .copyWith(
-              decoration:
-                  booked ? TextDecoration.lineThrough : TextDecoration.none,
+              decoration: booked
+                  ? TextDecoration.lineThrough
+                  : TextDecoration.none,
               decorationColor: fgColor,
             );
 
@@ -447,12 +444,12 @@ class ShadCalendar extends StatefulWidget {
     this.nextMonthSemanticLabel = 'Next month',
     this.textDirection,
     this.semanticLabel = 'Calendar',
-  })  : assert(numberOfMonths >= 1, 'numberOfMonths must be at least 1'),
-        assert(cellSize > 0, 'cellSize must be greater than zero'),
-        assert(
-          firstDayOfWeek >= 0 && firstDayOfWeek <= 7,
-          'firstDayOfWeek must be in 0..7 (DateTime.monday..DateTime.sunday, or 0 for Sunday)',
-        );
+  }) : assert(numberOfMonths >= 1, 'numberOfMonths must be at least 1'),
+       assert(cellSize > 0, 'cellSize must be greater than zero'),
+       assert(
+         firstDayOfWeek >= 0 && firstDayOfWeek <= 7,
+         'firstDayOfWeek must be in 0..7 (DateTime.monday..DateTime.sunday, or 0 for Sunday)',
+       );
 
   /// Selection mode (`single`, `multiple`, or `range`).
   final ShadCalendarMode mode;
@@ -606,10 +603,9 @@ class _ShadCalendarState extends State<ShadCalendar> {
   DateTime? get _effectiveSingle =>
       widget.selected != null ? _dateOnly(widget.selected!) : _internalSingle;
 
-  List<DateTime> get _effectiveMultiple =>
-      widget.selectedDates != null
-          ? widget.selectedDates!.map(_dateOnly).toList()
-          : _internalMultiple;
+  List<DateTime> get _effectiveMultiple => widget.selectedDates != null
+      ? widget.selectedDates!.map(_dateOnly).toList()
+      : _internalMultiple;
 
   ShadDateRange? get _effectiveRange => widget.selectedRange ?? _internalRange;
 
@@ -618,18 +614,18 @@ class _ShadCalendarState extends State<ShadCalendar> {
 
   List<String> get _monthNames =>
       (widget.monthNames != null && widget.monthNames!.length == 12)
-          ? widget.monthNames!
-          : _defaultMonthNames;
+      ? widget.monthNames!
+      : _defaultMonthNames;
 
   List<String> get _shortMonthNames =>
       (widget.shortMonthNames != null && widget.shortMonthNames!.length == 12)
-          ? widget.shortMonthNames!
-          : _defaultShortMonthNames;
+      ? widget.shortMonthNames!
+      : _defaultShortMonthNames;
 
   List<String> get _weekdayNames =>
       (widget.weekdayNames != null && widget.weekdayNames!.length == 7)
-          ? widget.weekdayNames!
-          : _defaultWeekdayNames;
+      ? widget.weekdayNames!
+      : _defaultWeekdayNames;
 
   int get _effectiveStartYear =>
       widget.startYear ?? widget.minDate?.year ?? (DateTime.now().year - 100);
@@ -643,16 +639,18 @@ class _ShadCalendarState extends State<ShadCalendar> {
     _internalSingle = widget.selected != null
         ? _dateOnly(widget.selected!)
         : (widget.defaultSelected != null
-            ? _dateOnly(widget.defaultSelected!)
-            : null);
-    _internalMultiple = (widget.selectedDates ??
-            widget.defaultSelectedDates ??
-            const <DateTime>[])
-        .map(_dateOnly)
-        .toList();
+              ? _dateOnly(widget.defaultSelected!)
+              : null);
+    _internalMultiple =
+        (widget.selectedDates ??
+                widget.defaultSelectedDates ??
+                const <DateTime>[])
+            .map(_dateOnly)
+            .toList();
     _internalRange = widget.selectedRange ?? widget.defaultSelectedRange;
 
-    final seedDate = widget.month ??
+    final seedDate =
+        widget.month ??
         widget.defaultMonth ??
         _internalSingle ??
         _internalRange?.start ??
@@ -861,7 +859,8 @@ class _ShadCalendarState extends State<ShadCalendar> {
         widget.onSelect?.call(normalized);
 
       case ShadCalendarMode.range:
-        final targetRange = preset.range ??
+        final targetRange =
+            preset.range ??
             (preset.date != null
                 ? ShadDateRange(
                     start: _dateOnly(preset.date!),
@@ -881,11 +880,12 @@ class _ShadCalendarState extends State<ShadCalendar> {
         widget.onSelectRange?.call(targetRange);
 
       case ShadCalendarMode.multiple:
-        final list = (preset.dates ??
-                (preset.date != null ? <DateTime>[preset.date!] : null))
-            ?.map(_dateOnly)
-            .where((d) => !_isDateDisabled(d))
-            .toList();
+        final list =
+            (preset.dates ??
+                    (preset.date != null ? <DateTime>[preset.date!] : null))
+                ?.map(_dateOnly)
+                .where((d) => !_isDateDisabled(d))
+                .toList();
         if (list == null) return;
         list.sort((a, b) => a.compareTo(b));
         if (widget.selectedDates == null) {
@@ -979,8 +979,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.home) {
-      final delta =
-          (_focusedDate.weekday - _normalizedFirstDayOfWeek + 7) % 7;
+      final delta = (_focusedDate.weekday - _normalizedFirstDayOfWeek + 7) % 7;
       _moveFocusedDate(
         DateTime(
           _focusedDate.year,
@@ -991,8 +990,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.end) {
-      final delta =
-          (_focusedDate.weekday - _normalizedFirstDayOfWeek + 7) % 7;
+      final delta = (_focusedDate.weekday - _normalizedFirstDayOfWeek + 7) % 7;
       _moveFocusedDate(
         DateTime(
           _focusedDate.year,
@@ -1011,11 +1009,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
       );
       final maxDay = DateTime(target.year, target.month + 1, 0).day;
       _moveFocusedDate(
-        DateTime(
-          target.year,
-          target.month,
-          _focusedDate.day.clamp(1, maxDay),
-        ),
+        DateTime(target.year, target.month, _focusedDate.day.clamp(1, maxDay)),
       );
       return KeyEventResult.handled;
     }
@@ -1028,11 +1022,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
       );
       final maxDay = DateTime(target.year, target.month + 1, 0).day;
       _moveFocusedDate(
-        DateTime(
-          target.year,
-          target.month,
-          _focusedDate.day.clamp(1, maxDay),
-        ),
+        DateTime(target.year, target.month, _focusedDate.day.clamp(1, maxDay)),
       );
       return KeyEventResult.handled;
     }
@@ -1172,8 +1162,8 @@ class _ShadCalendarState extends State<ShadCalendar> {
       entries = [
         for (var m = 1; m <= 12; m++)
           (
-            label: widget.formatMonthDropdown?.call(m) ??
-                _shortMonthNames[m - 1],
+            label:
+                widget.formatMonthDropdown?.call(m) ?? _shortMonthNames[m - 1],
             selected: monthDate.month == m,
             onTap: () {
               final target = DateTime(monthDate.year, m - monthOffset, 1);
@@ -1243,17 +1233,19 @@ class _ShadCalendarState extends State<ShadCalendar> {
     int monthOffset,
   ) {
     final c = theme.colors;
-    final monthShort = widget.formatMonthDropdown?.call(monthDate.month) ??
+    final monthShort =
+        widget.formatMonthDropdown?.call(monthDate.month) ??
         _shortMonthNames[monthDate.month - 1];
-    final fullLabel = widget.formatCaption?.call(monthDate) ??
+    final fullLabel =
+        widget.formatCaption?.call(monthDate) ??
         '${_monthNames[monthDate.month - 1]} ${monthDate.year}';
 
     final showMonthDropdown =
         widget.captionLayout == ShadCalendarCaptionLayout.dropdown ||
-            widget.captionLayout == ShadCalendarCaptionLayout.dropdownMonths;
+        widget.captionLayout == ShadCalendarCaptionLayout.dropdownMonths;
     final showYearDropdown =
         widget.captionLayout == ShadCalendarCaptionLayout.dropdown ||
-            widget.captionLayout == ShadCalendarCaptionLayout.dropdownYears;
+        widget.captionLayout == ShadCalendarCaptionLayout.dropdownYears;
 
     if (!showMonthDropdown && !showYearDropdown) {
       return Text(
@@ -1281,7 +1273,8 @@ class _ShadCalendarState extends State<ShadCalendar> {
             _buildDropdownPill(
               theme: theme,
               label: monthShort,
-              open: _openDropdownKind == _CalendarDropdownKind.month &&
+              open:
+                  _openDropdownKind == _CalendarDropdownKind.month &&
                   _openDropdownMonthOffset == monthOffset,
               onTap: () =>
                   _toggleDropdown(_CalendarDropdownKind.month, monthOffset),
@@ -1304,7 +1297,8 @@ class _ShadCalendarState extends State<ShadCalendar> {
             _buildDropdownPill(
               theme: theme,
               label: '${monthDate.year}',
-              open: _openDropdownKind == _CalendarDropdownKind.year &&
+              open:
+                  _openDropdownKind == _CalendarDropdownKind.year &&
                   _openDropdownMonthOffset == monthOffset,
               onTap: () =>
                   _toggleDropdown(_CalendarDropdownKind.year, monthOffset),
@@ -1351,10 +1345,12 @@ class _ShadCalendarState extends State<ShadCalendar> {
     final canPrev = _canGoPreviousMonth();
     final canNext = _canGoNextMonth();
 
-    final prevIcon =
-        isRtl ? ShadIconData.chevronRight : ShadIconData.chevronLeft;
-    final nextIcon =
-        isRtl ? ShadIconData.chevronLeft : ShadIconData.chevronRight;
+    final prevIcon = isRtl
+        ? ShadIconData.chevronRight
+        : ShadIconData.chevronLeft;
+    final nextIcon = isRtl
+        ? ShadIconData.chevronLeft
+        : ShadIconData.chevronRight;
 
     final weekdayOrder = List<int>.generate(
       7,
@@ -1404,11 +1400,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
     );
 
     final weekdayTextStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 12.5,
-        fontWeight: FontWeight.w400,
-        height: 1.2,
-      ),
+      const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w400, height: 1.2),
       color: c.mutedForeground,
     );
 
@@ -1437,12 +1429,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
           SizedBox(
             width: widget.cellSize,
             height: widget.cellSize,
-            child: Center(
-              child: Text(
-                '$weekNum',
-                style: weekdayTextStyle,
-              ),
-            ),
+            child: Center(child: Text('$weekNum', style: weekdayTextStyle)),
           ),
         );
       }
@@ -1450,7 +1437,9 @@ class _ShadCalendarState extends State<ShadCalendar> {
       for (final day in week) {
         final isOutside = day.month != monthDate.month;
         if (isOutside && !widget.showOutsideDays) {
-          weekCells.add(SizedBox(width: widget.cellSize, height: widget.cellSize));
+          weekCells.add(
+            SizedBox(width: widget.cellSize, height: widget.cellSize),
+          );
           continue;
         }
 
@@ -1478,8 +1467,9 @@ class _ShadCalendarState extends State<ShadCalendar> {
 
         final focusNode = _focusNodeFor(day);
         final isFocused = _isSameDay(day, _focusedDate) && focusNode.hasFocus;
-        final VoidCallback? onTap =
-            isDisabled ? null : () => _handleSelectDate(day);
+        final VoidCallback? onTap = isDisabled
+            ? null
+            : () => _handleSelectDate(day);
 
         final dayWidget = widget.dayBuilder != null
             ? widget.dayBuilder!(
@@ -1543,8 +1533,8 @@ class _ShadCalendarState extends State<ShadCalendar> {
       ],
     );
 
-    final hasOpenDropdown = _openDropdownKind != null &&
-        _openDropdownMonthOffset == monthOffset;
+    final hasOpenDropdown =
+        _openDropdownKind != null && _openDropdownMonthOffset == monthOffset;
 
     if (!hasOpenDropdown) {
       return monthColumn;
@@ -1563,7 +1553,8 @@ class _ShadCalendarState extends State<ShadCalendar> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final c = theme.colors;
-    final dir = widget.textDirection ??
+    final dir =
+        widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
 
@@ -1592,9 +1583,7 @@ class _ShadCalendarState extends State<ShadCalendar> {
             Container(
               padding: const EdgeInsets.only(top: 10.0),
               decoration: BoxDecoration(
-                border: Border(
-                  top: BorderSide(color: c.border, width: 1.0),
-                ),
+                border: Border(top: BorderSide(color: c.border, width: 1.0)),
               ),
               child: Wrap(
                 spacing: 6.0,
@@ -1693,12 +1682,7 @@ class _CalendarDropdownOption extends StatelessWidget {
                   color: fg,
                 ),
               ),
-              if (selected)
-                ShadIcon(
-                  ShadIconData.check,
-                  size: 13.0,
-                  color: fg,
-                ),
+              if (selected) ShadIcon(ShadIconData.check, size: 13.0, color: fg),
             ],
           ),
         );

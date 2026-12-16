@@ -21,10 +21,7 @@ class ShowcaseEntry {
 /// Renders a [ShowcaseEntry] inside a styled [ShadCard] with component title,
 /// slug badge, description, and responsive content container.
 class ShowcaseSection extends StatelessWidget {
-  const ShowcaseSection({
-    super.key,
-    required this.entry,
-  });
+  const ShowcaseSection({super.key, required this.entry});
 
   final ShowcaseEntry entry;
 

@@ -54,7 +54,8 @@ double _scoreCandidate(String candidate, String query) {
 
   final substringIndex = candidate.indexOf(query);
   if (substringIndex >= 0) {
-    final isWordStart = substringIndex == 0 ||
+    final isWordStart =
+        substringIndex == 0 ||
         candidate[substringIndex - 1] == ' ' ||
         candidate[substringIndex - 1] == '-' ||
         candidate[substringIndex - 1] == '_';
@@ -241,10 +242,7 @@ class _ShadCommandListScope extends InheritedWidget {
 }
 
 class _ShadCommandDialogScope extends InheritedWidget {
-  const _ShadCommandDialogScope({
-    required this.inDialog,
-    required super.child,
-  });
+  const _ShadCommandDialogScope({required this.inDialog, required super.child});
 
   final bool inDialog;
 
@@ -284,10 +282,7 @@ String _extractPlainText(Widget? widget) {
   return '';
 }
 
-void _collectCommandItems(
-  Widget? widget,
-  List<ShadCommandItem> out,
-) {
+void _collectCommandItems(Widget? widget, List<ShadCommandItem> out) {
   if (widget == null) return;
   if (widget is ShadCommandItem) {
     out.add(widget);
@@ -350,9 +345,9 @@ class ShadCommand extends StatefulWidget {
     this.textDirection,
     this.semanticLabel,
   }) : assert(
-          child != null || children != null,
-          'Either child or children must be provided.',
-        );
+         child != null || children != null,
+         'Either child or children must be provided.',
+       );
 
   /// Single child subtree (alternative to [children]).
   final Widget? child;
@@ -530,7 +525,8 @@ class _ShadCommandState extends State<ShadCommand> {
     final theme = ShadTheme.of(context);
     final colors = theme.colors;
     final inDialog = _ShadCommandDialogScope.isInDialog(context);
-    final effectiveRadius = widget.borderRadius ??
+    final effectiveRadius =
+        widget.borderRadius ??
         (inDialog ? BorderRadius.zero : theme.radii.borderRadiusLg);
 
     // Synchronously compute fallback visible items if no ShadCommandList is
@@ -546,7 +542,8 @@ class _ShadCommandState extends State<ShadCommand> {
     }
     final visibleEnabled = <_ShadCommandEntry>[];
     for (final item in fallbackItems) {
-      final matches = item.forceMount ||
+      final matches =
+          item.forceMount ||
           !widget.shouldFilter ||
           _effectiveSearch.trim().isEmpty ||
           widget.filter(item.resolvedValue, _effectiveSearch, item.keywords) >
@@ -563,14 +560,16 @@ class _ShadCommandState extends State<ShadCommand> {
     }
     _controller.visibleEnabledEntries = visibleEnabled;
 
-    Widget content = widget.child ??
+    Widget content =
+        widget.child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: widget.children!,
         );
 
-    final effectiveBorder = widget.border ??
+    final effectiveBorder =
+        widget.border ??
         (inDialog
             ? null
             : Border.all(
@@ -662,9 +661,9 @@ class ShadCommandDialog extends StatelessWidget {
     this.backgroundColor,
     this.borderRadius,
   }) : assert(
-          child != null || children != null,
-          'Either child or children must be provided.',
-        );
+         child != null || children != null,
+         'Either child or children must be provided.',
+       );
 
   /// Controlled open state.
   final bool? open;
@@ -730,10 +729,7 @@ class ShadCommandDialog extends StatelessWidget {
         backgroundColor: backgroundColor,
         borderRadius: borderRadius,
         semanticLabel: '$title. $description',
-        child: _ShadCommandDialogScope(
-          inDialog: true,
-          child: body,
-        ),
+        child: _ShadCommandDialogScope(inDialog: true, child: body),
       ),
     );
   }
@@ -877,7 +873,8 @@ class _ShadCommandInputState extends State<ShadCommandInput> {
     final colors = theme.colors;
     final scope = _ShadCommandScope.maybeOf(context);
 
-    final leadingIcon = widget.leading ??
+    final leadingIcon =
+        widget.leading ??
         ShadIcon(
           ShadIconData.search,
           size: 16.0,
@@ -886,9 +883,7 @@ class _ShadCommandInputState extends State<ShadCommandInput> {
 
     Widget input = DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: colors.border, width: 1.0),
-        ),
+        border: Border(bottom: BorderSide(color: colors.border, width: 1.0)),
       ),
       child: ShadInput(
         controller: _effectiveController,
@@ -1056,7 +1051,8 @@ class ShadCommandEmpty extends StatelessWidget {
   Widget build(BuildContext context) {
     final listScope = _ShadCommandListScope.maybeOf(context);
     final commandScope = _ShadCommandScope.maybeOf(context);
-    final visibleCount = listScope?.visibleItemCount ??
+    final visibleCount =
+        listScope?.visibleItemCount ??
         commandScope?.controller.visibleEnabledEntries.length ??
         0;
 
@@ -1182,9 +1178,9 @@ class ShadCommandItem extends StatefulWidget {
     this.padding = const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
     this.borderRadius,
   }) : assert(
-          child != null || children != null,
-          'Either child or children must be provided.',
-        );
+         child != null || children != null,
+         'Either child or children must be provided.',
+       );
 
   /// Explicit searchable value passed to [onSelect]. When omitted, plain text
   /// is automatically extracted from [child] or [children].
@@ -1230,9 +1226,9 @@ class ShadCommandItem extends StatefulWidget {
     final extracted = child != null
         ? _extractPlainText(child)
         : (children ?? const <Widget>[])
-            .map(_extractPlainText)
-            .where((s) => s.isNotEmpty)
-            .join(' ');
+              .map(_extractPlainText)
+              .where((s) => s.isNotEmpty)
+              .join(' ');
     return extracted;
   }
 
@@ -1302,8 +1298,9 @@ class _ShadCommandItemState extends State<ShadCommandItem> {
     }
 
     final fgColor = isSelected ? colors.accentForeground : colors.foreground;
-    final iconColor =
-        isSelected ? colors.accentForeground : colors.mutedForeground;
+    final iconColor = isSelected
+        ? colors.accentForeground
+        : colors.mutedForeground;
 
     Widget rowContent;
     if (widget.children != null) {
@@ -1339,10 +1336,7 @@ class _ShadCommandItemState extends State<ShadCommandItem> {
             const SizedBox(width: 8.0),
             widget.trailing!,
           ],
-          for (final s in endItems) ...[
-            const SizedBox(width: 8.0),
-            s,
-          ],
+          for (final s in endItems) ...[const SizedBox(width: 8.0), s],
           if (widget.shortcut != null) ...[
             const SizedBox(width: 8.0),
             widget.shortcut!,
@@ -1434,25 +1428,18 @@ class ShadCommandSeparator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShadSeparator.horizontal(
-      color: color,
-      margin: margin,
-    );
+    return ShadSeparator.horizontal(color: color, margin: margin);
   }
 }
 
 /// Inline keyboard shortcut hint displayed at the inline-end of a
 /// [ShadCommandItem], matching shadcn/ui `CommandShortcut`.
 class ShadCommandShortcut extends StatelessWidget {
-  const ShadCommandShortcut({
-    super.key,
-    this.child,
-    this.text,
-    this.style,
-  }) : assert(
-          child != null || text != null,
-          'Either child or text must be provided.',
-        );
+  const ShadCommandShortcut({super.key, this.child, this.text, this.style})
+    : assert(
+        child != null || text != null,
+        'Either child or text must be provided.',
+      );
 
   final Widget? child;
   final String? text;

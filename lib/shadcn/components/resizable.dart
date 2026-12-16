@@ -9,10 +9,7 @@ import '../utils/shad_icons.dart';
 
 /// Axis along which panels inside a [ShadResizablePanelGroup] are arranged and
 /// resized.
-enum ShadResizableDirection {
-  horizontal,
-  vertical,
-}
+enum ShadResizableDirection { horizontal, vertical }
 
 /// Optional imperative controller for reading and updating panel sizes inside a
 /// [ShadResizablePanelGroup].
@@ -134,9 +131,9 @@ class ShadResizablePanelGroup extends StatefulWidget {
     this.backgroundColor,
     this.fallbackExtent = 200.0,
   }) : assert(
-          keyboardResizeStep > 0.0 && keyboardResizeStep <= 50.0,
-          'keyboardResizeStep must be between 0 and 50.',
-        );
+         keyboardResizeStep > 0.0 && keyboardResizeStep <= 50.0,
+         'keyboardResizeStep must be between 0 and 50.',
+       );
 
   /// Axis along which panels are arranged (`horizontal` or `vertical`).
   final ShadResizableDirection direction;
@@ -186,9 +183,9 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
   double _lastAvailablePanelsExtent = 0.0;
 
   List<ShadResizablePanel> get _panels => [
-        for (final child in widget.children)
-          if (child is ShadResizablePanel) child,
-      ];
+    for (final child in widget.children)
+      if (child is ShadResizablePanel) child,
+  ];
 
   @override
   void initState() {
@@ -303,8 +300,9 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
     final panel = panels[panelIndex];
     if (!panel.collapsible || _collapsed[panelIndex]) return;
 
-    final neighborIndex =
-        panelIndex + 1 < panels.length ? panelIndex + 1 : panelIndex - 1;
+    final neighborIndex = panelIndex + 1 < panels.length
+        ? panelIndex + 1
+        : panelIndex - 1;
     if (neighborIndex < 0 || neighborIndex >= panels.length) return;
 
     final prevSizes = List<double>.from(_sizes);
@@ -312,8 +310,10 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
     final neighbor = panels[neighborIndex];
     final combined = _sizes[panelIndex] + _sizes[neighborIndex];
     final targetSelf = panel.collapsedSize;
-    final targetNeighbor =
-        (combined - targetSelf).clamp(neighbor.minSize, neighbor.maxSize);
+    final targetNeighbor = (combined - targetSelf).clamp(
+      neighbor.minSize,
+      neighbor.maxSize,
+    );
     final actualSelf = combined - targetNeighbor;
 
     setState(() {
@@ -330,8 +330,9 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
     final panel = panels[panelIndex];
     if (!panel.collapsible || !_collapsed[panelIndex]) return;
 
-    final neighborIndex =
-        panelIndex + 1 < panels.length ? panelIndex + 1 : panelIndex - 1;
+    final neighborIndex = panelIndex + 1 < panels.length
+        ? panelIndex + 1
+        : panelIndex - 1;
     if (neighborIndex < 0 || neighborIndex >= panels.length) return;
 
     final prevSizes = List<double>.from(_sizes);
@@ -340,8 +341,8 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
     final combined = _sizes[panelIndex] + _sizes[neighborIndex];
     final desiredSelf =
         panel.defaultSize != null && panel.defaultSize! >= panel.minSize
-            ? panel.defaultSize!
-            : math.max(panel.minSize, 10.0);
+        ? panel.defaultSize!
+        : math.max(panel.minSize, 10.0);
     final clampedSelf = desiredSelf
         .clamp(
           panel.minSize,
@@ -408,7 +409,10 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
         rightPanel.collapsible && sB <= rightPanel.collapsedSize + _eps;
 
     if (isKeyboard && leftWasCollapsed && deltaPct > 0) {
-      final minExpand = math.max(leftPanel.minSize, leftPanel.collapsedSize + 1);
+      final minExpand = math.max(
+        leftPanel.minSize,
+        leftPanel.collapsedSize + 1,
+      );
       final maxA = math.min(leftPanel.maxSize, combined - rightPanel.minSize);
       newA = minExpand.clamp(leftPanel.collapsedSize, maxA);
       newB = combined - newA;
@@ -417,13 +421,17 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
         !leftWasCollapsed &&
         sA <= leftPanel.minSize + _eps &&
         deltaPct < 0) {
-      final desiredB = (combined - leftPanel.collapsedSize)
-          .clamp(rightPanel.minSize, rightPanel.maxSize);
+      final desiredB = (combined - leftPanel.collapsedSize).clamp(
+        rightPanel.minSize,
+        rightPanel.maxSize,
+      );
       newB = desiredB;
       newA = combined - newB;
     } else if (isKeyboard && rightWasCollapsed && deltaPct < 0) {
-      final minExpand =
-          math.max(rightPanel.minSize, rightPanel.collapsedSize + 1);
+      final minExpand = math.max(
+        rightPanel.minSize,
+        rightPanel.collapsedSize + 1,
+      );
       final maxB = math.min(rightPanel.maxSize, combined - leftPanel.minSize);
       newB = minExpand.clamp(rightPanel.collapsedSize, maxB);
       newA = combined - newB;
@@ -432,18 +440,24 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
         !rightWasCollapsed &&
         sB <= rightPanel.minSize + _eps &&
         deltaPct > 0) {
-      final desiredA = (combined - rightPanel.collapsedSize)
-          .clamp(leftPanel.minSize, leftPanel.maxSize);
+      final desiredA = (combined - rightPanel.collapsedSize).clamp(
+        leftPanel.minSize,
+        leftPanel.maxSize,
+      );
       newA = desiredA;
       newB = combined - newA;
     } else if (leftPanel.collapsible && newA < leftCollapseMid) {
-      final targetB = (combined - leftPanel.collapsedSize)
-          .clamp(rightPanel.minSize, rightPanel.maxSize);
+      final targetB = (combined - leftPanel.collapsedSize).clamp(
+        rightPanel.minSize,
+        rightPanel.maxSize,
+      );
       newB = targetB;
       newA = combined - newB;
     } else if (rightPanel.collapsible && newB < rightCollapseMid) {
-      final targetA = (combined - rightPanel.collapsedSize)
-          .clamp(leftPanel.minSize, leftPanel.maxSize);
+      final targetA = (combined - rightPanel.collapsedSize).clamp(
+        leftPanel.minSize,
+        leftPanel.maxSize,
+      );
       newA = targetA;
       newB = combined - newA;
     } else {
@@ -562,11 +576,11 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
 
         final totalMainExtent = isHorizontal
             ? (constraints.hasBoundedWidth
-                ? constraints.maxWidth
-                : widget.fallbackExtent)
+                  ? constraints.maxWidth
+                  : widget.fallbackExtent)
             : (constraints.hasBoundedHeight
-                ? constraints.maxHeight
-                : widget.fallbackExtent);
+                  ? constraints.maxHeight
+                  : widget.fallbackExtent);
 
         final panelsExtent = math.max(0.0, totalMainExtent - totalHandleExtent);
         _lastAvailablePanelsExtent = panelsExtent;
@@ -586,12 +600,12 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
                 width: isHorizontal
                     ? mainSize
                     : (constraints.hasBoundedWidth
-                        ? constraints.maxWidth
-                        : null),
+                          ? constraints.maxWidth
+                          : null),
                 height: isHorizontal
                     ? (constraints.hasBoundedHeight
-                        ? constraints.maxHeight
-                        : null)
+                          ? constraints.maxHeight
+                          : null)
                     : mainSize,
                 child: ClipRect(child: child),
               ),
@@ -600,9 +614,12 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
             final currentHandleIdx = handleIdx++;
             final leftIndex = math.max(0, panelIdx - 1);
             final rightIndex = leftIndex + 1;
-            final leftSize = leftIndex < _sizes.length ? _sizes[leftIndex] : 0.0;
-            final rightSize =
-                rightIndex < _sizes.length ? _sizes[rightIndex] : 0.0;
+            final leftSize = leftIndex < _sizes.length
+                ? _sizes[leftIndex]
+                : 0.0;
+            final rightSize = rightIndex < _sizes.length
+                ? _sizes[rightIndex]
+                : 0.0;
 
             builtChildren.add(
               _ShadResizableHandleScope(
@@ -675,10 +692,7 @@ class _ShadResizablePanelGroupState extends State<ShadResizablePanelGroup> {
       );
     }
 
-    return Semantics(
-      container: true,
-      child: layout,
-    );
+    return Semantics(container: true, child: layout);
   }
 }
 
@@ -696,22 +710,22 @@ class ShadResizablePanel extends StatelessWidget {
     this.onExpand,
     this.onResize,
     required this.child,
-  })  : assert(
-          defaultSize == null || (defaultSize >= 0.0 && defaultSize <= 100.0),
-          'defaultSize must be between 0 and 100.',
-        ),
-        assert(
-          minSize >= 0.0 && minSize <= 100.0,
-          'minSize must be between 0 and 100.',
-        ),
-        assert(
-          maxSize >= 0.0 && maxSize <= 100.0 && maxSize >= minSize,
-          'maxSize must be between minSize and 100.',
-        ),
-        assert(
-          collapsedSize >= 0.0 && collapsedSize <= minSize,
-          'collapsedSize must be between 0 and minSize.',
-        );
+  }) : assert(
+         defaultSize == null || (defaultSize >= 0.0 && defaultSize <= 100.0),
+         'defaultSize must be between 0 and 100.',
+       ),
+       assert(
+         minSize >= 0.0 && minSize <= 100.0,
+         'minSize must be between 0 and 100.',
+       ),
+       assert(
+         maxSize >= 0.0 && maxSize <= 100.0 && maxSize >= minSize,
+         'maxSize must be between minSize and 100.',
+       ),
+       assert(
+         collapsedSize >= 0.0 && collapsedSize <= minSize,
+         'collapsedSize must be between 0 and minSize.',
+       );
 
   /// Initial size as a percentage (`0..100`).
   final double? defaultSize;
@@ -794,19 +808,17 @@ class _ShadResizableHandleState extends State<ShadResizableHandle> {
     final isHorizontal = direction == ShadResizableDirection.horizontal;
     final isRtl =
         (Directionality.maybeOf(context) ?? TextDirection.ltr) ==
-            TextDirection.rtl;
+        TextDirection.rtl;
     final stripThickness =
         widget.hitAreaSize ?? (widget.withHandle ? 14.0 : 8.0);
     final active = !widget.disabled && (_dragging || _focused || _hovered);
-    final lineColor = active
-        ? colors.ring
-        : (widget.color ?? colors.border);
+    final lineColor = active ? colors.ring : (widget.color ?? colors.border);
 
     final cursor = widget.disabled
         ? SystemMouseCursors.basic
         : (isHorizontal
-            ? SystemMouseCursors.resizeColumn
-            : SystemMouseCursors.resizeRow);
+              ? SystemMouseCursors.resizeColumn
+              : SystemMouseCursors.resizeRow);
 
     final dividerLine = SizedBox(
       width: isHorizontal ? 1.0 : double.infinity,
@@ -837,7 +849,9 @@ class _ShadResizableHandleState extends State<ShadResizableHandle> {
           ),
         ),
         alignment: Alignment.center,
-        child: isHorizontal ? icon : Transform.rotate(angle: math.pi / 2, child: icon),
+        child: isHorizontal
+            ? icon
+            : Transform.rotate(angle: math.pi / 2, child: icon),
       );
     }
 
@@ -846,10 +860,7 @@ class _ShadResizableHandleState extends State<ShadResizableHandle> {
       height: isHorizontal ? null : stripThickness,
       child: Stack(
         alignment: Alignment.center,
-        children: [
-          dividerLine,
-          ?gripBadge,
-        ],
+        children: [dividerLine, ?gripBadge],
       ),
     );
 

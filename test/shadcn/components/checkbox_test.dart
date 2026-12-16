@@ -11,56 +11,62 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadCheckbox', () {
-    testWidgets('renders unchecked, checked, and indeterminate in light & dark',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
-        await pumpShadApp(
-          tester,
-          const Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 12,
-              children: [
-                ShadCheckbox(key: ValueKey('unchecked')),
-                ShadCheckbox(key: ValueKey('checked'), defaultChecked: true),
-                ShadCheckbox(key: ValueKey('indeterminate'), indeterminate: true),
-              ],
+    testWidgets(
+      'renders unchecked, checked, and indeterminate in light & dark',
+      (tester) async {
+        for (final theme in const [
+          ShadThemeData.light(),
+          ShadThemeData.dark(),
+        ]) {
+          await pumpShadApp(
+            tester,
+            const Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 12,
+                children: [
+                  ShadCheckbox(key: ValueKey('unchecked')),
+                  ShadCheckbox(key: ValueKey('checked'), defaultChecked: true),
+                  ShadCheckbox(
+                    key: ValueKey('indeterminate'),
+                    indeterminate: true,
+                  ),
+                ],
+              ),
             ),
-          ),
-          theme: theme,
-        );
+            theme: theme,
+          );
 
-        expect(
-          find.descendant(
-            of: find.byKey(const ValueKey('unchecked')),
-            matching: find.byType(ShadIcon),
-          ),
-          findsNothing,
-        );
+          expect(
+            find.descendant(
+              of: find.byKey(const ValueKey('unchecked')),
+              matching: find.byType(ShadIcon),
+            ),
+            findsNothing,
+          );
 
-        final checkIcon = tester.widget<ShadIcon>(
-          find.descendant(
-            of: find.byKey(const ValueKey('checked')),
-            matching: find.byType(ShadIcon),
-          ),
-        );
-        expect(checkIcon.icon, ShadIconData.check);
+          final checkIcon = tester.widget<ShadIcon>(
+            find.descendant(
+              of: find.byKey(const ValueKey('checked')),
+              matching: find.byType(ShadIcon),
+            ),
+          );
+          expect(checkIcon.icon, ShadIconData.check);
 
-        final minusIcon = tester.widget<ShadIcon>(
-          find.descendant(
-            of: find.byKey(const ValueKey('indeterminate')),
-            matching: find.byType(ShadIcon),
-          ),
-        );
-        expect(minusIcon.icon, ShadIconData.minus);
-      }
-    });
+          final minusIcon = tester.widget<ShadIcon>(
+            find.descendant(
+              of: find.byKey(const ValueKey('indeterminate')),
+              matching: find.byType(ShadIcon),
+            ),
+          );
+          expect(minusIcon.icon, ShadIconData.minus);
+        }
+      },
+    );
 
-    testWidgets('toggles uncontrolled state on tap and fires onChanged',
-        (tester) async {
+    testWidgets('toggles uncontrolled state on tap and fires onChanged', (
+      tester,
+    ) async {
       final changes = <bool?>[];
 
       await pumpShadApp(
@@ -116,31 +122,31 @@ void main() {
       expect(find.byType(ShadIcon), findsNothing);
     });
 
-    testWidgets('supports tristate cycling false -> true -> null -> false',
-        (tester) async {
+    testWidgets('supports tristate cycling false -> true -> null -> false', (
+      tester,
+    ) async {
       final seen = <bool?>[];
 
       await pumpShadApp(
         tester,
-        Center(
-          child: ShadCheckbox(
-            tristate: true,
-            onChanged: seen.add,
-          ),
-        ),
+        Center(child: ShadCheckbox(tristate: true, onChanged: seen.add)),
       );
 
       await tester.tap(find.byType(ShadCheckbox));
       await tester.pumpAndSettle();
       expect(seen, [true]);
-      expect(tester.widget<ShadIcon>(find.byType(ShadIcon)).icon,
-          ShadIconData.check);
+      expect(
+        tester.widget<ShadIcon>(find.byType(ShadIcon)).icon,
+        ShadIconData.check,
+      );
 
       await tester.tap(find.byType(ShadCheckbox));
       await tester.pumpAndSettle();
       expect(seen, [true, null]);
-      expect(tester.widget<ShadIcon>(find.byType(ShadIcon)).icon,
-          ShadIconData.minus);
+      expect(
+        tester.widget<ShadIcon>(find.byType(ShadIcon)).icon,
+        ShadIconData.minus,
+      );
 
       final mixedSemantics = tester.getSemantics(find.byType(ShadCheckbox));
       expect(mixedSemantics.flagsCollection.isChecked, CheckedState.mixed);
@@ -151,8 +157,9 @@ void main() {
       expect(find.byType(ShadIcon), findsNothing);
     });
 
-    testWidgets('toggles with Space and Enter keys when focused',
-        (tester) async {
+    testWidgets('toggles with Space and Enter keys when focused', (
+      tester,
+    ) async {
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
       final changes = <bool?>[];
@@ -160,10 +167,7 @@ void main() {
       await pumpShadApp(
         tester,
         Center(
-          child: ShadCheckbox(
-            focusNode: focusNode,
-            onChanged: changes.add,
-          ),
+          child: ShadCheckbox(focusNode: focusNode, onChanged: changes.add),
         ),
       );
 
@@ -210,8 +214,9 @@ void main() {
       await tester.pump();
       expect(taps, 0);
 
-      final disabledSemantics =
-          tester.getSemantics(find.byKey(const ValueKey('disabled')));
+      final disabledSemantics = tester.getSemantics(
+        find.byKey(const ValueKey('disabled')),
+      );
       expect(disabledSemantics.flagsCollection.isEnabled, Tristate.isFalse);
 
       expect(

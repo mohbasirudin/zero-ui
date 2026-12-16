@@ -182,8 +182,9 @@ class _ShadPopoverState extends State<ShadPopover> {
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
 
-    final contentConfig =
-        contentWidget is ShadPopoverContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadPopoverContent
+        ? contentWidget
+        : null;
     final effectiveSide = contentConfig?.side ?? widget.side;
     final effectiveAlign = contentConfig?.align ?? widget.align;
     final effectiveSideOffset = contentConfig?.sideOffset ?? widget.sideOffset;
@@ -229,9 +230,9 @@ class ShadPopoverTrigger extends StatelessWidget {
     this.enabled = true,
     this.onTap,
   }) : assert(
-          child != null || builder != null,
-          'Either child or builder must be provided.',
-        );
+         child != null || builder != null,
+         'Either child or builder must be provided.',
+       );
 
   final Widget? child;
   final Widget Function(BuildContext context, VoidCallback toggle)? builder;
@@ -401,10 +402,7 @@ class ShadPopoverContent extends StatelessWidget {
           decoration: BoxDecoration(
             color: backgroundColor ?? colors.popover,
             borderRadius: effectiveRadius,
-            border: Border.all(
-              color: borderColor ?? colors.border,
-              width: 1.0,
-            ),
+            border: Border.all(color: borderColor ?? colors.border, width: 1.0),
             boxShadow: shadows ?? theme.shadows.md,
           ),
           child: ClipRRect(
@@ -414,10 +412,7 @@ class ShadPopoverContent extends StatelessWidget {
                 theme.typography.body,
                 color: colors.popoverForeground,
               ),
-              child: Padding(
-                padding: padding,
-                child: contentBody,
-              ),
+              child: Padding(padding: padding, child: contentBody),
             ),
           ),
         ),
@@ -446,11 +441,7 @@ class ShadPopoverHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = <Widget>[
-      ?title,
-      ?description,
-      ...?children,
-    ];
+    final items = <Widget>[?title, ?description, ...?children];
     final spaced = <Widget>[];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) spaced.add(SizedBox(height: gap));
@@ -520,10 +511,7 @@ class ShadPopoverDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.muted,
-          color: theme.colors.mutedForeground,
-        )
+        .resolve(theme.typography.muted, color: theme.colors.mutedForeground)
         .merge(style);
 
     return DefaultTextStyle.merge(

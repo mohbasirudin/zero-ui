@@ -5,8 +5,9 @@ import 'package:zero_ui/zero_ui.dart';
 import 'shadcn/test_helpers.dart';
 
 void main() {
-  testWidgets('zero_ui barrel exports shadcn theme and components cleanly',
-      (tester) async {
+  testWidgets('zero_ui barrel exports shadcn theme and components cleanly', (
+    tester,
+  ) async {
     var pressed = false;
     await pumpShadApp(
       tester,
@@ -30,17 +31,13 @@ void main() {
                 ),
                 const SizedBox(height: 8),
                 const ShadCodeBlock(
-                  children: [
-                    ShadCodeBlockContent(code: 'print("hello");'),
-                  ],
+                  children: [ShadCodeBlockContent(code: 'print("hello");')],
                 ),
                 const SizedBox(height: 8),
                 const ShadTrace(
                   children: [
                     ShadTraceLine(
-                      children: [
-                        ShadTraceTitle(child: Text('Ready')),
-                      ],
+                      children: [ShadTraceTitle(child: Text('Ready'))],
                     ),
                   ],
                 ),

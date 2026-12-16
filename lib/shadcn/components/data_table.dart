@@ -23,10 +23,7 @@ export 'table.dart'
         ShadTableRow;
 
 /// Sort ordering direction for [ShadDataTable].
-enum ShadSortDirection {
-  ascending,
-  descending,
-}
+enum ShadSortDirection { ascending, descending }
 
 /// Active sort state for a single column in [ShadDataTable].
 @immutable
@@ -232,11 +229,7 @@ class ShadDataTableColumnHeader extends StatelessWidget {
     final effectiveHide = onHide ?? scope?.onHide;
 
     if (!effectiveSortable) {
-      return Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      );
+      return Text(title, maxLines: 1, overflow: TextOverflow.ellipsis);
     }
 
     final sortIcon = switch (effectiveDirection) {
@@ -245,8 +238,13 @@ class ShadDataTableColumnHeader extends StatelessWidget {
       null => ShadIconData.arrowUpDown,
     };
 
-    final sortSemantic = semanticLabel ??
-        '$title${effectiveDirection == ShadSortDirection.ascending ? ', sorted ascending' : effectiveDirection == ShadSortDirection.descending ? ', sorted descending' : ''}';
+    final sortSemantic =
+        semanticLabel ??
+        '$title${effectiveDirection == ShadSortDirection.ascending
+            ? ', sorted ascending'
+            : effectiveDirection == ShadSortDirection.descending
+            ? ', sorted descending'
+            : ''}';
 
     if (!useMenu) {
       return ShadButton(
@@ -285,8 +283,9 @@ class ShadDataTableColumnHeader extends StatelessWidget {
           trailing: ShadIcon(
             sortIcon,
             size: 14.0,
-            color:
-                effectiveDirection != null ? c.foreground : c.mutedForeground,
+            color: effectiveDirection != null
+                ? c.foreground
+                : c.mutedForeground,
           ),
           child: Text(title),
         ),
@@ -381,32 +380,24 @@ class ShadDataTableViewOptions extends StatelessWidget {
 }
 
 class _DoubleChevronIcon extends StatelessWidget {
-  const _DoubleChevronIcon({
-    required this.pointingRight,
-    required this.size,
-  });
+  const _DoubleChevronIcon({required this.pointingRight, required this.size});
 
   final bool pointingRight;
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final iconData =
-        pointingRight ? ShadIconData.chevronRight : ShadIconData.chevronLeft;
+    final iconData = pointingRight
+        ? ShadIconData.chevronRight
+        : ShadIconData.chevronLeft;
     return SizedBox(
       width: size + 4.0,
       height: size,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Positioned(
-            left: 0,
-            child: ShadIcon(iconData, size: size),
-          ),
-          Positioned(
-            right: 0,
-            child: ShadIcon(iconData, size: size),
-          ),
+          Positioned(left: 0, child: ShadIcon(iconData, size: size)),
+          Positioned(right: 0, child: ShadIcon(iconData, size: size)),
         ],
       ),
     );
@@ -488,24 +479,16 @@ class ShadDataTablePagination extends StatelessWidget {
       color: c.mutedForeground,
     );
     final strongStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 13.0,
-        fontWeight: FontWeight.w500,
-        height: 1.3,
-      ),
+      const TextStyle(fontSize: 13.0, fontWeight: FontWeight.w500, height: 1.3),
       color: c.foreground,
     );
 
-    final selectionText = selectionCountBuilder?.call(
-          selectedRowCount,
-          totalRows,
-        ) ??
+    final selectionText =
+        selectionCountBuilder?.call(selectedRowCount, totalRows) ??
         '$selectedRowCount of $totalRows row(s) selected.';
 
-    final pageText = pageIndicatorBuilder?.call(
-          safePageIndex + 1,
-          safePageCount,
-        ) ??
+    final pageText =
+        pageIndicatorBuilder?.call(safePageIndex + 1, safePageCount) ??
         'Page ${safePageIndex + 1} of $safePageCount';
 
     final effectiveOptions = pageSizeOptions.contains(pageSize)
@@ -538,10 +521,7 @@ class ShadDataTablePagination extends StatelessWidget {
                     minWidth: 72.0,
                     children: [
                       for (final opt in effectiveOptions)
-                        ShadSelectItem<int>(
-                          value: opt,
-                          label: '$opt',
-                        ),
+                        ShadSelectItem<int>(value: opt, label: '$opt'),
                     ],
                   ),
                 ],
@@ -568,8 +548,9 @@ class ShadDataTablePagination extends StatelessWidget {
               size: ShadButtonSize.iconSm,
               disabled: !canPrev,
               semanticLabel: previousPageSemanticLabel,
-              onPressed:
-                  canPrev ? () => onPageChanged?.call(safePageIndex - 1) : null,
+              onPressed: canPrev
+                  ? () => onPageChanged?.call(safePageIndex - 1)
+                  : null,
               child: ShadIcon(
                 isRtl ? ShadIconData.chevronRight : ShadIconData.chevronLeft,
                 size: 14.0,
@@ -581,8 +562,9 @@ class ShadDataTablePagination extends StatelessWidget {
               size: ShadButtonSize.iconSm,
               disabled: !canNext,
               semanticLabel: nextPageSemanticLabel,
-              onPressed:
-                  canNext ? () => onPageChanged?.call(safePageIndex + 1) : null,
+              onPressed: canNext
+                  ? () => onPageChanged?.call(safePageIndex + 1)
+                  : null,
               child: ShadIcon(
                 isRtl ? ShadIconData.chevronLeft : ShadIconData.chevronRight,
                 size: 14.0,
@@ -777,15 +759,15 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
   late Set<Object> _internalSelectedKeys;
   late Map<String, bool> _internalVisibility;
 
-  ShadDataTableSortState? get _currentSort =>
-      widget.sortState ?? _internalSort;
+  ShadDataTableSortState? get _currentSort => widget.sortState ?? _internalSort;
   String get _currentFilter => widget.filterValue ?? _internalFilter;
   int get _currentPageSize => widget.pageSize ?? _internalPageSize;
   int get _currentPageIndex => widget.pageIndex ?? _internalPageIndex;
   Map<String, bool> get _currentVisibility =>
       widget.columnVisibility ?? _internalVisibility;
 
-  Object _keyOf(T item) => widget.rowId != null ? widget.rowId!(item) : item as Object;
+  Object _keyOf(T item) =>
+      widget.rowId != null ? widget.rowId!(item) : item as Object;
 
   Set<Object> get _currentSelectedKeys {
     if (widget.selectedRows != null) {
@@ -819,7 +801,8 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
     } else if (widget.sortState != null) {
       _internalSort = widget.sortState;
     }
-    if (widget.filterValue != null && widget.filterValue != _filterController.text) {
+    if (widget.filterValue != null &&
+        widget.filterValue != _filterController.text) {
       _internalFilter = widget.filterValue!;
       _filterController.text = widget.filterValue!;
     }
@@ -921,7 +904,9 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
     if (widget.columnVisibility == null) {
       setState(() => _internalVisibility = next);
     }
-    widget.onColumnVisibilityChanged?.call(Map<String, bool>.unmodifiable(next));
+    widget.onColumnVisibilityChanged?.call(
+      Map<String, bool>.unmodifiable(next),
+    );
   }
 
   void _emitSelectionKeys(Set<Object> nextKeys) {
@@ -971,11 +956,11 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
 
     final targetColumns = widget.filterColumnId != null
         ? widget.columns
-            .where((col) => col.id == widget.filterColumnId)
-            .toList()
+              .where((col) => col.id == widget.filterColumnId)
+              .toList()
         : widget.columns
-            .where((col) => col.filterable && col.accessor != null)
-            .toList();
+              .where((col) => col.filterable && col.accessor != null)
+              .toList();
 
     if (targetColumns.isEmpty) return List<T>.from(widget.data);
 
@@ -1035,7 +1020,8 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final c = theme.colors;
-    final dir = widget.textDirection ??
+    final dir =
+        widget.textDirection ??
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
 
@@ -1044,10 +1030,12 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
     final totalFiltered = sorted.length;
 
     final safePageSize = math.max(1, _currentPageSize);
-    final pageCount =
-        widget.paginated ? math.max(1, (totalFiltered / safePageSize).ceil()) : 1;
-    final safePageIndex =
-        widget.paginated ? _currentPageIndex.clamp(0, pageCount - 1) : 0;
+    final pageCount = widget.paginated
+        ? math.max(1, (totalFiltered / safePageSize).ceil())
+        : 1;
+    final safePageIndex = widget.paginated
+        ? _currentPageIndex.clamp(0, pageCount - 1)
+        : 0;
 
     final List<T> pageRows;
     if (widget.paginated) {
@@ -1058,22 +1046,27 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
       pageRows = sorted;
     }
 
-    final visibleColumns =
-        widget.columns.where(_isColumnVisible).toList(growable: false);
-    final hideableColumns =
-        widget.columns.where((col) => col.hideable).toList(growable: false);
+    final visibleColumns = widget.columns
+        .where(_isColumnVisible)
+        .toList(growable: false);
+    final hideableColumns = widget.columns
+        .where((col) => col.hideable)
+        .toList(growable: false);
 
     final selectedKeys = _currentSelectedKeys;
-    final filteredSelectedCount =
-        sorted.where((item) => selectedKeys.contains(_keyOf(item))).length;
-    final selectedOnPageCount =
-        pageRows.where((item) => selectedKeys.contains(_keyOf(item))).length;
+    final filteredSelectedCount = sorted
+        .where((item) => selectedKeys.contains(_keyOf(item)))
+        .length;
+    final selectedOnPageCount = pageRows
+        .where((item) => selectedKeys.contains(_keyOf(item)))
+        .length;
     final allPageSelected =
         pageRows.isNotEmpty && selectedOnPageCount == pageRows.length;
     final somePageSelected = selectedOnPageCount > 0 && !allPageSelected;
 
     final hasActionsCol = widget.rowActionsBuilder != null;
-    final totalRenderCols = (widget.selectable ? 1 : 0) +
+    final totalRenderCols =
+        (widget.selectable ? 1 : 0) +
         visibleColumns.length +
         (hasActionsCol ? 1 : 0);
 
@@ -1097,8 +1090,9 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
     }
 
     for (final col in visibleColumns) {
-      final colSortDir =
-          _currentSort?.columnId == col.id ? _currentSort!.direction : null;
+      final colSortDir = _currentSort?.columnId == col.id
+          ? _currentSort!.direction
+          : null;
       final Widget headerContent;
       if (col.headerBuilder != null) {
         headerContent = _ShadDataColumnScope(
@@ -1162,7 +1156,8 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
             ShadTableCell(
               colSpan: math.max(1, totalRenderCols),
               alignment: Alignment.center,
-              child: widget.emptyState ??
+              child:
+                  widget.emptyState ??
                   SizedBox(
                     height: 96.0,
                     child: Center(
@@ -1233,7 +1228,9 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
         bodyRows.add(
           ShadTableRow(
             selected: isSelected,
-            onTap: widget.onRowTap != null ? () => widget.onRowTap!(item) : null,
+            onTap: widget.onRowTap != null
+                ? () => widget.onRowTap!(item)
+                : null,
             children: rowCells,
           ),
         );
@@ -1242,7 +1239,8 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
 
     final shouldShowViewOptions =
         widget.showColumnVisibility && hideableColumns.isNotEmpty;
-    final shouldShowToolbar = widget.showToolbar ??
+    final shouldShowToolbar =
+        widget.showToolbar ??
         (widget.filterable ||
             shouldShowViewOptions ||
             widget.toolbarTrailing != null);
@@ -1276,7 +1274,8 @@ class _ShadDataTableState<T> extends State<ShadDataTable<T>> {
                   )
                 else
                   const SizedBox.shrink(),
-                if (widget.toolbarTrailing != null || shouldShowViewOptions) ...[
+                if (widget.toolbarTrailing != null ||
+                    shouldShowViewOptions) ...[
                   const SizedBox(width: 12.0),
                   Row(
                     mainAxisSize: MainAxisSize.min,

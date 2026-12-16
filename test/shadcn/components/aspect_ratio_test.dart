@@ -7,8 +7,9 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadAspectRatio', () {
-    testWidgets('enforces 16/9, 1/1, and 9/16 aspect ratios accurately',
-        (tester) async {
+    testWidgets('enforces 16/9, 1/1, and 9/16 aspect ratios accurately', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const SingleChildScrollView(
@@ -46,57 +47,61 @@ void main() {
       expect(squareSize.width, closeTo(120.0, 0.01));
       expect(squareSize.height, closeTo(120.0, 0.01));
 
-      final portraitSize =
-          tester.getSize(find.byKey(const ValueKey('portrait')));
+      final portraitSize = tester.getSize(
+        find.byKey(const ValueKey('portrait')),
+      );
       expect(portraitSize.width, closeTo(90.0, 0.01));
       expect(portraitSize.height, closeTo(160.0, 0.01));
     });
 
-    testWidgets('applies backgroundColor, borderRadius clipping, and maxWidth',
-        (tester) async {
-      const radius = BorderRadius.all(Radius.circular(10));
-      const bg = Color(0xFFF5F5F5);
+    testWidgets(
+      'applies backgroundColor, borderRadius clipping, and maxWidth',
+      (tester) async {
+        const radius = BorderRadius.all(Radius.circular(10));
+        const bg = Color(0xFFF5F5F5);
 
-      await pumpShadApp(
-        tester,
-        const Center(
-          child: ShadAspectRatio(
-            ratio: 16 / 9,
-            maxWidth: 200,
-            backgroundColor: bg,
-            borderRadius: radius,
-            semanticLabel: 'Hero photo',
-            child: Text('Photo'),
+        await pumpShadApp(
+          tester,
+          const Center(
+            child: ShadAspectRatio(
+              ratio: 16 / 9,
+              maxWidth: 200,
+              backgroundColor: bg,
+              borderRadius: radius,
+              semanticLabel: 'Hero photo',
+              child: Text('Photo'),
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Photo'), findsOneWidget);
-      expect(find.byType(ClipRRect), findsOneWidget);
+        expect(find.text('Photo'), findsOneWidget);
+        expect(find.byType(ClipRRect), findsOneWidget);
 
-      final clip = tester.widget<ClipRRect>(find.byType(ClipRRect));
-      expect(clip.borderRadius, radius);
+        final clip = tester.widget<ClipRRect>(find.byType(ClipRRect));
+        expect(clip.borderRadius, radius);
 
-      final decorated = tester.widget<DecoratedBox>(
-        find.descendant(
-          of: find.byType(ShadAspectRatio),
-          matching: find.byType(DecoratedBox),
-        ),
-      );
-      final boxDeco = decorated.decoration as BoxDecoration;
-      expect(boxDeco.color, bg);
-      expect(boxDeco.borderRadius, radius);
+        final decorated = tester.widget<DecoratedBox>(
+          find.descendant(
+            of: find.byType(ShadAspectRatio),
+            matching: find.byType(DecoratedBox),
+          ),
+        );
+        final boxDeco = decorated.decoration as BoxDecoration;
+        expect(boxDeco.color, bg);
+        expect(boxDeco.borderRadius, radius);
 
-      final size = tester.getSize(find.byType(ShadAspectRatio));
-      expect(size.width, lessThanOrEqualTo(200.0));
-      expect(size.width / size.height, closeTo(16 / 9, 0.01));
+        final size = tester.getSize(find.byType(ShadAspectRatio));
+        expect(size.width, lessThanOrEqualTo(200.0));
+        expect(size.width / size.height, closeTo(16 / 9, 0.01));
 
-      final semantics = tester.getSemantics(find.byType(ShadAspectRatio));
-      expect(semantics.label, contains('Hero photo'));
-    });
+        final semantics = tester.getSemantics(find.byType(ShadAspectRatio));
+        expect(semantics.label, contains('Hero photo'));
+      },
+    );
 
-    testWidgets('supports custom decoration, Clip.none, RTL, and dark theme',
-        (tester) async {
+    testWidgets('supports custom decoration, Clip.none, RTL, and dark theme', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(

@@ -54,12 +54,12 @@ class ShadProgress extends StatelessWidget {
     this.curve = Curves.easeInOut,
     this.semanticLabel,
     this.semanticValue,
-  })  : assert(max > 0, 'max must be greater than zero.'),
-        assert(height > 0, 'height must be greater than zero.'),
-        assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+  }) : assert(max > 0, 'max must be greater than zero.'),
+       assert(height > 0, 'height must be greater than zero.'),
+       assert(
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Current progress value in `0..max`. When `null` (or when [indeterminate]
   /// is `true`), renders a continuous indeterminate animation.
@@ -120,12 +120,13 @@ class ShadProgress extends StatelessWidget {
     final effectiveBg =
         backgroundColor ?? theme.colors.primary.withValues(alpha: 0.2);
     final effectiveIndicator = indicatorColor ?? theme.colors.primary;
-    final effectiveRadius =
-        (borderRadius ?? theme.radii.borderRadiusFull).resolve(textDirection);
+    final effectiveRadius = (borderRadius ?? theme.radii.borderRadiusFull)
+        .resolve(textDirection);
 
     final isIndeterminate = _isIndeterminate;
-    final double? fraction =
-        isIndeterminate ? null : (value! / max).clamp(0.0, 1.0);
+    final double? fraction = isIndeterminate
+        ? null
+        : (value! / max).clamp(0.0, 1.0);
 
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -157,10 +158,7 @@ class ShadProgress extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         height: height,
-        child: ColoredBox(
-          color: effectiveBg,
-          child: indicator,
-        ),
+        child: ColoredBox(color: effectiveBg, child: indicator),
       ),
     );
 
@@ -195,7 +193,8 @@ class ShadProgress extends StatelessWidget {
             children: [header, track],
           );
 
-    final computedSemanticValue = semanticValue ??
+    final computedSemanticValue =
+        semanticValue ??
         (isIndeterminate ? null : '${(fraction! * 100).round()}%');
 
     return Semantics(
@@ -215,15 +214,11 @@ class ShadProgress extends StatelessWidget {
 /// Descriptive label paired with [ShadProgress], matching shadcn/ui's
 /// `ProgressLabel`.
 class ShadProgressLabel extends StatelessWidget {
-  const ShadProgressLabel({
-    super.key,
-    this.child,
-    this.text,
-    this.style,
-  }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+  const ShadProgressLabel({super.key, this.child, this.text, this.style})
+    : assert(
+        (child != null) != (text != null),
+        'Provide either child or text, but not both.',
+      );
 
   final Widget? child;
   final String? text;
@@ -256,7 +251,7 @@ class ShadProgressValue extends StatelessWidget {
   /// Custom builder receiving `(context, value, max)` for complete control
   /// (e.g., localized numerals or custom markup).
   final Widget Function(BuildContext context, double? value, double max)?
-      builder;
+  builder;
 
   /// Optional text formatter receiving `(value, max)`.
   final String Function(double? value, double max)? formatter;

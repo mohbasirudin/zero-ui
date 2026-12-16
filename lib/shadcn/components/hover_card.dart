@@ -239,10 +239,12 @@ class _ShadHoverCardState extends State<ShadHoverCard> {
   Widget build(BuildContext context) {
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
-    final triggerConfig =
-        triggerWidget is ShadHoverCardTrigger ? triggerWidget : null;
-    final contentConfig =
-        contentWidget is ShadHoverCardContent ? contentWidget : null;
+    final triggerConfig = triggerWidget is ShadHoverCardTrigger
+        ? triggerWidget
+        : null;
+    final contentConfig = contentWidget is ShadHoverCardContent
+        ? contentWidget
+        : null;
 
     final effectiveOpenDelay = triggerConfig?.openDelay ?? widget.openDelay;
     final effectiveCloseDelay = triggerConfig?.closeDelay ?? widget.closeDelay;
@@ -345,9 +347,9 @@ class ShadHoverCardContent extends StatelessWidget {
     this.textDirection,
     this.semanticLabel,
   }) : assert(
-          child != null || children != null,
-          'Provide either child or children.',
-        );
+         child != null || children != null,
+         'Provide either child or children.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -413,10 +415,7 @@ class ShadHoverCardContent extends StatelessWidget {
           decoration: BoxDecoration(
             color: backgroundColor ?? colors.popover,
             borderRadius: effectiveRadius,
-            border: Border.all(
-              color: borderColor ?? colors.border,
-              width: 1.0,
-            ),
+            border: Border.all(color: borderColor ?? colors.border, width: 1.0),
             boxShadow: shadows ?? theme.shadows.md,
           ),
           child: ClipRRect(
@@ -426,10 +425,7 @@ class ShadHoverCardContent extends StatelessWidget {
                 theme.typography.body,
                 color: colors.popoverForeground,
               ),
-              child: Padding(
-                padding: padding,
-                child: body,
-              ),
+              child: Padding(padding: padding, child: body),
             ),
           ),
         ),
@@ -437,10 +433,7 @@ class ShadHoverCardContent extends StatelessWidget {
     );
 
     if (textDirection != null) {
-      surface = Directionality(
-        textDirection: textDirection!,
-        child: surface,
-      );
+      surface = Directionality(textDirection: textDirection!, child: surface);
     }
 
     return surface;

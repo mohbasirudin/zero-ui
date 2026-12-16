@@ -7,10 +7,7 @@ import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 
 /// Orientation axis for [ShadSlider].
-enum ShadSliderOrientation {
-  horizontal,
-  vertical,
-}
+enum ShadSliderOrientation { horizontal, vertical }
 
 /// An input where the user selects one or more values from within a given range,
 /// matching the shadcn/ui `Slider` component.
@@ -39,8 +36,8 @@ class ShadSlider extends StatefulWidget {
     this.thumbColor,
     this.thumbSize = 16.0,
     this.trackThickness = 6.0,
-  })  : assert(max >= min, 'max must be greater than or equal to min'),
-        assert(step >= 0, 'step must be non-negative');
+  }) : assert(max >= min, 'max must be greater than or equal to min'),
+       assert(step >= 0, 'step must be non-negative');
 
   /// Controlled thumb values. When non-null, the slider renders these values
   /// and notifies changes via [onChanged] and [onChangeEnd].
@@ -120,7 +117,8 @@ class _ShadSliderState extends State<ShadSlider> {
   @override
   void initState() {
     super.initState();
-    final initial = widget.values ?? widget.defaultValues ?? <double>[widget.min];
+    final initial =
+        widget.values ?? widget.defaultValues ?? <double>[widget.min];
     _internalValues = initial.map(_snapToStep).toList();
     if (_internalValues.isEmpty) {
       _internalValues = <double>[widget.min];
@@ -147,7 +145,9 @@ class _ShadSliderState extends State<ShadSlider> {
   }
 
   void _syncFocusNodes(int count) {
-    final neededOwned = widget.focusNode != null ? math.max(0, count - 1) : count;
+    final neededOwned = widget.focusNode != null
+        ? math.max(0, count - 1)
+        : count;
     while (_ownedFocusNodes.length < neededOwned) {
       _ownedFocusNodes.add(FocusNode());
     }
@@ -229,8 +229,9 @@ class _ShadSliderState extends State<ShadSlider> {
     final current = List<double>.from(_rawValues);
     if (index < 0 || index >= current.length) return null;
     final lowerBound = index > 0 ? current[index - 1] : widget.min;
-    final upperBound =
-        index < current.length - 1 ? current[index + 1] : widget.max;
+    final upperBound = index < current.length - 1
+        ? current[index + 1]
+        : widget.max;
     final clamped = _snapToStep(proposed.clamp(lowerBound, upperBound));
     if (clamped == current[index]) return null;
     current[index] = clamped;
@@ -249,13 +250,13 @@ class _ShadSliderState extends State<ShadSlider> {
     }
   }
 
-  void _handleTrackTap(
-    Offset localPosition,
-    double totalLength,
-    bool isRtl,
-  ) {
+  void _handleTrackTap(Offset localPosition, double totalLength, bool isRtl) {
     if (widget.disabled) return;
-    final targetValue = _valueForLocalPosition(localPosition, totalLength, isRtl);
+    final targetValue = _valueForLocalPosition(
+      localPosition,
+      totalLength,
+      isRtl,
+    );
     final index = _nearestThumbIndex(targetValue, _rawValues);
     _focusNodeForIndex(index).requestFocus();
     final updated = _computeUpdatedValues(index, targetValue);
@@ -266,13 +267,13 @@ class _ShadSliderState extends State<ShadSlider> {
     }
   }
 
-  void _handleDragStart(
-    Offset localPosition,
-    double totalLength,
-    bool isRtl,
-  ) {
+  void _handleDragStart(Offset localPosition, double totalLength, bool isRtl) {
     if (widget.disabled) return;
-    final targetValue = _valueForLocalPosition(localPosition, totalLength, isRtl);
+    final targetValue = _valueForLocalPosition(
+      localPosition,
+      totalLength,
+      isRtl,
+    );
     final index = _nearestThumbIndex(targetValue, _rawValues);
     setState(() => _activeThumbIndex = index);
     _focusNodeForIndex(index).requestFocus();
@@ -282,14 +283,14 @@ class _ShadSliderState extends State<ShadSlider> {
     }
   }
 
-  void _handleDragUpdate(
-    Offset localPosition,
-    double totalLength,
-    bool isRtl,
-  ) {
+  void _handleDragUpdate(Offset localPosition, double totalLength, bool isRtl) {
     if (widget.disabled) return;
     final index = _activeThumbIndex ?? 0;
-    final targetValue = _valueForLocalPosition(localPosition, totalLength, isRtl);
+    final targetValue = _valueForLocalPosition(
+      localPosition,
+      totalLength,
+      isRtl,
+    );
     final updated = _computeUpdatedValues(index, targetValue);
     if (updated != null) {
       _emitChange(updated);
@@ -328,24 +329,25 @@ class _ShadSliderState extends State<ShadSlider> {
       return KeyEventResult.ignored;
     }
 
-    final stepSize =
-        widget.step > 0 ? widget.step : (widget.max - widget.min) / 100.0;
+    final stepSize = widget.step > 0
+        ? widget.step
+        : (widget.max - widget.min) / 100.0;
     final largeStep = stepSize * 10.0;
     final key = event.logicalKey;
 
     if (key == LogicalKeyboardKey.arrowRight) {
       final delta =
           widget.orientation == ShadSliderOrientation.horizontal && isRtl
-              ? -stepSize
-              : stepSize;
+          ? -stepSize
+          : stepSize;
       _stepThumb(index, delta);
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.arrowLeft) {
       final delta =
           widget.orientation == ShadSliderOrientation.horizontal && isRtl
-              ? stepSize
-              : -stepSize;
+          ? stepSize
+          : -stepSize;
       _stepThumb(index, delta);
       return KeyEventResult.handled;
     }
@@ -390,18 +392,19 @@ class _ShadSliderState extends State<ShadSlider> {
     final effectiveActiveColor = widget.activeColor ?? c.primary;
     final effectiveThumbColor = widget.thumbColor ?? c.background;
     final crossExtent = math.max(_hitTargetCrossExtent, widget.thumbSize);
-    final stepSize =
-        widget.step > 0 ? widget.step : (widget.max - widget.min) / 100.0;
+    final stepSize = widget.step > 0
+        ? widget.step
+        : (widget.max - widget.min) / 100.0;
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final totalLength = isHorizontal
             ? (constraints.hasBoundedWidth
-                ? constraints.maxWidth
-                : _defaultHorizontalLength)
+                  ? constraints.maxWidth
+                  : _defaultHorizontalLength)
             : (constraints.hasBoundedHeight
-                ? constraints.maxHeight
-                : _defaultVerticalLength);
+                  ? constraints.maxHeight
+                  : _defaultVerticalLength);
 
         final usableLength = math.max(1.0, totalLength - widget.thumbSize);
         final halfThumb = widget.thumbSize / 2.0;
@@ -475,7 +478,8 @@ class _ShadSliderState extends State<ShadSlider> {
           final centerMain = isHorizontal
               ? halfThumb + (isRtl ? (1.0 - frac) : frac) * usableLength
               : halfThumb + (1.0 - frac) * usableLength;
-          final showRing = !widget.disabled &&
+          final showRing =
+              !widget.disabled &&
               (_activeThumbIndex == i ||
                   _focusedThumbIndex == i ||
                   _hoveredThumbIndex == i);
@@ -497,9 +501,12 @@ class _ShadSliderState extends State<ShadSlider> {
                 value: val.toString(),
                 increasedValue: increasedVal.toString(),
                 decreasedValue: decreasedVal.toString(),
-                onIncrease: widget.disabled ? null : () => _stepThumb(i, stepSize),
-                onDecrease:
-                    widget.disabled ? null : () => _stepThumb(i, -stepSize),
+                onIncrease: widget.disabled
+                    ? null
+                    : () => _stepThumb(i, stepSize),
+                onDecrease: widget.disabled
+                    ? null
+                    : () => _stepThumb(i, -stepSize),
                 child: Focus(
                   focusNode: _focusNodeForIndex(i),
                   canRequestFocus: !widget.disabled,
@@ -515,8 +522,8 @@ class _ShadSliderState extends State<ShadSlider> {
                     cursor: widget.disabled
                         ? SystemMouseCursors.basic
                         : (_activeThumbIndex == i
-                            ? SystemMouseCursors.grabbing
-                            : SystemMouseCursors.grab),
+                              ? SystemMouseCursors.grabbing
+                              : SystemMouseCursors.grab),
                     onEnter: (_) => setState(() => _hoveredThumbIndex = i),
                     onExit: (_) {
                       if (_hoveredThumbIndex == i) {
@@ -549,10 +556,7 @@ class _ShadSliderState extends State<ShadSlider> {
         Widget sliderBody = SizedBox(
           width: isHorizontal ? totalLength : crossExtent,
           height: isHorizontal ? crossExtent : totalLength,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: stackChildren,
-          ),
+          child: Stack(clipBehavior: Clip.none, children: stackChildren),
         );
 
         if (widget.disabled) {
@@ -568,46 +572,50 @@ class _ShadSliderState extends State<ShadSlider> {
             onTapUp: widget.disabled
                 ? null
                 : (details) => _handleTrackTap(
-                      details.localPosition,
-                      totalLength,
-                      isRtl,
-                    ),
+                    details.localPosition,
+                    totalLength,
+                    isRtl,
+                  ),
             onHorizontalDragStart: (!widget.disabled && isHorizontal)
                 ? (details) => _handleDragStart(
-                      details.localPosition,
-                      totalLength,
-                      isRtl,
-                    )
+                    details.localPosition,
+                    totalLength,
+                    isRtl,
+                  )
                 : null,
             onHorizontalDragUpdate: (!widget.disabled && isHorizontal)
                 ? (details) => _handleDragUpdate(
-                      details.localPosition,
-                      totalLength,
-                      isRtl,
-                    )
+                    details.localPosition,
+                    totalLength,
+                    isRtl,
+                  )
                 : null,
-            onHorizontalDragEnd:
-                (!widget.disabled && isHorizontal) ? (_) => _handleDragEnd() : null,
-            onHorizontalDragCancel:
-                (!widget.disabled && isHorizontal) ? _handleDragEnd : null,
+            onHorizontalDragEnd: (!widget.disabled && isHorizontal)
+                ? (_) => _handleDragEnd()
+                : null,
+            onHorizontalDragCancel: (!widget.disabled && isHorizontal)
+                ? _handleDragEnd
+                : null,
             onVerticalDragStart: (!widget.disabled && !isHorizontal)
                 ? (details) => _handleDragStart(
-                      details.localPosition,
-                      totalLength,
-                      isRtl,
-                    )
+                    details.localPosition,
+                    totalLength,
+                    isRtl,
+                  )
                 : null,
             onVerticalDragUpdate: (!widget.disabled && !isHorizontal)
                 ? (details) => _handleDragUpdate(
-                      details.localPosition,
-                      totalLength,
-                      isRtl,
-                    )
+                    details.localPosition,
+                    totalLength,
+                    isRtl,
+                  )
                 : null,
-            onVerticalDragEnd:
-                (!widget.disabled && !isHorizontal) ? (_) => _handleDragEnd() : null,
-            onVerticalDragCancel:
-                (!widget.disabled && !isHorizontal) ? _handleDragEnd : null,
+            onVerticalDragEnd: (!widget.disabled && !isHorizontal)
+                ? (_) => _handleDragEnd()
+                : null,
+            onVerticalDragCancel: (!widget.disabled && !isHorizontal)
+                ? _handleDragEnd
+                : null,
             child: sliderBody,
           ),
         );

@@ -9,12 +9,10 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadNativeSelect', () {
-    testWidgets('renders sizes in light & dark themes and selects via tap',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
+    testWidgets('renders sizes in light & dark themes and selects via tap', (
+      tester,
+    ) async {
+      for (final theme in const [ShadThemeData.light(), ShadThemeData.dark()]) {
         String? selected;
 
         await pumpShadApp(
@@ -87,143 +85,146 @@ void main() {
       }
     });
 
-    testWidgets('supports OptGroups, children alias, and disabled options/groups',
-        (tester) async {
-      String? chosen;
+    testWidgets(
+      'supports OptGroups, children alias, and disabled options/groups',
+      (tester) async {
+        String? chosen;
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadNativeSelect<String>(
-            placeholder: 'Select department',
-            onChanged: (v) => chosen = v,
-            children: const [
-              ShadNativeSelectOption(value: 'general', label: 'General'),
-              ShadNativeSelectOptGroup(
-                label: 'Engineering',
-                options: [
-                  ShadNativeSelectOption(value: 'frontend', label: 'Frontend'),
-                  ShadNativeSelectOption(
-                    value: 'backend',
-                    label: 'Backend',
-                    disabled: true,
-                  ),
-                ],
-              ),
-              ShadNativeSelectOptGroup(
-                label: 'Archived',
-                disabled: true,
-                options: [
-                  ShadNativeSelectOption(value: 'legacy', label: 'Legacy'),
-                ],
-              ),
-            ],
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadNativeSelect<String>(
+              placeholder: 'Select department',
+              onChanged: (v) => chosen = v,
+              children: const [
+                ShadNativeSelectOption(value: 'general', label: 'General'),
+                ShadNativeSelectOptGroup(
+                  label: 'Engineering',
+                  options: [
+                    ShadNativeSelectOption(
+                      value: 'frontend',
+                      label: 'Frontend',
+                    ),
+                    ShadNativeSelectOption(
+                      value: 'backend',
+                      label: 'Backend',
+                      disabled: true,
+                    ),
+                  ],
+                ),
+                ShadNativeSelectOptGroup(
+                  label: 'Archived',
+                  disabled: true,
+                  options: [
+                    ShadNativeSelectOption(value: 'legacy', label: 'Legacy'),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Select department'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Select department'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Engineering'), findsOneWidget);
-      expect(find.text('Archived'), findsOneWidget);
-      expect(find.text('Frontend'), findsOneWidget);
-      expect(find.text('Backend'), findsOneWidget);
-      expect(find.text('Legacy'), findsOneWidget);
+        expect(find.text('Engineering'), findsOneWidget);
+        expect(find.text('Archived'), findsOneWidget);
+        expect(find.text('Frontend'), findsOneWidget);
+        expect(find.text('Backend'), findsOneWidget);
+        expect(find.text('Legacy'), findsOneWidget);
 
-      // Tapping disabled option does not select or close
-      await tester.tap(find.text('Backend'));
-      await tester.pumpAndSettle();
-      expect(chosen, isNull);
-      expect(find.text('Frontend'), findsOneWidget);
+        // Tapping disabled option does not select or close
+        await tester.tap(find.text('Backend'));
+        await tester.pumpAndSettle();
+        expect(chosen, isNull);
+        expect(find.text('Frontend'), findsOneWidget);
 
-      // Tapping option in disabled optgroup does nothing
-      await tester.tap(find.text('Legacy'));
-      await tester.pumpAndSettle();
-      expect(chosen, isNull);
+        // Tapping option in disabled optgroup does nothing
+        await tester.tap(find.text('Legacy'));
+        await tester.pumpAndSettle();
+        expect(chosen, isNull);
 
-      // Tapping enabled option selects it
-      await tester.tap(find.text('Frontend'));
-      await tester.pumpAndSettle();
-      expect(chosen, 'frontend');
-    });
+        // Tapping enabled option selects it
+        await tester.tap(find.text('Frontend'));
+        await tester.pumpAndSettle();
+        expect(chosen, 'frontend');
+      },
+    );
 
-    testWidgets('supports controlled value and keyboard open/navigate/select/escape',
-        (tester) async {
-      String? value = 'apple';
-      final focusNode = FocusNode();
-      addTearDown(focusNode.dispose);
+    testWidgets(
+      'supports controlled value and keyboard open/navigate/select/escape',
+      (tester) async {
+        String? value = 'apple';
+        final focusNode = FocusNode();
+        addTearDown(focusNode.dispose);
 
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            return Center(
-              child: ShadNativeSelect<String>(
-                value: value,
-                focusNode: focusNode,
-                onChanged: (v) => setState(() => value = v),
-                options: const [
-                  ShadNativeSelectOption(value: 'apple', label: 'Apple'),
-                  ShadNativeSelectOption(
-                    value: 'disabled',
-                    label: 'Disabled Fruit',
-                    disabled: true,
-                  ),
-                  ShadNativeSelectOption(value: 'banana', label: 'Banana'),
-                  ShadNativeSelectOption(value: 'cherry', label: 'Cherry'),
-                ],
-              ),
-            );
-          },
-        ),
-      );
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              return Center(
+                child: ShadNativeSelect<String>(
+                  value: value,
+                  focusNode: focusNode,
+                  onChanged: (v) => setState(() => value = v),
+                  options: const [
+                    ShadNativeSelectOption(value: 'apple', label: 'Apple'),
+                    ShadNativeSelectOption(
+                      value: 'disabled',
+                      label: 'Disabled Fruit',
+                      disabled: true,
+                    ),
+                    ShadNativeSelectOption(value: 'banana', label: 'Banana'),
+                    ShadNativeSelectOption(value: 'cherry', label: 'Cherry'),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
 
-      focusNode.requestFocus();
-      await tester.pump();
+        focusNode.requestFocus();
+        await tester.pump();
 
-      // Open menu with Enter
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(find.text('Cherry'), findsOneWidget);
+        // Open menu with Enter
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(find.text('Cherry'), findsOneWidget);
 
-      // Escape closes without changing value
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(find.text('Cherry'), findsNothing);
-      expect(value, 'apple');
+        // Escape closes without changing value
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(find.text('Cherry'), findsNothing);
+        expect(value, 'apple');
 
-      // Re-open with ArrowDown, move down skipping 'disabled' -> 'banana', select with Enter
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pumpAndSettle();
-      expect(find.text('Banana'), findsOneWidget);
+        // Re-open with ArrowDown, move down skipping 'disabled' -> 'banana', select with Enter
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+        expect(find.text('Banana'), findsOneWidget);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(value, 'banana');
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(value, 'banana');
 
-      // Re-open and press End -> selects 'cherry'
-      await tester.sendKeyEvent(LogicalKeyboardKey.space);
-      await tester.pumpAndSettle();
-      await tester.sendKeyEvent(LogicalKeyboardKey.end);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(value, 'cherry');
-    });
+        // Re-open and press End -> selects 'cherry'
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.end);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(value, 'cherry');
+      },
+    );
 
     testWidgets('dismisses popup on outside tap', (tester) async {
       await pumpShadApp(
         tester,
         const Stack(
           children: [
-            Positioned(
-              left: 20,
-              top: 20,
-              child: Text('Outside Area'),
-            ),
+            Positioned(left: 20, top: 20, child: Text('Outside Area')),
             Center(
               child: ShadNativeSelect<String>(
                 placeholder: 'Pick one',
@@ -260,18 +261,14 @@ void main() {
               disabled: true,
               placeholder: 'Disabled',
               onChanged: (_) => changed = true,
-              options: const [
-                ShadNativeSelectOption(value: 'a', label: 'A'),
-              ],
+              options: const [ShadNativeSelectOption(value: 'a', label: 'A')],
             ),
             const SizedBox(height: 12),
             const ShadNativeSelect<String>(
               key: ValueKey('invalid'),
               invalid: true,
               placeholder: 'Error state',
-              options: [
-                ShadNativeSelectOption(value: 'a', label: 'A'),
-              ],
+              options: [ShadNativeSelectOption(value: 'a', label: 'A')],
             ),
           ],
         ),

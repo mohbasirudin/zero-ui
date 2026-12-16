@@ -81,18 +81,18 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
   ];
 
   List<ShowcaseEntry> get _allEntries => [
-        for (final cat in _categories) ...cat.entries,
-      ];
+    for (final cat in _categories) ...cat.entries,
+  ];
 
   List<ShowcaseEntry> get _visibleEntries {
     final base = _selectedCategoryId == 'all'
         ? _allEntries
         : _categories
-            .firstWhere(
-              (c) => c.id == _selectedCategoryId,
-              orElse: () => _categories.first,
-            )
-            .entries;
+              .firstWhere(
+                (c) => c.id == _selectedCategoryId,
+                orElse: () => _categories.first,
+              )
+              .entries;
 
     final q = _searchQuery.trim().toLowerCase();
     if (q.isEmpty) return base;
@@ -193,8 +193,9 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
                                         setState(
                                           () => _selectedCategoryId = 'all',
                                         );
-                                        final scope =
-                                            ShadSidebar.maybeOf(context);
+                                        final scope = ShadSidebar.maybeOf(
+                                          context,
+                                        );
                                         if (scope != null && scope.isMobile) {
                                           scope.setOpenMobile(false);
                                         }
@@ -208,17 +209,16 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
                                   ShadSidebarMenuItem(
                                     children: [
                                       ShadSidebarMenuButton(
-                                        isActive:
-                                            _selectedCategoryId == cat.id,
+                                        isActive: _selectedCategoryId == cat.id,
                                         tooltip: cat.label,
                                         leading: ShadIcon(cat.icon, size: 16),
                                         onPressed: () {
                                           setState(
-                                            () =>
-                                                _selectedCategoryId = cat.id,
+                                            () => _selectedCategoryId = cat.id,
                                           );
-                                          final scope =
-                                              ShadSidebar.maybeOf(context);
+                                          final scope = ShadSidebar.maybeOf(
+                                            context,
+                                          );
                                           if (scope != null && scope.isMobile) {
                                             scope.setOpenMobile(false);
                                           }
@@ -255,8 +255,7 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
                               setState(() => _searchQuery = q),
                           onToggleDark: () =>
                               setState(() => _isDark = !_isDark),
-                          onToggleRtl: () =>
-                              setState(() => _isRtl = !_isRtl),
+                          onToggleRtl: () => setState(() => _isRtl = !_isRtl),
                           onPreviewWidthChanged: (w) =>
                               setState(() => _previewMaxWidth = w),
                         ),
@@ -280,8 +279,7 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
                                             text: 'No matching widgets',
                                           ),
                                           ShadEmptyDescription(
-                                            text:
-                                                'Try clearing or changing your search query.',
+                                            text: 'Try clearing or changing your search query.',
                                           ),
                                         ],
                                       ),

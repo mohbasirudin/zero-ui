@@ -23,24 +23,19 @@ class ShadDirectionProvider extends StatelessWidget {
   Widget build(BuildContext context) {
     return _ShadDirectionScope(
       dir: dir,
-      child: Directionality(
-        textDirection: dir,
-        child: child,
-      ),
+      child: Directionality(textDirection: dir, child: child),
     );
   }
 }
 
 class _ShadDirectionScope extends InheritedTheme {
-  const _ShadDirectionScope({
-    required this.dir,
-    required super.child,
-  });
+  const _ShadDirectionScope({required this.dir, required super.child});
 
   final TextDirection dir;
 
   @override
-  bool updateShouldNotify(_ShadDirectionScope oldWidget) => dir != oldWidget.dir;
+  bool updateShouldNotify(_ShadDirectionScope oldWidget) =>
+      dir != oldWidget.dir;
 
   @override
   Widget wrap(BuildContext context, Widget child) {

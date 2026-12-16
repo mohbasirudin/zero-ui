@@ -204,13 +204,13 @@ class _ShadCheckboxState extends State<ShadCheckbox> {
                   strokeWidth: 2.5,
                 )
               : isChecked
-                  ? ShadIcon(
-                      ShadIconData.check,
-                      size: widget.size * 0.75,
-                      color: iconColor,
-                      strokeWidth: 2.5,
-                    )
-                  : const SizedBox.shrink(),
+              ? ShadIcon(
+                  ShadIconData.check,
+                  size: widget.size * 0.75,
+                  color: iconColor,
+                  strokeWidth: 2.5,
+                )
+              : const SizedBox.shrink(),
         );
 
         if (state.disabled) {
@@ -222,10 +222,7 @@ class _ShadCheckboxState extends State<ShadCheckbox> {
     );
 
     if (isIndeterminate) {
-      return Semantics(
-        mixed: true,
-        child: control,
-      );
+      return Semantics(mixed: true, child: control);
     }
 
     return control;

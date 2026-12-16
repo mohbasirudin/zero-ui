@@ -9,12 +9,10 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadToggle', () {
-    testWidgets('renders all variants and sizes in light and dark themes',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
+    testWidgets('renders all variants and sizes in light and dark themes', (
+      tester,
+    ) async {
+      for (final theme in const [ShadThemeData.light(), ShadThemeData.dark()]) {
         await pumpShadApp(
           tester,
           const Wrap(
@@ -52,8 +50,9 @@ void main() {
       }
     });
 
-    testWidgets('toggles uncontrolled state on tap and keyboard Enter/Space',
-        (tester) async {
+    testWidgets('toggles uncontrolled state on tap and keyboard Enter/Space', (
+      tester,
+    ) async {
       final changes = <bool>[];
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
@@ -89,8 +88,10 @@ void main() {
       focusNode.requestFocus();
       await tester.pumpAndSettle();
       final focusedShadows =
-          (tester.widget<AnimatedContainer>(find.byType(AnimatedContainer))
-                  .decoration! as BoxDecoration)
+          (tester
+                      .widget<AnimatedContainer>(find.byType(AnimatedContainer))
+                      .decoration!
+                  as BoxDecoration)
               .boxShadow;
       expect(focusedShadows?.any((s) => s.spreadRadius == 3.0), isTrue);
 
@@ -165,8 +166,9 @@ void main() {
       expect(focusNode.hasFocus, isFalse);
     });
 
-    testWidgets('renders leading/trailing slots and mirrors in RTL',
-        (tester) async {
+    testWidgets('renders leading/trailing slots and mirrors in RTL', (
+      tester,
+    ) async {
       Future<void> pump(TextDirection dir) async {
         await pumpShadApp(
           tester,

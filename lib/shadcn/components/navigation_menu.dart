@@ -62,15 +62,13 @@ ShadNavigationMenuTriggerStyle shadNavigationMenuTriggerStyle(
     bg = c.background;
   }
 
-  final fg = foregroundColor ??
+  final fg =
+      foregroundColor ??
       (interactive && (open || hovered || active)
           ? c.accentForeground
           : c.foreground);
 
-  final shadows = shadFocusRingShadows(
-    theme,
-    focused: interactive && focused,
-  );
+  final shadows = shadFocusRingShadows(theme, focused: interactive && focused);
 
   return ShadNavigationMenuTriggerStyle(
     decoration: BoxDecoration(
@@ -79,16 +77,12 @@ ShadNavigationMenuTriggerStyle shadNavigationMenuTriggerStyle(
       boxShadow: shadows,
     ),
     textStyle: theme.typography.resolve(
-      const TextStyle(
-        fontSize: 14.0,
-        fontWeight: FontWeight.w500,
-        height: 1.2,
-      ),
+      const TextStyle(fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.2),
       color: fg,
     ),
     foregroundColor: fg,
-    padding: padding ??
-        const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+    padding:
+        padding ?? const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
     height: height,
     borderRadius: effectiveRadius,
   );
@@ -243,9 +237,9 @@ class ShadNavigationMenu extends StatefulWidget {
     this.child,
     this.children,
   }) : assert(
-          child != null || children != null,
-          'Either child or children must be provided.',
-        );
+         child != null || children != null,
+         'Either child or children must be provided.',
+       );
 
   /// Controlled active item value (`null` when closed).
   final String? value;
@@ -382,12 +376,16 @@ class _ShadNavigationMenuState extends State<ShadNavigationMenu> {
   }
 
   void _registerTriggerFocusNode(String value, FocusNode node) {
-    _triggerNodes.removeWhere((e) => e.key == value || identical(e.value, node));
+    _triggerNodes.removeWhere(
+      (e) => e.key == value || identical(e.value, node),
+    );
     _triggerNodes.add(MapEntry(value, node));
   }
 
   void _unregisterTriggerFocusNode(String value, FocusNode node) {
-    _triggerNodes.removeWhere((e) => e.key == value && identical(e.value, node));
+    _triggerNodes.removeWhere(
+      (e) => e.key == value && identical(e.value, node),
+    );
   }
 
   void _handleMoveTriggerFocus(String currentValue, int delta) {
@@ -413,10 +411,12 @@ class _ShadNavigationMenuState extends State<ShadNavigationMenu> {
       }
     }
 
-    final activeContent =
-        (widget.viewport && activeVal != null) ? contentMap[activeVal] : null;
+    final activeContent = (widget.viewport && activeVal != null)
+        ? contentMap[activeVal]
+        : null;
 
-    Widget body = widget.child ??
+    Widget body =
+        widget.child ??
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -524,12 +524,7 @@ class ShadNavigationMenuList extends StatelessWidget {
     final spaced = <Widget>[];
     for (var i = 0; i < children.length; i++) {
       if (i > 0) spaced.add(SizedBox(width: gap));
-      spaced.add(
-        _ShadNavigationMenuAutoIndex(
-          index: i,
-          child: children[i],
-        ),
-      );
+      spaced.add(_ShadNavigationMenuAutoIndex(index: i, child: children[i]));
     }
 
     return SingleChildScrollView(
@@ -556,9 +551,9 @@ class ShadNavigationMenuItem extends StatelessWidget {
     this.child,
     this.children,
   }) : assert(
-          child != null || children != null || trigger != null,
-          'Either child, children, or trigger must be provided.',
-        );
+         child != null || children != null || trigger != null,
+         'Either child, children, or trigger must be provided.',
+       );
 
   /// Unique identifier for this menu item. Auto-assigned by index when omitted.
   final String? value;
@@ -736,8 +731,10 @@ class _ShadNavigationMenuTriggerState extends State<ShadNavigationMenuTrigger> {
 
   void _unregisterFocus() {
     if (_registeredMenu != null && _registeredValue != null) {
-      _registeredMenu!
-          .unregisterTriggerFocusNode(_registeredValue!, _effectiveFocusNode);
+      _registeredMenu!.unregisterTriggerFocusNode(
+        _registeredValue!,
+        _effectiveFocusNode,
+      );
     }
     _registeredMenu = null;
     _registeredValue = null;
@@ -759,7 +756,7 @@ class _ShadNavigationMenuTriggerState extends State<ShadNavigationMenuTrigger> {
     final itemValue = item?.value ?? '';
     final isRtl =
         (Directionality.maybeOf(context) ?? TextDirection.ltr) ==
-            TextDirection.rtl;
+        TextDirection.rtl;
 
     return Focus(
       skipTraversal: true,
@@ -806,7 +803,8 @@ class _ShadNavigationMenuTriggerState extends State<ShadNavigationMenuTrigger> {
           }
         },
         builder: (context, state) {
-          final resolved = widget.style ??
+          final resolved =
+              widget.style ??
               shadNavigationMenuTriggerStyle(
                 theme,
                 hovered: state.hovered,
@@ -879,9 +877,9 @@ class ShadNavigationMenuContent extends StatelessWidget {
     this.shadows,
     this.textDirection,
   }) : assert(
-          child != null || children != null,
-          'Either child or children must be provided.',
-        );
+         child != null || children != null,
+         'Either child or children must be provided.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -899,7 +897,8 @@ class ShadNavigationMenuContent extends StatelessWidget {
     final colors = theme.colors;
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusMd;
 
-    Widget inner = child ??
+    Widget inner =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -915,10 +914,7 @@ class ShadNavigationMenuContent extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor ?? colors.popover,
           borderRadius: effectiveRadius,
-          border: Border.all(
-            color: borderColor ?? colors.border,
-            width: 1.0,
-          ),
+          border: Border.all(color: borderColor ?? colors.border, width: 1.0),
           boxShadow: shadows ?? theme.shadows.md,
         ),
         child: ClipRRect(
@@ -938,10 +934,7 @@ class ShadNavigationMenuContent extends StatelessWidget {
     );
 
     if (textDirection != null) {
-      surface = Directionality(
-        textDirection: textDirection!,
-        child: surface,
-      );
+      surface = Directionality(textDirection: textDirection!, child: surface);
     }
 
     return surface;
@@ -1035,8 +1028,8 @@ class ShadNavigationMenuLink extends StatelessWidget {
           final hoverBg = state.hovered
               ? colors.accent
               : (active
-                  ? colors.accent.withValues(alpha: 0.5)
-                  : style!.decoration.color);
+                    ? colors.accent.withValues(alpha: 0.5)
+                    : style!.decoration.color);
           final hoverFg = (state.hovered || active)
               ? colors.accentForeground
               : style!.foregroundColor;
@@ -1047,10 +1040,7 @@ class ShadNavigationMenuLink extends StatelessWidget {
             decoration: style!.decoration.copyWith(
               color: hoverBg,
               borderRadius: borderRadius ?? style!.borderRadius,
-              boxShadow: shadFocusRingShadows(
-                theme,
-                focused: state.focused,
-              ),
+              boxShadow: shadFocusRingShadows(theme, focused: state.focused),
             ),
             alignment: Alignment.center,
             child: DefaultTextStyle.merge(
@@ -1066,7 +1056,8 @@ class ShadNavigationMenuLink extends StatelessWidget {
         }
 
         final effectiveRadius = borderRadius ?? theme.radii.borderRadiusSm;
-        final effectivePadding = padding ??
+        final effectivePadding =
+            padding ??
             (inContent
                 ? const EdgeInsets.all(8.0)
                 : const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0));
@@ -1096,10 +1087,7 @@ class ShadNavigationMenuLink extends StatelessWidget {
             ),
           ),
           child: DefaultTextStyle.merge(
-            style: theme.typography.resolve(
-              theme.typography.body,
-              color: fg,
-            ),
+            style: theme.typography.resolve(theme.typography.body, color: fg),
             child: IconTheme(
               data: IconThemeData(size: 16.0, color: colors.mutedForeground),
               child: child,
@@ -1119,11 +1107,7 @@ class ShadNavigationMenuLink extends StatelessWidget {
 /// Optional visual indicator shown when any [ShadNavigationMenu] panel is open,
 /// matching shadcn/ui `NavigationMenuIndicator`.
 class ShadNavigationMenuIndicator extends StatelessWidget {
-  const ShadNavigationMenuIndicator({
-    super.key,
-    this.size = 8.0,
-    this.color,
-  });
+  const ShadNavigationMenuIndicator({super.key, this.size = 8.0, this.color});
 
   final double size;
   final Color? color;

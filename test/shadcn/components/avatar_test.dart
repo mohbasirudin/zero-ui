@@ -70,8 +70,9 @@ class _TestFailingImageProvider
 
 void main() {
   group('ShadAvatar', () {
-    testWidgets('renders sm, defaultSize, lg, and customSize accurately',
-        (tester) async {
+    testWidgets('renders sm, defaultSize, lg, and customSize accurately', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Row(
@@ -119,69 +120,72 @@ void main() {
     });
 
     testWidgets(
-        'displays RawImage and hides ShadAvatarFallback when image loads',
-        (tester) async {
-      final statuses = <ShadAvatarImageStatus>[];
+      'displays RawImage and hides ShadAvatarFallback when image loads',
+      (tester) async {
+        final statuses = <ShadAvatarImageStatus>[];
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadAvatar(
-            children: [
-              ShadAvatarImage(
-                image: const _TestLoadedImageProvider(1),
-                alt: '@shadcn',
-                grayscale: true,
-                onStatusChange: statuses.add,
-              ),
-              const ShadAvatarFallback(child: Text('CN')),
-            ],
-          ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.byType(RawImage), findsOneWidget);
-      expect(find.text('CN'), findsNothing);
-      expect(statuses, contains(ShadAvatarImageStatus.loaded));
-    });
-
-    testWidgets(
-        'gracefully falls back to ShadAvatarFallback on image error or null src',
-        (tester) async {
-      final statuses = <ShadAvatarImageStatus>[];
-
-      await pumpShadApp(
-        tester,
-        Row(
-          children: [
-            ShadAvatar(
-              image: ShadAvatarImage(
-                image: const _TestFailingImageProvider(),
-                onStatusChange: statuses.add,
-              ),
-              fallback: const ShadAvatarFallback(child: Text('ER')),
-            ),
-            const ShadAvatar(
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadAvatar(
               children: [
-                ShadAvatarImage(src: ''),
-                ShadAvatarFallback(child: Text('NU')),
+                ShadAvatarImage(
+                  image: const _TestLoadedImageProvider(1),
+                  alt: '@shadcn',
+                  grayscale: true,
+                  onStatusChange: statuses.add,
+                ),
+                const ShadAvatarFallback(child: Text('CN')),
               ],
             ),
-          ],
-        ),
-      );
-      await tester.pumpAndSettle();
+          ),
+        );
+        await tester.pump();
 
-      expect(tester.takeException(), isNull);
-      expect(find.text('ER'), findsOneWidget);
-      expect(find.text('NU'), findsOneWidget);
-      expect(find.byType(RawImage), findsNothing);
-      expect(statuses, contains(ShadAvatarImageStatus.error));
-    });
+        expect(find.byType(RawImage), findsOneWidget);
+        expect(find.text('CN'), findsNothing);
+        expect(statuses, contains(ShadAvatarImageStatus.loaded));
+      },
+    );
 
-    testWidgets('ShadAvatarFallback honors delay before rendering',
-        (tester) async {
+    testWidgets(
+      'gracefully falls back to ShadAvatarFallback on image error or null src',
+      (tester) async {
+        final statuses = <ShadAvatarImageStatus>[];
+
+        await pumpShadApp(
+          tester,
+          Row(
+            children: [
+              ShadAvatar(
+                image: ShadAvatarImage(
+                  image: const _TestFailingImageProvider(),
+                  onStatusChange: statuses.add,
+                ),
+                fallback: const ShadAvatarFallback(child: Text('ER')),
+              ),
+              const ShadAvatar(
+                children: [
+                  ShadAvatarImage(src: ''),
+                  ShadAvatarFallback(child: Text('NU')),
+                ],
+              ),
+            ],
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.text('ER'), findsOneWidget);
+        expect(find.text('NU'), findsOneWidget);
+        expect(find.byType(RawImage), findsNothing);
+        expect(statuses, contains(ShadAvatarImageStatus.error));
+      },
+    );
+
+    testWidgets('ShadAvatarFallback honors delay before rendering', (
+      tester,
+    ) async {
       await pumpShadApp(
         tester,
         const Center(
@@ -201,102 +205,104 @@ void main() {
     });
 
     testWidgets(
-        'positions ShadAvatarBadge at bottom-right in LTR and bottom-left in RTL',
-        (tester) async {
-      Future<void> pumpWithBadge(TextDirection dir) async {
-        await pumpShadApp(
-          tester,
-          const Center(
-            child: ShadAvatar(
-              size: ShadAvatarSize.lg,
-              semanticLabel: 'User avatar',
-              fallback: ShadAvatarFallback(child: Text('PP')),
-              badge: ShadAvatarBadge(
-                backgroundColor: Color(0xFF16A34A),
-                semanticLabel: 'Online',
-                child: ShadIcon(ShadIconData.plus),
+      'positions ShadAvatarBadge at bottom-right in LTR and bottom-left in RTL',
+      (tester) async {
+        Future<void> pumpWithBadge(TextDirection dir) async {
+          await pumpShadApp(
+            tester,
+            const Center(
+              child: ShadAvatar(
+                size: ShadAvatarSize.lg,
+                semanticLabel: 'User avatar',
+                fallback: ShadAvatarFallback(child: Text('PP')),
+                badge: ShadAvatarBadge(
+                  backgroundColor: Color(0xFF16A34A),
+                  semanticLabel: 'Online',
+                  child: ShadIcon(ShadIconData.plus),
+                ),
               ),
             ),
-          ),
-          textDirection: dir,
-        );
-      }
+            textDirection: dir,
+          );
+        }
 
-      await pumpWithBadge(TextDirection.ltr);
-      final avatarLtr = tester.getCenter(find.byType(ShadAvatar));
-      final badgeLtr = tester.getCenter(find.byType(ShadAvatarBadge));
-      expect(badgeLtr.dx, greaterThan(avatarLtr.dx));
-      expect(badgeLtr.dy, greaterThan(avatarLtr.dy));
+        await pumpWithBadge(TextDirection.ltr);
+        final avatarLtr = tester.getCenter(find.byType(ShadAvatar));
+        final badgeLtr = tester.getCenter(find.byType(ShadAvatarBadge));
+        expect(badgeLtr.dx, greaterThan(avatarLtr.dx));
+        expect(badgeLtr.dy, greaterThan(avatarLtr.dy));
 
-      await pumpWithBadge(TextDirection.rtl);
-      final avatarRtl = tester.getCenter(find.byType(ShadAvatar));
-      final badgeRtl = tester.getCenter(find.byType(ShadAvatarBadge));
-      expect(badgeRtl.dx, lessThan(avatarRtl.dx));
-      expect(badgeRtl.dy, greaterThan(avatarRtl.dy));
-    });
+        await pumpWithBadge(TextDirection.rtl);
+        final avatarRtl = tester.getCenter(find.byType(ShadAvatar));
+        final badgeRtl = tester.getCenter(find.byType(ShadAvatarBadge));
+        expect(badgeRtl.dx, lessThan(avatarRtl.dx));
+        expect(badgeRtl.dy, greaterThan(avatarRtl.dy));
+      },
+    );
 
     testWidgets(
-        'ShadAvatarGroup overlaps avatars with ShadAvatarGroupCount in LTR, RTL, and dark theme',
-        (tester) async {
-      Widget buildGroup() {
-        return const Center(
-          child: ShadAvatarGroup(
-            size: ShadAvatarSize.defaultSize,
-            grayscale: true,
-            children: [
-              ShadAvatar(
-                key: ValueKey('a1'),
-                fallback: ShadAvatarFallback(child: Text('CN')),
-              ),
-              ShadAvatar(
-                key: ValueKey('a2'),
-                fallback: ShadAvatarFallback(child: Text('LR')),
-              ),
-              ShadAvatar(
-                key: ValueKey('a3'),
-                fallback: ShadAvatarFallback(child: Text('ER')),
-              ),
-              ShadAvatarGroupCount(
-                key: ValueKey('count'),
-                semanticLabel: '3 more users',
-                child: Text('+3'),
-              ),
-            ],
-          ),
+      'ShadAvatarGroup overlaps avatars with ShadAvatarGroupCount in LTR, RTL, and dark theme',
+      (tester) async {
+        Widget buildGroup() {
+          return const Center(
+            child: ShadAvatarGroup(
+              size: ShadAvatarSize.defaultSize,
+              grayscale: true,
+              children: [
+                ShadAvatar(
+                  key: ValueKey('a1'),
+                  fallback: ShadAvatarFallback(child: Text('CN')),
+                ),
+                ShadAvatar(
+                  key: ValueKey('a2'),
+                  fallback: ShadAvatarFallback(child: Text('LR')),
+                ),
+                ShadAvatar(
+                  key: ValueKey('a3'),
+                  fallback: ShadAvatarFallback(child: Text('ER')),
+                ),
+                ShadAvatarGroupCount(
+                  key: ValueKey('count'),
+                  semanticLabel: '3 more users',
+                  child: Text('+3'),
+                ),
+              ],
+            ),
+          );
+        }
+
+        await pumpShadApp(
+          tester,
+          buildGroup(),
+          theme: const ShadThemeData.dark(),
+          textDirection: TextDirection.ltr,
         );
-      }
 
-      await pumpShadApp(
-        tester,
-        buildGroup(),
-        theme: const ShadThemeData.dark(),
-        textDirection: TextDirection.ltr,
-      );
+        expect(find.text('CN'), findsOneWidget);
+        expect(find.text('LR'), findsOneWidget);
+        expect(find.text('ER'), findsOneWidget);
+        expect(find.text('+3'), findsOneWidget);
 
-      expect(find.text('CN'), findsOneWidget);
-      expect(find.text('LR'), findsOneWidget);
-      expect(find.text('ER'), findsOneWidget);
-      expect(find.text('+3'), findsOneWidget);
+        final groupSize = tester.getSize(find.byType(ShadAvatarGroup));
+        // 4 items * 32px with 8px overlap on 3 junctions = 24*3 + 32 = 104px
+        expect(groupSize.width, closeTo(104.0, 0.5));
 
-      final groupSize = tester.getSize(find.byType(ShadAvatarGroup));
-      // 4 items * 32px with 8px overlap on 3 junctions = 24*3 + 32 = 104px
-      expect(groupSize.width, closeTo(104.0, 0.5));
+        final a1Ltr = tester.getCenter(find.byKey(const ValueKey('a1')));
+        final countLtr = tester.getCenter(find.byKey(const ValueKey('count')));
+        expect(a1Ltr.dx, lessThan(countLtr.dx));
 
-      final a1Ltr = tester.getCenter(find.byKey(const ValueKey('a1')));
-      final countLtr = tester.getCenter(find.byKey(const ValueKey('count')));
-      expect(a1Ltr.dx, lessThan(countLtr.dx));
+        await pumpShadApp(
+          tester,
+          buildGroup(),
+          theme: const ShadThemeData.dark(),
+          textDirection: TextDirection.rtl,
+        );
 
-      await pumpShadApp(
-        tester,
-        buildGroup(),
-        theme: const ShadThemeData.dark(),
-        textDirection: TextDirection.rtl,
-      );
-
-      final a1Rtl = tester.getCenter(find.byKey(const ValueKey('a1')));
-      final countRtl = tester.getCenter(find.byKey(const ValueKey('count')));
-      expect(a1Rtl.dx, greaterThan(countRtl.dx));
-    });
+        final a1Rtl = tester.getCenter(find.byKey(const ValueKey('a1')));
+        final countRtl = tester.getCenter(find.byKey(const ValueKey('count')));
+        expect(a1Rtl.dx, greaterThan(countRtl.dx));
+      },
+    );
 
     testWidgets('ShadAvatarGroupCount renders icon child', (tester) async {
       await pumpShadApp(

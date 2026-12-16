@@ -18,9 +18,9 @@ class ShadLabel extends StatelessWidget {
     this.padding,
     this.semanticLabel,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -45,10 +45,7 @@ class ShadLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final effectiveStyle = theme.typography
-        .resolve(
-          theme.typography.label,
-          color: theme.colors.foreground,
-        )
+        .resolve(theme.typography.label, color: theme.colors.foreground)
         .merge(style);
 
     Widget content = DefaultTextStyle.merge(
@@ -56,7 +53,8 @@ class ShadLabel extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
-      child: child ??
+      child:
+          child ??
           Text(
             text!,
             textAlign: textAlign,

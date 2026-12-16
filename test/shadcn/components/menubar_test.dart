@@ -119,181 +119,185 @@ void main() {
       expect(find.text('Print...'), findsNothing);
     });
 
-    testWidgets('switches sibling menus with Left/Right arrows and closes on Escape', (
-      tester,
-    ) async {
-      await pumpShadApp(
-        tester,
-        Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 24),
-            child: ShadMenubar(
-              children: [
-                ShadMenubarMenu(
-                  trigger: const ShadMenubarTrigger(child: Text('File')),
-                  content: const ShadMenubarContent(
-                    children: [ShadMenubarItem(child: Text('New File'))],
+    testWidgets(
+      'switches sibling menus with Left/Right arrows and closes on Escape',
+      (tester) async {
+        await pumpShadApp(
+          tester,
+          Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 24),
+              child: ShadMenubar(
+                children: [
+                  ShadMenubarMenu(
+                    trigger: const ShadMenubarTrigger(child: Text('File')),
+                    content: const ShadMenubarContent(
+                      children: [ShadMenubarItem(child: Text('New File'))],
+                    ),
                   ),
-                ),
-                ShadMenubarMenu(
-                  trigger: const ShadMenubarTrigger(child: Text('Edit')),
-                  content: const ShadMenubarContent(
-                    children: [ShadMenubarItem(child: Text('Cut'))],
+                  ShadMenubarMenu(
+                    trigger: const ShadMenubarTrigger(child: Text('Edit')),
+                    content: const ShadMenubarContent(
+                      children: [ShadMenubarItem(child: Text('Cut'))],
+                    ),
                   ),
-                ),
-                ShadMenubarMenu(
-                  trigger: const ShadMenubarTrigger(child: Text('Help')),
-                  content: const ShadMenubarContent(
-                    children: [ShadMenubarItem(child: Text('Docs'))],
+                  ShadMenubarMenu(
+                    trigger: const ShadMenubarTrigger(child: Text('Help')),
+                    content: const ShadMenubarContent(
+                      children: [ShadMenubarItem(child: Text('Docs'))],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('File'));
-      await tester.pumpAndSettle();
-      expect(find.text('New File'), findsOneWidget);
+        await tester.tap(find.text('File'));
+        await tester.pumpAndSettle();
+        expect(find.text('New File'), findsOneWidget);
 
-      // Right arrow moves File -> Edit.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
-      expect(find.text('New File'), findsNothing);
-      expect(find.text('Cut'), findsOneWidget);
+        // Right arrow moves File -> Edit.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(find.text('New File'), findsNothing);
+        expect(find.text('Cut'), findsOneWidget);
 
-      // Right arrow moves Edit -> Help.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
-      expect(find.text('Docs'), findsOneWidget);
+        // Right arrow moves Edit -> Help.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(find.text('Docs'), findsOneWidget);
 
-      // Right arrow wraps Help -> File.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
-      expect(find.text('New File'), findsOneWidget);
+        // Right arrow wraps Help -> File.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(find.text('New File'), findsOneWidget);
 
-      // Left arrow wraps File -> Help.
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-      await tester.pumpAndSettle();
-      expect(find.text('Docs'), findsOneWidget);
+        // Left arrow wraps File -> Help.
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+        expect(find.text('Docs'), findsOneWidget);
 
-      // Escape dismisses.
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(find.text('Docs'), findsNothing);
-    });
+        // Escape dismisses.
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(find.text('Docs'), findsNothing);
+      },
+    );
 
-    testWidgets('supports checkbox, radio group, disabled, and nested submenu', (
-      tester,
-    ) async {
-      var fullUrls = true;
-      var profile = 'benoit';
-      var shareEmailCalled = false;
-      var disabledCalled = false;
+    testWidgets(
+      'supports checkbox, radio group, disabled, and nested submenu',
+      (tester) async {
+        var fullUrls = true;
+        var profile = 'benoit';
+        var shareEmailCalled = false;
+        var disabledCalled = false;
 
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            return Align(
-              alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 24),
-                child: ShadMenubar(
-                  children: [
-                    ShadMenubarMenu(
-                      trigger: const ShadMenubarTrigger(child: Text('File')),
-                      content: ShadMenubarContent(
-                        children: [
-                          ShadMenubarSub(
-                            children: [
-                              const ShadMenubarSubTrigger(child: Text('Share')),
-                              ShadMenubarSubContent(
-                                children: [
-                                  ShadMenubarItem(
-                                    onSelect: () => shareEmailCalled = true,
-                                    child: const Text('Email link'),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          const ShadMenubarSeparator(),
-                          ShadMenubarItem(
-                            disabled: true,
-                            inset: true,
-                            onSelect: () => disabledCalled = true,
-                            child: const Text('Disabled Action'),
-                          ),
-                        ],
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              return Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: ShadMenubar(
+                    children: [
+                      ShadMenubarMenu(
+                        trigger: const ShadMenubarTrigger(child: Text('File')),
+                        content: ShadMenubarContent(
+                          children: [
+                            ShadMenubarSub(
+                              children: [
+                                const ShadMenubarSubTrigger(
+                                  child: Text('Share'),
+                                ),
+                                ShadMenubarSubContent(
+                                  children: [
+                                    ShadMenubarItem(
+                                      onSelect: () => shareEmailCalled = true,
+                                      child: const Text('Email link'),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const ShadMenubarSeparator(),
+                            ShadMenubarItem(
+                              disabled: true,
+                              inset: true,
+                              onSelect: () => disabledCalled = true,
+                              child: const Text('Disabled Action'),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    ShadMenubarMenu(
-                      trigger: const ShadMenubarTrigger(child: Text('View')),
-                      content: ShadMenubarContent(
-                        children: [
-                          ShadMenubarCheckboxItem(
-                            checked: fullUrls,
-                            onChanged: (v) => setState(() => fullUrls = v),
-                            child: const Text('Full URLs'),
-                          ),
-                          const ShadMenubarSeparator(),
-                          ShadMenubarRadioGroup<String>(
-                            value: profile,
-                            onValueChange: (v) => setState(() => profile = v),
-                            children: const [
-                              ShadMenubarRadioItem(
-                                value: 'andy',
-                                child: Text('Andy'),
-                              ),
-                              ShadMenubarRadioItem(
-                                value: 'benoit',
-                                child: Text('Benoit'),
-                              ),
-                            ],
-                          ),
-                        ],
+                      ShadMenubarMenu(
+                        trigger: const ShadMenubarTrigger(child: Text('View')),
+                        content: ShadMenubarContent(
+                          children: [
+                            ShadMenubarCheckboxItem(
+                              checked: fullUrls,
+                              onChanged: (v) => setState(() => fullUrls = v),
+                              child: const Text('Full URLs'),
+                            ),
+                            const ShadMenubarSeparator(),
+                            ShadMenubarRadioGroup<String>(
+                              value: profile,
+                              onValueChange: (v) => setState(() => profile = v),
+                              children: const [
+                                ShadMenubarRadioItem(
+                                  value: 'andy',
+                                  child: Text('Andy'),
+                                ),
+                                ShadMenubarRadioItem(
+                                  value: 'benoit',
+                                  child: Text('Benoit'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
-        ),
-      );
+              );
+            },
+          ),
+        );
 
-      // Open View -> toggle checkbox and radio.
-      await tester.tap(find.text('View'));
-      await tester.pumpAndSettle();
+        // Open View -> toggle checkbox and radio.
+        await tester.tap(find.text('View'));
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Full URLs'));
-      await tester.pumpAndSettle();
-      expect(fullUrls, isFalse);
+        await tester.tap(find.text('Full URLs'));
+        await tester.pumpAndSettle();
+        expect(fullUrls, isFalse);
 
-      await tester.tap(find.text('Andy'));
-      await tester.pumpAndSettle();
-      expect(profile, 'andy');
+        await tester.tap(find.text('Andy'));
+        await tester.pumpAndSettle();
+        expect(profile, 'andy');
 
-      // Switch to File -> test disabled item and nested submenu.
-      await tester.tap(find.text('File'));
-      await tester.pumpAndSettle();
+        // Switch to File -> test disabled item and nested submenu.
+        await tester.tap(find.text('File'));
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Disabled Action'));
-      await tester.pumpAndSettle();
-      expect(disabledCalled, isFalse);
+        await tester.tap(find.text('Disabled Action'));
+        await tester.pumpAndSettle();
+        expect(disabledCalled, isFalse);
 
-      await tester.tap(find.text('Share'));
-      await tester.pumpAndSettle();
-      expect(find.text('Email link'), findsOneWidget);
+        await tester.tap(find.text('Share'));
+        await tester.pumpAndSettle();
+        expect(find.text('Email link'), findsOneWidget);
 
-      await tester.tap(find.text('Email link'));
-      await tester.pumpAndSettle();
-      expect(shareEmailCalled, isTrue);
-      expect(find.text('Share'), findsNothing);
-    });
+        await tester.tap(find.text('Email link'));
+        await tester.pumpAndSettle();
+        expect(shareEmailCalled, isTrue);
+        expect(find.text('Share'), findsNothing);
+      },
+    );
 
     testWidgets('mirrors arrow navigation and subtrigger chevron in RTL', (
       tester,
@@ -350,74 +354,79 @@ void main() {
       expect(find.text('تراجع'), findsOneWidget);
     });
 
-    testWidgets('dismisses on outside tap and toggles closed on trigger re-tap', (
-      tester,
-    ) async {
-      await pumpShadApp(
-        tester,
-        Stack(
-          children: [
-            const Positioned(bottom: 16, left: 16, child: Text('Outside Area')),
-            Align(
-              alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 24),
-                child: ShadMenubar(
-                  children: [
-                    ShadMenubarMenu(
-                      trigger: const ShadMenubarTrigger(child: Text('File')),
-                      content: const ShadMenubarContent(
-                        children: [
-                          ShadMenubarSub(
-                            children: [
-                              ShadMenubarSubTrigger(child: Text('Export')),
-                              ShadMenubarSubContent(
-                                children: [
-                                  ShadMenubarItem(child: Text('Export PDF')),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+    testWidgets(
+      'dismisses on outside tap and toggles closed on trigger re-tap',
+      (tester) async {
+        await pumpShadApp(
+          tester,
+          Stack(
+            children: [
+              const Positioned(
+                bottom: 16,
+                left: 16,
+                child: Text('Outside Area'),
+              ),
+              Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: ShadMenubar(
+                    children: [
+                      ShadMenubarMenu(
+                        trigger: const ShadMenubarTrigger(child: Text('File')),
+                        content: const ShadMenubarContent(
+                          children: [
+                            ShadMenubarSub(
+                              children: [
+                                ShadMenubarSubTrigger(child: Text('Export')),
+                                ShadMenubarSubContent(
+                                  children: [
+                                    ShadMenubarItem(child: Text('Export PDF')),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
-      );
+            ],
+          ),
+        );
 
-      // Open via tap, open submenu via keyboard ArrowDown + ArrowRight, close via ArrowLeft.
-      await tester.tap(find.text('File'));
-      await tester.pumpAndSettle();
-      expect(find.text('Export'), findsOneWidget);
+        // Open via tap, open submenu via keyboard ArrowDown + ArrowRight, close via ArrowLeft.
+        await tester.tap(find.text('File'));
+        await tester.pumpAndSettle();
+        expect(find.text('Export'), findsOneWidget);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
-      expect(find.text('Export PDF'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(find.text('Export PDF'), findsOneWidget);
 
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-      await tester.pumpAndSettle();
-      expect(find.text('Export PDF'), findsNothing);
-      expect(find.text('Export'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+        expect(find.text('Export PDF'), findsNothing);
+        expect(find.text('Export'), findsOneWidget);
 
-      // Tap outside dismisses.
-      await tester.tap(find.text('Outside Area'));
-      await tester.pumpAndSettle();
-      expect(find.text('Export'), findsNothing);
+        // Tap outside dismisses.
+        await tester.tap(find.text('Outside Area'));
+        await tester.pumpAndSettle();
+        expect(find.text('Export'), findsNothing);
 
-      // Open and re-tap same trigger toggles closed.
-      await tester.tap(find.text('File'));
-      await tester.pumpAndSettle();
-      expect(find.text('Export'), findsOneWidget);
+        // Open and re-tap same trigger toggles closed.
+        await tester.tap(find.text('File'));
+        await tester.pumpAndSettle();
+        expect(find.text('Export'), findsOneWidget);
 
-      await tester.tap(find.text('File'));
-      await tester.pumpAndSettle();
-      expect(find.text('Export'), findsNothing);
-    });
+        await tester.tap(find.text('File'));
+        await tester.pumpAndSettle();
+        expect(find.text('Export'), findsNothing);
+      },
+    );
   });
 }

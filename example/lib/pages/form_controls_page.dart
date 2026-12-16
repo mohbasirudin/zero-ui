@@ -33,7 +33,8 @@ List<ShowcaseEntry> buildFormControlsEntries() {
       id: 'checkbox',
       title: 'Checkbox',
       category: 'Forms & Inputs',
-      description: 'Checked, unchecked, indeterminate (tristate), and disabled states.',
+      description:
+          'Checked, unchecked, indeterminate (tristate), and disabled states.',
       builder: (_) => const _CheckboxShowcase(),
     ),
     ShowcaseEntry(
@@ -47,9 +48,7 @@ List<ShowcaseEntry> buildFormControlsEntries() {
           items: const ['Flutter', 'Next.js', 'SvelteKit', 'Remix', 'Astro'],
           multiple: true,
           defaultValues: const ['Flutter'],
-          content: const ShadComboboxContent(
-            child: ShadComboboxList<String>(),
-          ),
+          content: const ShadComboboxContent(child: ShadComboboxList<String>()),
         ),
       ),
     ),
@@ -103,10 +102,7 @@ List<ShowcaseEntry> buildFormControlsEntries() {
             obscureText: true,
             placeholder: 'Password',
           ),
-          ShadInput(
-            enabled: false,
-            initialValue: 'Disabled input',
-          ),
+          ShadInput(enabled: false, initialValue: 'Disabled input'),
         ],
       ),
     ),
@@ -124,9 +120,7 @@ List<ShowcaseEntry> buildFormControlsEntries() {
           ShadInputGroupInput(placeholder: 'example.com'),
           ShadInputGroupAddon(
             align: ShadInputGroupAddonAlign.inlineEnd,
-            child: ShadInputGroupButton(
-              child: Text('Copy'),
-            ),
+            child: ShadInputGroupButton(child: Text('Copy')),
           ),
         ],
       ),
@@ -173,7 +167,8 @@ List<ShowcaseEntry> buildFormControlsEntries() {
       id: 'radio-group',
       title: 'Radio Group',
       category: 'Forms & Inputs',
-      description: 'Mutually exclusive radio options with arrow-key navigation.',
+      description:
+          'Mutually exclusive radio options with arrow-key navigation.',
       builder: (_) => const ShadRadioGroup<String>(
         defaultValue: 'comfortable',
         children: [
@@ -190,7 +185,8 @@ List<ShowcaseEntry> buildFormControlsEntries() {
       id: 'select',
       title: 'Select',
       category: 'Forms & Inputs',
-      description: 'Portal-anchored dropdown list with groups, labels, and checkmarks.',
+      description:
+          'Portal-anchored dropdown list with groups, labels, and checkmarks.',
       builder: (_) => const SizedBox(
         width: 240,
         child: ShadSelect<String>(
@@ -231,7 +227,8 @@ List<ShowcaseEntry> buildFormControlsEntries() {
       id: 'textarea',
       title: 'Textarea',
       category: 'Forms & Inputs',
-      description: 'Multiline editable text box with focus and validation rings.',
+      description:
+          'Multiline editable text box with focus and validation rings.',
       builder: (_) => const ShadTextarea(
         placeholder: 'Write your release notes here...',
         minLines: 3,
@@ -261,7 +258,8 @@ List<ShowcaseEntry> buildFormControlsEntries() {
       id: 'toggle-group',
       title: 'Toggle Group',
       category: 'Forms & Inputs',
-      description: 'Single and multiple toggle groups with connected or spaced items.',
+      description:
+          'Single and multiple toggle groups with connected or spaced items.',
       builder: (_) => const ShadToggleGroup<String>(
         type: ShadToggleGroupType.multiple,
         variant: ShadToggleVariant.outline,
@@ -301,7 +299,9 @@ class _CheckboxShowcaseState extends State<_CheckboxShowcase> {
               checked: _value,
               onChanged: (next) => setState(() => _value = next),
             ),
-            Text('State: ${_value == null ? "indeterminate" : _value.toString()}'),
+            Text(
+              'State: ${_value == null ? "indeterminate" : _value.toString()}',
+            ),
           ],
         ),
         const ShadCheckbox(checked: false, disabled: true),

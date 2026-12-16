@@ -10,10 +10,7 @@ import 'separator.dart';
 export '../utils/shad_portal.dart' show ShadAlign, ShadSide;
 
 /// Size presets for [ShadSelectTrigger].
-enum ShadSelectSize {
-  sm,
-  defaultSize,
-}
+enum ShadSelectSize { sm, defaultSize }
 
 class _SelectItemMeta {
   const _SelectItemMeta({
@@ -66,9 +63,9 @@ class ShadSelectScope extends InheritedWidget {
   final void Function(Object? next) selectValue;
   final void Function(Object? candidate) setHighlightedValue;
   final KeyEventResult Function(FocusNode node, KeyEvent event)
-      handleTriggerKeyEvent;
+  handleTriggerKeyEvent;
   final KeyEventResult Function(FocusNode node, KeyEvent event)
-      handleMenuKeyEvent;
+  handleMenuKeyEvent;
   final FocusNode triggerFocusNode;
   final FocusNode menuFocusNode;
   final String? Function(Object? value) resolveLabel;
@@ -514,8 +511,9 @@ class _ShadSelectState<T> extends State<ShadSelect<T>> {
     final contentWidget = _resolveContent();
     _cachedItems = _extractItems(contentWidget);
 
-    final contentConfig =
-        contentWidget is ShadSelectContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadSelectContent
+        ? contentWidget
+        : null;
     final effectiveSide = contentConfig?.side ?? widget.side;
     final effectiveAlign = contentConfig?.align ?? widget.align;
     final effectiveSideOffset = contentConfig?.sideOffset ?? widget.sideOffset;
@@ -525,8 +523,9 @@ class _ShadSelectState<T> extends State<ShadSelect<T>> {
 
     final hasHighlight =
         _highlightedIndex >= 0 && _highlightedIndex < _cachedItems.length;
-    final highlightedVal =
-        hasHighlight ? _cachedItems[_highlightedIndex].value : null;
+    final highlightedVal = hasHighlight
+        ? _cachedItems[_highlightedIndex].value
+        : null;
 
     ShadSelectScope buildScope(Widget child) {
       return ShadSelectScope(
@@ -667,11 +666,7 @@ class _ShadSelectTriggerState extends State<ShadSelectTrigger> {
     }
 
     final textStyle = theme.typography.resolve(
-      TextStyle(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w400,
-        height: 1.2,
-      ),
+      TextStyle(fontSize: fontSize, fontWeight: FontWeight.w400, height: 1.2),
       color: c.foreground,
     );
 
@@ -696,14 +691,13 @@ class _ShadSelectTriggerState extends State<ShadSelectTrigger> {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         child: Row(
-          mainAxisSize:
-              widget.width != null ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisSize: widget.width != null
+              ? MainAxisSize.max
+              : MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Flexible(
-              child: widget.child ?? const ShadSelectValue<dynamic>(),
-            ),
+            Flexible(child: widget.child ?? const ShadSelectValue<dynamic>()),
             const SizedBox(width: 8.0),
             widget.trailingIcon ??
                 ShadIcon(
@@ -787,8 +781,7 @@ class ShadSelectValue<T> extends StatelessWidget {
       if (placeholder == null) {
         return const SizedBox.shrink();
       }
-      final effectivePlaceholderStyle = DefaultTextStyle.of(context)
-          .style
+      final effectivePlaceholderStyle = DefaultTextStyle.of(context).style
           .copyWith(color: colors.mutedForeground)
           .merge(placeholderStyle);
       return Text(
@@ -818,10 +811,7 @@ class ShadSelectValue<T> extends StatelessWidget {
 
     final resolvedChild = scope?.resolveChild(current);
     if (resolvedChild != null) {
-      return DefaultTextStyle.merge(
-        style: style,
-        child: resolvedChild,
-      );
+      return DefaultTextStyle.merge(style: style, child: resolvedChild);
     }
 
     return Text(
@@ -884,7 +874,8 @@ class ShadSelectContent extends StatelessWidget {
     final scope = ShadSelectScope.maybeOf(context);
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusMd;
 
-    final Widget listBody = child ??
+    final Widget listBody =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -903,17 +894,11 @@ class ShadSelectContent extends StatelessWidget {
           return scope.handleMenuKeyEvent(node, event);
         },
         child: Container(
-          constraints: BoxConstraints(
-            minWidth: minWidth,
-            maxHeight: maxHeight,
-          ),
+          constraints: BoxConstraints(minWidth: minWidth, maxHeight: maxHeight),
           decoration: BoxDecoration(
             color: backgroundColor ?? colors.popover,
             borderRadius: effectiveRadius,
-            border: Border.all(
-              color: borderColor ?? colors.border,
-              width: 1.0,
-            ),
+            border: Border.all(color: borderColor ?? colors.border, width: 1.0),
             boxShadow: shadows ?? theme.shadows.md,
           ),
           child: ClipRRect(
@@ -945,9 +930,9 @@ class ShadSelectGroup extends StatelessWidget {
     this.child,
     this.semanticLabel,
   }) : assert(
-          children != null || child != null,
-          'Provide either children or child.',
-        );
+         children != null || child != null,
+         'Provide either children or child.',
+       );
 
   final List<Widget>? children;
   final Widget? child;
@@ -955,17 +940,14 @@ class ShadSelectGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final body = child ??
+    final body =
+        child ??
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children!,
         );
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: body,
-    );
+    return Semantics(container: true, label: semanticLabel, child: body);
   }
 }
 
@@ -979,9 +961,9 @@ class ShadSelectLabel extends StatelessWidget {
     this.padding = const EdgeInsetsDirectional.fromSTEB(8.0, 6.0, 8.0, 6.0),
     this.style,
   }) : assert(
-          (child != null) != (text != null),
-          'Provide either child or text, but not both.',
-        );
+         (child != null) != (text != null),
+         'Provide either child or text, but not both.',
+       );
 
   final Widget? child;
   final String? text;
@@ -1023,10 +1005,7 @@ class ShadSelectItem<T> extends StatelessWidget {
     this.disabled = false,
     this.padding = const EdgeInsetsDirectional.fromSTEB(8.0, 6.0, 8.0, 6.0),
     this.semanticLabel,
-  }) : assert(
-          child != null || label != null,
-          'Provide either child or label.',
-        );
+  }) : assert(child != null || label != null, 'Provide either child or label.');
 
   final T value;
   final Widget? child;
@@ -1042,7 +1021,8 @@ class ShadSelectItem<T> extends StatelessWidget {
     final scope = ShadSelectScope.maybeOf(context);
 
     final isSelected = scope != null && scope.value == value;
-    final isHighlighted = !disabled &&
+    final isHighlighted =
+        !disabled &&
         scope != null &&
         scope.hasHighlightedValue &&
         scope.highlightedValue == value;
@@ -1066,23 +1046,16 @@ class ShadSelectItem<T> extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: child ??
-                    Text(
-                      label!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                child:
+                    child ??
+                    Text(label!, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
               const SizedBox(width: 8.0),
               SizedBox(
                 width: 14.0,
                 height: 14.0,
                 child: isSelected
-                    ? ShadIcon(
-                        ShadIconData.check,
-                        size: 14.0,
-                        color: fg,
-                      )
+                    ? ShadIcon(ShadIconData.check, size: 14.0, color: fg)
                     : null,
               ),
             ],
@@ -1100,8 +1073,7 @@ class ShadSelectItem<T> extends StatelessWidget {
       enabled: !disabled,
       label: semanticLabel ?? label,
       child: MouseRegion(
-        cursor:
-            disabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
+        cursor: disabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
         onEnter: disabled ? null : (_) => scope?.setHighlightedValue(value),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -1127,9 +1099,6 @@ class ShadSelectSeparator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShadSeparator.horizontal(
-      color: color,
-      margin: margin,
-    );
+    return ShadSeparator.horizontal(color: color, margin: margin);
   }
 }

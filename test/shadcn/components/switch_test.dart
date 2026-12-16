@@ -10,12 +10,10 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadSwitch', () {
-    testWidgets('renders sm and defaultSize in light and dark themes',
-        (tester) async {
-      for (final theme in const [
-        ShadThemeData.light(),
-        ShadThemeData.dark(),
-      ]) {
+    testWidgets('renders sm and defaultSize in light and dark themes', (
+      tester,
+    ) async {
+      for (final theme in const [ShadThemeData.light(), ShadThemeData.dark()]) {
         await pumpShadApp(
           tester,
           const Center(
@@ -36,69 +34,74 @@ void main() {
         );
 
         final smSize = tester.getSize(find.byKey(const ValueKey('sm')));
-        final defaultSize =
-            tester.getSize(find.byKey(const ValueKey('default')));
+        final defaultSize = tester.getSize(
+          find.byKey(const ValueKey('default')),
+        );
         expect(smSize, const Size(28.0, 16.0));
         expect(defaultSize, const Size(36.0, 20.0));
       }
     });
 
-    testWidgets('toggles uncontrolled and controlled state and animates thumb',
-        (tester) async {
-      final changes = <bool>[];
+    testWidgets(
+      'toggles uncontrolled and controlled state and animates thumb',
+      (tester) async {
+        final changes = <bool>[];
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadSwitch(
-            key: const ValueKey('uncontrolled'),
-            semanticLabel: 'Airplane Mode',
-            onChanged: changes.add,
-          ),
-        ),
-      );
-
-      AnimatedAlign alignOf() => tester.widget<AnimatedAlign>(
-            find.descendant(
-              of: find.byKey(const ValueKey('uncontrolled')),
-              matching: find.byType(AnimatedAlign),
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadSwitch(
+              key: const ValueKey('uncontrolled'),
+              semanticLabel: 'Airplane Mode',
+              onChanged: changes.add,
             ),
-          );
+          ),
+        );
 
-      expect(alignOf().alignment, AlignmentDirectional.centerStart);
+        AnimatedAlign alignOf() => tester.widget<AnimatedAlign>(
+          find.descendant(
+            of: find.byKey(const ValueKey('uncontrolled')),
+            matching: find.byType(AnimatedAlign),
+          ),
+        );
 
-      await tester.tap(find.byKey(const ValueKey('uncontrolled')));
-      await tester.pumpAndSettle();
-      expect(changes, [true]);
-      expect(alignOf().alignment, AlignmentDirectional.centerEnd);
+        expect(alignOf().alignment, AlignmentDirectional.centerStart);
 
-      final semantics =
-          tester.getSemantics(find.byKey(const ValueKey('uncontrolled')));
-      expect(semantics.flagsCollection.isToggled, Tristate.isTrue);
+        await tester.tap(find.byKey(const ValueKey('uncontrolled')));
+        await tester.pumpAndSettle();
+        expect(changes, [true]);
+        expect(alignOf().alignment, AlignmentDirectional.centerEnd);
 
-      // Controlled switch.
-      var controlled = true;
-      await pumpShadApp(
-        tester,
-        StatefulBuilder(
-          builder: (context, setState) {
-            return Center(
-              child: ShadSwitch(
-                checked: controlled,
-                onChanged: (v) => setState(() => controlled = v),
-              ),
-            );
-          },
-        ),
-      );
+        final semantics = tester.getSemantics(
+          find.byKey(const ValueKey('uncontrolled')),
+        );
+        expect(semantics.flagsCollection.isToggled, Tristate.isTrue);
 
-      await tester.tap(find.byType(ShadSwitch));
-      await tester.pumpAndSettle();
-      expect(controlled, isFalse);
-    });
+        // Controlled switch.
+        var controlled = true;
+        await pumpShadApp(
+          tester,
+          StatefulBuilder(
+            builder: (context, setState) {
+              return Center(
+                child: ShadSwitch(
+                  checked: controlled,
+                  onChanged: (v) => setState(() => controlled = v),
+                ),
+              );
+            },
+          ),
+        );
 
-    testWidgets('toggles with Space and Enter keys when focused',
-        (tester) async {
+        await tester.tap(find.byType(ShadSwitch));
+        await tester.pumpAndSettle();
+        expect(controlled, isFalse);
+      },
+    );
+
+    testWidgets('toggles with Space and Enter keys when focused', (
+      tester,
+    ) async {
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
       final changes = <bool>[];
@@ -106,10 +109,7 @@ void main() {
       await pumpShadApp(
         tester,
         Center(
-          child: ShadSwitch(
-            focusNode: focusNode,
-            onChanged: changes.add,
-          ),
+          child: ShadSwitch(focusNode: focusNode, onChanged: changes.add),
         ),
       );
 
@@ -177,10 +177,7 @@ void main() {
                 disabled: true,
                 onChanged: (_) => toggled++,
               ),
-              const ShadSwitch(
-                key: ValueKey('invalid'),
-                invalid: true,
-              ),
+              const ShadSwitch(key: ValueKey('invalid'), invalid: true),
             ],
           ),
         ),
@@ -190,8 +187,9 @@ void main() {
       await tester.pump();
       expect(toggled, 0);
 
-      final disabledSemantics =
-          tester.getSemantics(find.byKey(const ValueKey('disabled')));
+      final disabledSemantics = tester.getSemantics(
+        find.byKey(const ValueKey('disabled')),
+      );
       expect(disabledSemantics.flagsCollection.isEnabled, Tristate.isFalse);
 
       final invalidTrack = tester.widget<AnimatedContainer>(

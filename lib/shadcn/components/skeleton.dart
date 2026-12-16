@@ -59,9 +59,7 @@ class _ShadSkeletonState extends State<ShadSkeleton>
     return Tween<double>(
       begin: 1.0,
       end: widget.minOpacity.clamp(0.0, 1.0),
-    ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -121,10 +119,7 @@ class _ShadSkeletonState extends State<ShadSkeleton>
     );
 
     if (widget.animate && !_disableAnimations) {
-      box = FadeTransition(
-        opacity: _opacity,
-        child: box,
-      );
+      box = FadeTransition(opacity: _opacity, child: box);
     }
 
     if (widget.semanticLabel != null) {

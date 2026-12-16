@@ -18,9 +18,9 @@ class ShadBreadcrumb extends StatelessWidget {
     this.semanticLabel = 'Breadcrumb',
     this.textDirection,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   /// Typically a [ShadBreadcrumbList].
   final Widget? child;
@@ -40,17 +40,10 @@ class ShadBreadcrumb extends StatelessWidget {
     Widget content = child ?? ShadBreadcrumbList(children: children!);
 
     if (textDirection != null) {
-      content = Directionality(
-        textDirection: textDirection!,
-        child: content,
-      );
+      content = Directionality(textDirection: textDirection!, child: content);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }
 
@@ -112,9 +105,9 @@ class ShadBreadcrumbItem extends StatelessWidget {
     this.children,
     this.gap = 6.0,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -169,8 +162,9 @@ class ShadBreadcrumbLink extends StatelessWidget {
     final colors = theme.colors;
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final duration =
-        disableAnimations ? Duration.zero : theme.animationDuration;
+    final duration = disableAnimations
+        ? Duration.zero
+        : theme.animationDuration;
 
     return Semantics(
       link: true,
@@ -181,15 +175,18 @@ class ShadBreadcrumbLink extends StatelessWidget {
         onTap: onTap,
         focusNode: focusNode,
         autofocus: autofocus,
-        cursor: cursor ??
+        cursor:
+            cursor ??
             (_isInteractive
                 ? SystemMouseCursors.click
                 : SystemMouseCursors.basic),
         builder: (context, state) {
           final isHighlighted =
-              _isInteractive && (state.hovered || state.focused || state.pressed);
-          final textColor =
-              isHighlighted ? colors.foreground : colors.mutedForeground;
+              _isInteractive &&
+              (state.hovered || state.focused || state.pressed);
+          final textColor = isHighlighted
+              ? colors.foreground
+              : colors.mutedForeground;
           final resolvedStyle = theme.typography
               .resolve(theme.typography.body, color: textColor)
               .merge(style);
@@ -289,7 +286,8 @@ class ShadBreadcrumbSeparator extends StatelessWidget {
     final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
     final effectiveColor = color ?? theme.colors.mutedForeground;
 
-    final separator = child ??
+    final separator =
+        child ??
         ShadIcon(
           isRtl ? ShadIconData.chevronLeft : ShadIconData.chevronRight,
           size: size,

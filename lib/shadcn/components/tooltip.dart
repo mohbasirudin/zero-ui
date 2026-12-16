@@ -377,8 +377,9 @@ class _ShadTooltipState extends State<ShadTooltip> {
   Widget build(BuildContext context) {
     final triggerWidget = _resolveTrigger();
     final contentWidget = _resolveContent();
-    final contentConfig =
-        contentWidget is ShadTooltipContent ? contentWidget : null;
+    final contentConfig = contentWidget is ShadTooltipContent
+        ? contentWidget
+        : null;
 
     final effectiveSide = contentConfig?.side ?? widget.side;
     final effectiveAlign = contentConfig?.align ?? widget.align;
@@ -433,10 +434,7 @@ class _ShadTooltipState extends State<ShadTooltip> {
 /// Semantic wrapper around a trigger widget inside [ShadTooltip], matching
 /// shadcn/ui `TooltipTrigger`.
 class ShadTooltipTrigger extends StatelessWidget {
-  const ShadTooltipTrigger({
-    super.key,
-    required this.child,
-  });
+  const ShadTooltipTrigger({super.key, required this.child});
 
   final Widget child;
 
@@ -473,10 +471,7 @@ class ShadTooltipArrow extends StatelessWidget {
 }
 
 class _ShadTooltipArrowPainter extends CustomPainter {
-  const _ShadTooltipArrowPainter({
-    required this.side,
-    required this.color,
-  });
+  const _ShadTooltipArrowPainter({required this.side, required this.color});
 
   final ShadSide side;
   final Color color;
@@ -613,14 +608,11 @@ class ShadTooltipContent extends StatelessWidget {
     Widget result = bubble;
     if (resolvedShowArrow) {
       final arrow = Padding(
-        padding: (resolvedSide == ShadSide.top ||
-                resolvedSide == ShadSide.bottom)
+        padding:
+            (resolvedSide == ShadSide.top || resolvedSide == ShadSide.bottom)
             ? const EdgeInsets.symmetric(horizontal: 10.0)
             : const EdgeInsets.symmetric(vertical: 8.0),
-        child: ShadTooltipArrow(
-          side: resolvedSide,
-          color: effectiveBg,
-        ),
+        child: ShadTooltipArrow(side: resolvedSide, color: effectiveBg),
       );
 
       final crossAlignment = switch (resolvedAlign) {
@@ -631,34 +623,30 @@ class ShadTooltipContent extends StatelessWidget {
 
       result = switch (resolvedSide) {
         ShadSide.top => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: crossAlignment,
-            children: [bubble, arrow],
-          ),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: crossAlignment,
+          children: [bubble, arrow],
+        ),
         ShadSide.bottom => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: crossAlignment,
-            children: [arrow, bubble],
-          ),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: crossAlignment,
+          children: [arrow, bubble],
+        ),
         ShadSide.left => Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: crossAlignment,
-            textDirection: TextDirection.ltr,
-            children: [bubble, arrow],
-          ),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: crossAlignment,
+          textDirection: TextDirection.ltr,
+          children: [bubble, arrow],
+        ),
         ShadSide.right => Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: crossAlignment,
-            textDirection: TextDirection.ltr,
-            children: [arrow, bubble],
-          ),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: crossAlignment,
+          textDirection: TextDirection.ltr,
+          children: [arrow, bubble],
+        ),
       };
     }
 
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      child: result,
-    );
+    return Semantics(container: true, liveRegion: true, child: result);
   }
 }

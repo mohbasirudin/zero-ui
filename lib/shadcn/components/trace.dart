@@ -165,19 +165,16 @@ class _ShadTraceLineState extends State<ShadTraceLine> {
   Color _resolveForeground(ShadThemeData theme, bool hovered) {
     return switch (widget.status) {
       ShadTraceStatus.error => theme.colors.destructive,
-      ShadTraceStatus.pending =>
-        theme.colors.mutedForeground.withValues(alpha: 0.7),
+      ShadTraceStatus.pending => theme.colors.mutedForeground.withValues(
+        alpha: 0.7,
+      ),
       ShadTraceStatus.running => theme.colors.mutedForeground,
       ShadTraceStatus.none =>
         hovered ? theme.colors.foreground : theme.colors.mutedForeground,
     };
   }
 
-  Widget _buildRow(
-    BuildContext context,
-    ShadThemeData theme,
-    bool hovered,
-  ) {
+  Widget _buildRow(BuildContext context, ShadThemeData theme, bool hovered) {
     final fg = _resolveForeground(theme, hovered);
     final rawItems = <Widget>[];
     if (widget.icon != null) rawItems.add(widget.icon!);
@@ -283,7 +280,8 @@ class ShadTraceIcon extends StatelessWidget {
     final theme = ShadTheme.of(context);
     final lineScope = _ShadTraceLineScope.maybeOf(context);
     final inheritedColor = IconTheme.of(context).color;
-    final effectiveColor = color ??
+    final effectiveColor =
+        color ??
         (lineScope?.status == ShadTraceStatus.error
             ? theme.colors.destructive
             : inheritedColor ?? theme.colors.mutedForeground);
@@ -315,9 +313,9 @@ class ShadTraceTitle extends StatelessWidget {
     this.maxLines = 1,
     this.overflow = TextOverflow.ellipsis,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   /// Plain text title describing what happened or is happening.
   final String? text;
@@ -343,8 +341,9 @@ class ShadTraceTitle extends StatelessWidget {
 
     final Color textColor = switch (status) {
       ShadTraceStatus.error => theme.colors.destructive,
-      ShadTraceStatus.pending =>
-        theme.colors.mutedForeground.withValues(alpha: 0.75),
+      ShadTraceStatus.pending => theme.colors.mutedForeground.withValues(
+        alpha: 0.75,
+      ),
       ShadTraceStatus.running => theme.colors.mutedForeground,
       ShadTraceStatus.none =>
         hovered ? theme.colors.foreground : theme.colors.mutedForeground,
@@ -373,10 +372,7 @@ class ShadTraceTitle extends StatelessWidget {
           );
 
     if (status == ShadTraceStatus.running) {
-      titleWidget = ShadShimmer(
-        enabled: true,
-        child: titleWidget,
-      );
+      titleWidget = ShadShimmer(enabled: true, child: titleWidget);
     }
 
     return titleWidget;
@@ -393,9 +389,9 @@ class ShadTraceDescription extends StatelessWidget {
     this.style,
     this.monospace = false,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   /// Plain text description (e.g. `'+48 −12'`, `'14s'`, `'8 results'`).
   final String? text;
@@ -425,11 +421,7 @@ class ShadTraceDescription extends StatelessWidget {
       return DefaultTextStyle(style: effectiveStyle, child: child!);
     }
 
-    return Text(
-      text!,
-      style: effectiveStyle,
-      softWrap: false,
-    );
+    return Text(text!, style: effectiveStyle, softWrap: false);
   }
 }
 
@@ -448,9 +440,9 @@ class ShadTraceCollapsible extends StatelessWidget {
     this.child,
     this.spacing = 4.0,
   }) : assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Controlled open state.
   final bool? open;
@@ -599,7 +591,8 @@ class _ShadTraceCollapsibleTriggerState
                             child: AnimatedRotation(
                               turns: rotationTurns,
                               duration: theme.animationDuration,
-                              child: widget.chevronIcon ??
+                              child:
+                                  widget.chevronIcon ??
                                   ShadIcon(
                                     isRtl
                                         ? ShadIconData.chevronLeft
@@ -676,7 +669,8 @@ class ShadTraceCollapsibleContent extends StatelessWidget {
           bottom: 4.0,
         ),
         child: Container(
-          padding: padding ??
+          padding:
+              padding ??
               const EdgeInsetsDirectional.only(
                 start: 14.0,
                 top: 2.0,

@@ -10,135 +10,128 @@ import '../test_helpers.dart';
 
 void main() {
   group('ShadPagination', () {
-    testWidgets('renders full pagination with active, prev, next, and ellipsis', (
-      tester,
-    ) async {
-      int? tappedPage;
-      var prevTapped = false;
-      var nextTapped = false;
+    testWidgets(
+      'renders full pagination with active, prev, next, and ellipsis',
+      (tester) async {
+        int? tappedPage;
+        var prevTapped = false;
+        var nextTapped = false;
 
-      await pumpShadApp(
-        tester,
-        Center(
-          child: ShadPagination(
-            child: ShadPaginationContent(
+        await pumpShadApp(
+          tester,
+          Center(
+            child: ShadPagination(
+              child: ShadPaginationContent(
+                children: [
+                  ShadPaginationItem(
+                    child: ShadPaginationPrevious(
+                      onTap: () => prevTapped = true,
+                    ),
+                  ),
+                  ShadPaginationItem(
+                    child: ShadPaginationLink(
+                      onTap: () => tappedPage = 1,
+                      child: const Text('1'),
+                    ),
+                  ),
+                  ShadPaginationItem(
+                    child: ShadPaginationLink(
+                      isActive: true,
+                      onTap: () => tappedPage = 2,
+                      child: const Text('2'),
+                    ),
+                  ),
+                  ShadPaginationItem(
+                    child: ShadPaginationLink(
+                      onTap: () => tappedPage = 3,
+                      child: const Text('3'),
+                    ),
+                  ),
+                  const ShadPaginationItem(child: ShadPaginationEllipsis()),
+                  ShadPaginationItem(
+                    child: ShadPaginationNext(onTap: () => nextTapped = true),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        expect(find.text('Previous'), findsOneWidget);
+        expect(find.text('1'), findsOneWidget);
+        expect(find.text('2'), findsOneWidget);
+        expect(find.text('3'), findsOneWidget);
+        expect(find.text('Next'), findsOneWidget);
+        expect(find.byType(ShadPaginationEllipsis), findsOneWidget);
+
+        await tester.tap(find.text('Previous'));
+        await tester.pump();
+        expect(prevTapped, isTrue);
+
+        await tester.tap(find.text('3'));
+        await tester.pump();
+        expect(tappedPage, 3);
+
+        await tester.tap(find.text('Next'));
+        await tester.pump();
+        expect(nextTapped, isTrue);
+      },
+    );
+
+    testWidgets(
+      'active link uses outline border and stays opaque without onTap',
+      (tester) async {
+        const theme = ShadThemeData.light();
+
+        await pumpShadApp(
+          tester,
+          theme: theme,
+          const Center(
+            child: ShadPagination(
               children: [
                 ShadPaginationItem(
-                  child: ShadPaginationPrevious(
-                    onTap: () => prevTapped = true,
-                  ),
+                  child: ShadPaginationLink(isActive: true, child: Text('2')),
                 ),
-                ShadPaginationItem(
-                  child: ShadPaginationLink(
-                    onTap: () => tappedPage = 1,
-                    child: const Text('1'),
-                  ),
-                ),
-                ShadPaginationItem(
-                  child: ShadPaginationLink(
-                    isActive: true,
-                    onTap: () => tappedPage = 2,
-                    child: const Text('2'),
-                  ),
-                ),
-                ShadPaginationItem(
-                  child: ShadPaginationLink(
-                    onTap: () => tappedPage = 3,
-                    child: const Text('3'),
-                  ),
-                ),
-                const ShadPaginationItem(child: ShadPaginationEllipsis()),
-                ShadPaginationItem(
-                  child: ShadPaginationNext(
-                    onTap: () => nextTapped = true,
-                  ),
-                ),
+                ShadPaginationItem(child: ShadPaginationLink(child: Text('3'))),
               ],
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('Previous'), findsOneWidget);
-      expect(find.text('1'), findsOneWidget);
-      expect(find.text('2'), findsOneWidget);
-      expect(find.text('3'), findsOneWidget);
-      expect(find.text('Next'), findsOneWidget);
-      expect(find.byType(ShadPaginationEllipsis), findsOneWidget);
-
-      await tester.tap(find.text('Previous'));
-      await tester.pump();
-      expect(prevTapped, isTrue);
-
-      await tester.tap(find.text('3'));
-      await tester.pump();
-      expect(tappedPage, 3);
-
-      await tester.tap(find.text('Next'));
-      await tester.pump();
-      expect(nextTapped, isTrue);
-    });
-
-    testWidgets('active link uses outline border and stays opaque without onTap', (
-      tester,
-    ) async {
-      const theme = ShadThemeData.light();
-
-      await pumpShadApp(
-        tester,
-        theme: theme,
-        const Center(
-          child: ShadPagination(
-            children: [
-              ShadPaginationItem(
-                child: ShadPaginationLink(
-                  isActive: true,
-                  child: Text('2'),
-                ),
-              ),
-              ShadPaginationItem(
-                child: ShadPaginationLink(
-                  child: Text('3'),
-                ),
-              ),
-            ],
+        final activeContainer = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byWidgetPredicate(
+              (w) => w is ShadPaginationLink && w.isActive,
+            ),
+            matching: find.byType(AnimatedContainer),
           ),
-        ),
-      );
+        );
+        final activeDec = activeContainer.decoration as BoxDecoration;
+        expect(activeDec.border, isNotNull);
 
-      final activeContainer = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byWidgetPredicate(
-            (w) => w is ShadPaginationLink && w.isActive,
+        final inactiveContainer = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: find.byWidgetPredicate(
+              (w) => w is ShadPaginationLink && !w.isActive,
+            ),
+            matching: find.byType(AnimatedContainer),
           ),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final activeDec = activeContainer.decoration as BoxDecoration;
-      expect(activeDec.border, isNotNull);
+        );
+        final inactiveDec = inactiveContainer.decoration as BoxDecoration;
+        expect(inactiveDec.border, isNull);
 
-      final inactiveContainer = tester.widget<AnimatedContainer>(
-        find.descendant(
-          of: find.byWidgetPredicate(
-            (w) => w is ShadPaginationLink && !w.isActive,
+        // Active link with onTap == null is not dimmed.
+        expect(
+          find.descendant(
+            of: find.byWidgetPredicate(
+              (w) => w is ShadPaginationLink && w.isActive,
+            ),
+            matching: find.byType(Opacity),
           ),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
-      final inactiveDec = inactiveContainer.decoration as BoxDecoration;
-      expect(inactiveDec.border, isNull);
-
-      // Active link with onTap == null is not dimmed.
-      expect(
-        find.descendant(
-          of: find.byWidgetPredicate(
-            (w) => w is ShadPaginationLink && w.isActive,
-          ),
-          matching: find.byType(Opacity),
-        ),
-        findsNothing,
-      );
-    });
+          findsNothing,
+        );
+      },
+    );
 
     testWidgets('supports iconOnly, custom labels, sizes, and disabled state', (
       tester,
@@ -251,9 +244,7 @@ void main() {
               ShadPaginationItem(
                 child: ShadPaginationLink(isActive: true, child: Text('١')),
               ),
-              ShadPaginationItem(
-                child: ShadPaginationNext(label: 'التالي'),
-              ),
+              ShadPaginationItem(child: ShadPaginationNext(label: 'التالي')),
             ],
           ),
         ),

@@ -31,10 +31,7 @@ class ShadCollapsibleScope {
 }
 
 class _ShadCollapsibleInherited extends InheritedWidget {
-  const _ShadCollapsibleInherited({
-    required this.scope,
-    required super.child,
-  });
+  const _ShadCollapsibleInherited({required this.scope, required super.child});
 
   final ShadCollapsibleScope scope;
 
@@ -61,14 +58,14 @@ class ShadCollapsible extends StatefulWidget {
     this.children,
     this.spacing = 0.0,
     this.crossAxisAlignment = CrossAxisAlignment.stretch,
-  })  : assert(
-          child != null || children != null,
-          'Provide either child or children.',
-        ),
-        assert(
-          child == null || children == null,
-          'Cannot provide both child and children.',
-        );
+  }) : assert(
+         child != null || children != null,
+         'Provide either child or children.',
+       ),
+       assert(
+         child == null || children == null,
+         'Cannot provide both child and children.',
+       );
 
   /// Controlled open state. When non-null, overrides internal state.
   final bool? open;
@@ -99,7 +96,9 @@ class ShadCollapsible extends StatefulWidget {
     final scope = maybeOf(context);
     if (scope == null) {
       throw FlutterError.fromParts(<DiagnosticsNode>[
-        ErrorSummary('ShadCollapsible.of() called with no ShadCollapsible ancestor.'),
+        ErrorSummary(
+          'ShadCollapsible.of() called with no ShadCollapsible ancestor.',
+        ),
         ErrorDescription(
           'Ensure ShadCollapsibleTrigger, ShadCollapsibleContent, or any '
           'caller of ShadCollapsible.of(context) is placed inside a ShadCollapsible.',
@@ -179,10 +178,7 @@ class _ShadCollapsibleState extends State<ShadCollapsible> {
       );
     }
 
-    return _ShadCollapsibleInherited(
-      scope: scope,
-      child: content,
-    );
+    return _ShadCollapsibleInherited(scope: scope, child: content);
   }
 }
 
@@ -200,14 +196,14 @@ class ShadCollapsibleTrigger extends StatelessWidget {
     this.autofocus = false,
     this.cursor,
     this.semanticLabel,
-  })  : assert(
-          child != null || builder != null,
-          'Provide either child or builder.',
-        ),
-        assert(
-          child == null || builder == null,
-          'Cannot provide both child and builder.',
-        );
+  }) : assert(
+         child != null || builder != null,
+         'Provide either child or builder.',
+       ),
+       assert(
+         child == null || builder == null,
+         'Cannot provide both child and builder.',
+       );
 
   /// Static trigger content wrapped in a [ShadInteractive] button.
   final Widget? child;
@@ -218,7 +214,8 @@ class ShadCollapsibleTrigger extends StatelessWidget {
     BuildContext context,
     bool isOpen,
     VoidCallback? toggle,
-  )? builder;
+  )?
+  builder;
 
   /// Optional focus node used when rendering [child].
   final FocusNode? focusNode;
@@ -266,10 +263,7 @@ class ShadCollapsibleTrigger extends StatelessWidget {
             duration: theme.animationDuration,
             decoration: BoxDecoration(
               borderRadius: theme.radii.borderRadiusSm,
-              boxShadow: shadFocusRingShadows(
-                theme,
-                focused: state.focused,
-              ),
+              boxShadow: shadFocusRingShadows(theme, focused: state.focused),
             ),
             child: child!,
           );
@@ -327,10 +321,7 @@ class _ShadCollapsibleContentState extends State<ShadCollapsibleContent>
       vsync: this,
       duration: widget.duration ?? const Duration(milliseconds: 200),
     );
-    _heightFactor = CurvedAnimation(
-      parent: _controller,
-      curve: widget.curve,
-    );
+    _heightFactor = CurvedAnimation(parent: _controller, curve: widget.curve);
     _controller.addStatusListener(_handleStatusChange);
   }
 
@@ -368,10 +359,7 @@ class _ShadCollapsibleContentState extends State<ShadCollapsibleContent>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.curve != widget.curve) {
       _heightFactor.dispose();
-      _heightFactor = CurvedAnimation(
-        parent: _controller,
-        curve: widget.curve,
-      );
+      _heightFactor = CurvedAnimation(parent: _controller, curve: widget.curve);
     }
     if (oldWidget.duration != widget.duration && widget.duration != null) {
       _controller.duration = widget.duration;
@@ -421,10 +409,7 @@ class _ShadCollapsibleContentState extends State<ShadCollapsibleContent>
     if (widget.maintainState) {
       return Offstage(
         offstage: closed,
-        child: TickerMode(
-          enabled: !closed,
-          child: animatedChild,
-        ),
+        child: TickerMode(enabled: !closed, child: animatedChild),
       );
     }
 

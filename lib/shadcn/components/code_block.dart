@@ -11,24 +11,13 @@ import '../utils/shad_scroll_fade.dart';
 import 'button.dart';
 
 /// Size presets for [ShadCodeBlock], matching shadcn/ui `CodeBlock`.
-enum ShadCodeBlockSize {
-  defaultSize,
-  sm,
-}
+enum ShadCodeBlockSize { defaultSize, sm }
 
 /// Visual tone variants for [ShadCodeBlock], matching shadcn/ui `CodeBlock`.
-enum ShadCodeBlockVariant {
-  defaultVariant,
-  destructive,
-}
+enum ShadCodeBlockVariant { defaultVariant, destructive }
 
 /// Per-line highlight / diff variants for [ShadCodeBlockLine].
-enum ShadCodeBlockLineVariant {
-  defaultVariant,
-  highlighted,
-  added,
-  removed,
-}
+enum ShadCodeBlockLineVariant { defaultVariant, highlighted, added, removed }
 
 class _ShadCodeBlockScope extends InheritedWidget {
   const _ShadCodeBlockScope({
@@ -89,7 +78,8 @@ class _ShadCodeBlockLineScope extends InheritedWidget {
   final double lineHeight;
 
   static _ShadCodeBlockLineScope? maybeOf(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<_ShadCodeBlockLineScope>();
+    return context
+        .dependOnInheritedWidgetOfExactType<_ShadCodeBlockLineScope>();
   }
 
   @override
@@ -124,7 +114,11 @@ List<InlineSpan> shadHighlightCode(
   final lines = normalized.split('\n');
   final lang = language?.trim().toLowerCase();
 
-  if (lang == null || lang.isEmpty || lang == 'text' || lang == 'plain' || lang == 'txt') {
+  if (lang == null ||
+      lang.isEmpty ||
+      lang == 'text' ||
+      lang == 'plain' ||
+      lang == 'txt') {
     return lines.map<InlineSpan>((line) => TextSpan(text: line)).toList();
   }
 
@@ -139,10 +133,16 @@ List<InlineSpan> shadHighlightCode(
   if (lang == 'diff') {
     return lines.map<InlineSpan>((line) {
       if (line.startsWith('@@')) {
-        return TextSpan(text: line, style: TextStyle(color: palette.comment));
+        return TextSpan(
+          text: line,
+          style: TextStyle(color: palette.comment),
+        );
       }
       if (line.startsWith('+')) {
-        return TextSpan(text: line, style: TextStyle(color: theme.colors.success));
+        return TextSpan(
+          text: line,
+          style: TextStyle(color: theme.colors.success),
+        );
       }
       if (line.startsWith('-')) {
         return TextSpan(
@@ -155,11 +155,15 @@ List<InlineSpan> shadHighlightCode(
   }
 
   if (lang == 'json') {
-    return lines.map<InlineSpan>((line) => _highlightJsonLine(line, palette)).toList();
+    return lines
+        .map<InlineSpan>((line) => _highlightJsonLine(line, palette))
+        .toList();
   }
 
   if (lang == 'bash' || lang == 'sh' || lang == 'shell' || lang == 'zsh') {
-    return lines.map<InlineSpan>((line) => _highlightShellLine(line, palette)).toList();
+    return lines
+        .map<InlineSpan>((line) => _highlightShellLine(line, palette))
+        .toList();
   }
 
   if (lang == 'css' || lang == 'scss') {
@@ -167,26 +171,48 @@ List<InlineSpan> shadHighlightCode(
   }
 
   if (lang == 'html' || lang == 'xml') {
-    return lines.map<InlineSpan>((line) => _highlightMarkupLine(line, palette)).toList();
+    return lines
+        .map<InlineSpan>((line) => _highlightMarkupLine(line, palette))
+        .toList();
   }
 
   if (lang == 'yaml' || lang == 'yml') {
-    return lines.map<InlineSpan>((line) => _highlightYamlLine(line, palette)).toList();
+    return lines
+        .map<InlineSpan>((line) => _highlightYamlLine(line, palette))
+        .toList();
   }
 
   if (lang == 'markdown' || lang == 'md') {
-    return lines.map<InlineSpan>((line) => _highlightMarkdownLine(line, palette)).toList();
+    return lines
+        .map<InlineSpan>((line) => _highlightMarkdownLine(line, palette))
+        .toList();
   }
 
   if (lang == 'sql') {
     return lines
-        .map<InlineSpan>((line) => _highlightCodeLine(line, palette, _sqlKeywords, hashComment: false, dashComment: true))
+        .map<InlineSpan>(
+          (line) => _highlightCodeLine(
+            line,
+            palette,
+            _sqlKeywords,
+            hashComment: false,
+            dashComment: true,
+          ),
+        )
         .toList();
   }
 
   if (lang == 'python' || lang == 'py') {
     return lines
-        .map<InlineSpan>((line) => _highlightCodeLine(line, palette, _pythonKeywords, hashComment: true, dashComment: false))
+        .map<InlineSpan>(
+          (line) => _highlightCodeLine(
+            line,
+            palette,
+            _pythonKeywords,
+            hashComment: true,
+            dashComment: false,
+          ),
+        )
         .toList();
   }
 
@@ -501,10 +527,7 @@ InlineSpan _highlightAnsiLine(String line, ShadThemeData theme) {
     final rawCodes = match.group(1) ?? '';
     final codes = rawCodes.isEmpty
         ? const [0]
-        : rawCodes
-            .split(';')
-            .map((part) => int.tryParse(part) ?? 0)
-            .toList();
+        : rawCodes.split(';').map((part) => int.tryParse(part) ?? 0).toList();
     for (final code in codes) {
       switch (code) {
         case 0:
@@ -572,7 +595,10 @@ List<InlineSpan> _highlightCStyleLines(
       final closeIdx = line.indexOf('*/');
       if (closeIdx == -1) {
         result.add(
-          TextSpan(text: line, style: TextStyle(color: palette.comment)),
+          TextSpan(
+            text: line,
+            style: TextStyle(color: palette.comment),
+          ),
         );
         continue;
       }
@@ -638,8 +664,8 @@ InlineSpan _highlightCodeLine(
   final regex = hashComment
       ? _pyTokenRegex
       : dashComment
-          ? _sqlTokenRegex
-          : _cTokenRegex;
+      ? _sqlTokenRegex
+      : _cTokenRegex;
   final spans = <InlineSpan>[];
   var cursor = 0;
 
@@ -682,7 +708,10 @@ InlineSpan _highlightCodeLine(
     spans.add(
       color == null
           ? TextSpan(text: token)
-          : TextSpan(text: token, style: TextStyle(color: color)),
+          : TextSpan(
+              text: token,
+              style: TextStyle(color: color),
+            ),
     );
     cursor = match.end;
   }
@@ -714,7 +743,12 @@ InlineSpan _highlightJsonLine(String line, _ShadCodePalette palette) {
     } else {
       color = palette.number;
     }
-    spans.add(TextSpan(text: token, style: TextStyle(color: color)));
+    spans.add(
+      TextSpan(
+        text: token,
+        style: TextStyle(color: color),
+      ),
+    );
     cursor = match.end;
   }
   if (cursor < line.length) {
@@ -747,7 +781,12 @@ InlineSpan _highlightShellLine(String line, _ShadCodePalette palette) {
     } else {
       color = palette.keyword;
     }
-    spans.add(TextSpan(text: token, style: TextStyle(color: color)));
+    spans.add(
+      TextSpan(
+        text: token,
+        style: TextStyle(color: color),
+      ),
+    );
     cursor = match.end;
   }
   if (cursor < line.length) {
@@ -784,7 +823,12 @@ List<InlineSpan> _highlightCssLines(
       } else {
         color = palette.number;
       }
-      spans.add(TextSpan(text: token, style: TextStyle(color: color)));
+      spans.add(
+        TextSpan(
+          text: token,
+          style: TextStyle(color: color),
+        ),
+      );
       cursor = match.end;
     }
     if (cursor < line.length) {
@@ -816,7 +860,12 @@ InlineSpan _highlightMarkupLine(String line, _ShadCodePalette palette) {
     } else {
       color = palette.punctuation;
     }
-    spans.add(TextSpan(text: token, style: TextStyle(color: color)));
+    spans.add(
+      TextSpan(
+        text: token,
+        style: TextStyle(color: color),
+      ),
+    );
     cursor = match.end;
   }
   if (cursor < line.length) {
@@ -830,7 +879,10 @@ final RegExp _yamlLineRegex = RegExp(r'^(\s*)([A-Za-z0-9_.-]+)(:)(\s*)(.*)$');
 InlineSpan _highlightYamlLine(String line, _ShadCodePalette palette) {
   final trimmed = line.trimLeft();
   if (trimmed.startsWith('#')) {
-    return TextSpan(text: line, style: TextStyle(color: palette.comment));
+    return TextSpan(
+      text: line,
+      style: TextStyle(color: palette.comment),
+    );
   }
   final match = _yamlLineRegex.firstMatch(line);
   if (match == null) {
@@ -852,11 +904,17 @@ InlineSpan _highlightYamlLine(String line, _ShadCodePalette palette) {
   return TextSpan(
     children: [
       TextSpan(text: indent),
-      TextSpan(text: key, style: TextStyle(color: palette.property)),
+      TextSpan(
+        text: key,
+        style: TextStyle(color: palette.property),
+      ),
       TextSpan(text: colon + space),
       valColor == null
           ? TextSpan(text: val)
-          : TextSpan(text: val, style: TextStyle(color: valColor)),
+          : TextSpan(
+              text: val,
+              style: TextStyle(color: valColor),
+            ),
     ],
   );
 }
@@ -869,7 +927,10 @@ InlineSpan _highlightMarkdownLine(String line, _ShadCodePalette palette) {
     );
   }
   if (line.startsWith('```')) {
-    return TextSpan(text: line, style: TextStyle(color: palette.comment));
+    return TextSpan(
+      text: line,
+      style: TextStyle(color: palette.comment),
+    );
   }
   return TextSpan(text: line);
 }
@@ -893,9 +954,9 @@ class ShadCodeBlock extends StatefulWidget {
     this.borderColor,
     this.semanticLabel,
   }) : assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Visual tone (`defaultVariant` or `destructive` for errors).
   final ShadCodeBlockVariant variant;
@@ -949,19 +1010,23 @@ class _ShadCodeBlockState extends State<ShadCodeBlock> {
     final isDark = theme.brightness == Brightness.dark;
     final isDestructive = widget.variant == ShadCodeBlockVariant.destructive;
 
-    final effectiveBg = widget.backgroundColor ??
+    final effectiveBg =
+        widget.backgroundColor ??
         (isDestructive
             ? theme.colors.destructive.withValues(alpha: isDark ? 0.14 : 0.06)
             : (isDark
-                ? theme.colors.card
-                : theme.colors.muted.withValues(alpha: 0.45)));
-    final effectiveBorder = widget.borderColor ??
+                  ? theme.colors.card
+                  : theme.colors.muted.withValues(alpha: 0.45)));
+    final effectiveBorder =
+        widget.borderColor ??
         (isDestructive
             ? theme.colors.destructive.withValues(alpha: isDark ? 0.4 : 0.3)
             : theme.colors.border);
-    final effectiveFg =
-        isDestructive ? theme.colors.destructive : theme.colors.foreground;
-    final effectiveRadius = widget.borderRadius ??
+    final effectiveFg = isDestructive
+        ? theme.colors.destructive
+        : theme.colors.foreground;
+    final effectiveRadius =
+        widget.borderRadius ??
         (widget.size == ShadCodeBlockSize.sm
             ? theme.radii.borderRadiusMd
             : theme.radii.borderRadiusLg);
@@ -1009,11 +1074,7 @@ class _ShadCodeBlockState extends State<ShadCodeBlock> {
       body = Stack(
         children: [
           body,
-          PositionedDirectional(
-            top: inset,
-            end: inset,
-            child: floatingActions,
-          ),
+          PositionedDirectional(top: inset, end: inset, child: floatingActions),
         ],
       );
     } else if (floatingActions != null && hasHeader) {
@@ -1109,9 +1170,9 @@ class ShadCodeBlockHeader extends StatelessWidget {
     this.borderColor,
     this.gap = 8.0,
   }) : assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Optional title slot (typically [ShadCodeBlockTitle]).
   final Widget? title;
@@ -1145,15 +1206,18 @@ class ShadCodeBlockHeader extends StatelessWidget {
     final isSm = scope?.size == ShadCodeBlockSize.sm;
     final isDestructive = scope?.variant == ShadCodeBlockVariant.destructive;
 
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (isSm
             ? const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0)
             : const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0));
-    final effectiveBorder = borderColor ??
+    final effectiveBorder =
+        borderColor ??
         (isDestructive
             ? theme.colors.destructive.withValues(alpha: isDark ? 0.35 : 0.25)
             : theme.colors.border);
-    final effectiveBg = backgroundColor ??
+    final effectiveBg =
+        backgroundColor ??
         (isDestructive
             ? theme.colors.destructive.withValues(alpha: isDark ? 0.08 : 0.04)
             : theme.colors.muted.withValues(alpha: isDark ? 0.35 : 0.4));
@@ -1223,9 +1287,9 @@ class ShadCodeBlockTitle extends StatelessWidget {
     this.gap = 6.0,
     this.style,
   }) : assert(
-          text != null || child != null || children != null,
-          'Provide text, child, or children.',
-        );
+         text != null || child != null || children != null,
+         'Provide text, child, or children.',
+       );
 
   /// Plain text filename or title.
   final String? text;
@@ -1321,9 +1385,9 @@ class ShadCodeBlockActions extends StatelessWidget {
     this.alwaysVisible = false,
     this.padding,
   }) : assert(
-          (children != null) != (child != null),
-          'Provide either children or child, but not both.',
-        );
+         (children != null) != (child != null),
+         'Provide either children or child, but not both.',
+       );
 
   /// Action buttons (e.g. wrap toggle, download, [ShadCodeBlockCopyButton]).
   final List<Widget>? children;
@@ -1344,7 +1408,8 @@ class ShadCodeBlockActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
     final scope = _ShadCodeBlockScope.maybeOf(context);
-    final isFloating = scope != null && !scope.isInsideHeader && !scope.hasHeader;
+    final isFloating =
+        scope != null && !scope.isInsideHeader && !scope.hasHeader;
 
     final Widget row = Row(
       mainAxisSize: MainAxisSize.min,
@@ -1471,11 +1536,11 @@ class _ShadCodeBlockCopyButtonState extends State<ShadCodeBlockCopyButton> {
     final theme = ShadTheme.of(context);
     final iconWidget = _copied
         ? (widget.copiedIcon ??
-            ShadIcon(
-              ShadIconData.check,
-              size: 13.0,
-              color: theme.colors.success,
-            ))
+              ShadIcon(
+                ShadIconData.check,
+                size: 13.0,
+                color: theme.colors.success,
+              ))
         : (widget.copyIcon ?? const ShadIcon(ShadIconData.copy, size: 13.0));
 
     return Stack(
@@ -1487,8 +1552,9 @@ class _ShadCodeBlockCopyButtonState extends State<ShadCodeBlockCopyButton> {
           disabled: widget.disabled,
           focusNode: widget.focusNode,
           autofocus: widget.autofocus,
-          semanticLabel:
-              _copied ? widget.copiedSemanticLabel : widget.semanticLabel,
+          semanticLabel: _copied
+              ? widget.copiedSemanticLabel
+              : widget.semanticLabel,
           onPressed: widget.disabled ? null : _handleCopy,
           child: iconWidget,
         ),
@@ -1679,8 +1745,9 @@ class _ShadCodeBlockContentState extends State<ShadCodeBlockContent> {
     final horizontalPad = isSm ? 10.0 : 14.0;
     final verticalPad = isSm ? 8.0 : 12.0;
 
-    final codeColor =
-        isDestructive ? theme.colors.destructive : theme.colors.foreground;
+    final codeColor = isDestructive
+        ? theme.colors.destructive
+        : theme.colors.foreground;
     final effectiveStyle = TextStyle(
       fontFamily: theme.typography.monoFontFamily,
       fontSize: fontSize,
@@ -1689,16 +1756,14 @@ class _ShadCodeBlockContentState extends State<ShadCodeBlockContent> {
     ).merge(widget.textStyle);
 
     final explicitLines = widget.lines ?? widget.children;
-    final resolvedPadding = widget.padding?.resolve(TextDirection.ltr) ??
+    final resolvedPadding =
+        widget.padding?.resolve(TextDirection.ltr) ??
         EdgeInsets.symmetric(horizontal: horizontalPad, vertical: verticalPad);
 
     Widget contentBody;
 
     if (widget.child != null && explicitLines == null && widget.code == null) {
-      contentBody = Padding(
-        padding: resolvedPadding,
-        child: widget.child!,
-      );
+      contentBody = Padding(padding: resolvedPadding, child: widget.child!);
     } else if (explicitLines == null &&
         widget.code != null &&
         !widget.lineNumbers &&
@@ -1706,11 +1771,7 @@ class _ShadCodeBlockContentState extends State<ShadCodeBlockContent> {
       // Single text node fast path for plain streaming output without line numbers.
       contentBody = Padding(
         padding: resolvedPadding,
-        child: Text(
-          widget.code!,
-          style: effectiveStyle,
-          softWrap: widget.wrap,
-        ),
+        child: Text(widget.code!, style: effectiveStyle, softWrap: widget.wrap),
       );
     } else {
       final List<Widget> lineWidgets;
@@ -1908,22 +1969,25 @@ class ShadCodeBlockLine extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final lineScope = _ShadCodeBlockLineScope.maybeOf(context);
 
-    final effectiveStyle = (lineScope?.codeStyle ??
-            TextStyle(
-              fontFamily: theme.typography.monoFontFamily,
-              fontSize: 13.0,
-              height: 1.55,
-              color: theme.colors.foreground,
-            ))
-        .merge(textStyle);
-    final lineHeight = lineScope?.lineHeight ??
+    final effectiveStyle =
+        (lineScope?.codeStyle ??
+                TextStyle(
+                  fontFamily: theme.typography.monoFontFamily,
+                  fontSize: 13.0,
+                  height: 1.55,
+                  color: theme.colors.foreground,
+                ))
+            .merge(textStyle);
+    final lineHeight =
+        lineScope?.lineHeight ??
         ((effectiveStyle.fontSize ?? 13.0) * (effectiveStyle.height ?? 1.55));
     final hPad = lineScope?.horizontalPadding ?? 14.0;
     final wrap = lineScope?.wrap ?? false;
     final showLineNumbers = lineScope?.showLineNumbers ?? false;
     final gutterWidth = lineScope?.gutterWidth ?? 28.0;
     final resolvedLineNumber = lineNumber ?? lineScope?.lineNumber;
-    final showDiffColumn = (lineScope?.hasDiffLines ?? false) ||
+    final showDiffColumn =
+        (lineScope?.hasDiffLines ?? false) ||
         variant == ShadCodeBlockLineVariant.added ||
         variant == ShadCodeBlockLineVariant.removed;
 
@@ -1954,16 +2018,16 @@ class ShadCodeBlockLine extends StatelessWidget {
     if (child != null) {
       codeWidget = child!;
     } else if (span != null) {
-      final isEmptySpan = span is TextSpan &&
+      final isEmptySpan =
+          span is TextSpan &&
           (span as TextSpan).text?.isEmpty == true &&
           ((span as TextSpan).children?.isEmpty ?? true);
       codeWidget = isEmptySpan
-          ? SizedBox(height: lineHeight, child: Text(' ', style: effectiveStyle))
-          : Text.rich(
-              span!,
-              style: effectiveStyle,
-              softWrap: wrap,
-            );
+          ? SizedBox(
+              height: lineHeight,
+              child: Text(' ', style: effectiveStyle),
+            )
+          : Text.rich(span!, style: effectiveStyle, softWrap: wrap);
     } else if (spans != null) {
       codeWidget = Text.rich(
         TextSpan(children: spans),
@@ -1973,12 +2037,11 @@ class ShadCodeBlockLine extends StatelessWidget {
     } else {
       final contentText = text ?? '';
       codeWidget = contentText.isEmpty
-          ? SizedBox(height: lineHeight, child: Text(' ', style: effectiveStyle))
-          : Text(
-              contentText,
-              style: effectiveStyle,
-              softWrap: wrap,
-            );
+          ? SizedBox(
+              height: lineHeight,
+              child: Text(' ', style: effectiveStyle),
+            )
+          : Text(contentText, style: effectiveStyle, softWrap: wrap);
     }
 
     final rowChildren = <Widget>[];
@@ -2025,9 +2088,7 @@ class ShadCodeBlockLine extends StatelessWidget {
       );
     }
 
-    rowChildren.add(
-      wrap ? Expanded(child: codeWidget) : codeWidget,
-    );
+    rowChildren.add(wrap ? Expanded(child: codeWidget) : codeWidget);
 
     return Container(
       constraints: BoxConstraints(minHeight: lineHeight),
@@ -2063,9 +2124,9 @@ class ShadCodeBlockFooter extends StatelessWidget {
     this.backgroundColor,
     this.borderColor,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   /// Single footer widget.
   final Widget? child;
@@ -2096,11 +2157,13 @@ class ShadCodeBlockFooter extends StatelessWidget {
     final isSm = scope?.size == ShadCodeBlockSize.sm;
     final isDestructive = scope?.variant == ShadCodeBlockVariant.destructive;
 
-    final effectivePadding = padding ??
+    final effectivePadding =
+        padding ??
         (isSm
             ? const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0)
             : const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0));
-    final effectiveBorder = borderColor ??
+    final effectiveBorder =
+        borderColor ??
         (isDestructive
             ? theme.colors.destructive.withValues(alpha: isDark ? 0.35 : 0.25)
             : theme.colors.border);

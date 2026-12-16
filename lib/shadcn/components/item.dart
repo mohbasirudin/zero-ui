@@ -92,11 +92,7 @@ class ShadItemGroup extends StatelessWidget {
       content = Padding(padding: padding!, child: content);
     }
 
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: content,
-    );
+    return Semantics(container: true, label: semanticLabel, child: content);
   }
 }
 
@@ -155,9 +151,9 @@ class ShadItem extends StatelessWidget {
     this.semanticLabel,
     this.textDirection,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final ShadItemVariant variant;
   final ShadItemSize size;
@@ -188,7 +184,8 @@ class ShadItem extends StatelessWidget {
   final String? semanticLabel;
   final TextDirection? textDirection;
 
-  bool get _isInteractive => !disabled && (onTap != null || onLongPress != null);
+  bool get _isInteractive =>
+      !disabled && (onTap != null || onLongPress != null);
 
   EdgeInsetsGeometry _defaultPadding() {
     switch (size) {
@@ -248,11 +245,7 @@ class ShadItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: effectiveGap,
-      children: [
-        ...headers,
-        ?mainRow,
-        ...footers,
-      ],
+      children: [...headers, ?mainRow, ...footers],
     );
   }
 
@@ -265,8 +258,9 @@ class ShadItem extends StatelessWidget {
     final effectiveRadius = borderRadius ?? theme.radii.borderRadiusMd;
     final disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final duration =
-        disableAnimations ? Duration.zero : theme.animationDuration;
+    final duration = disableAnimations
+        ? Duration.zero
+        : theme.animationDuration;
 
     Color baseBackground() {
       if (backgroundColor != null) return backgroundColor!;
@@ -303,10 +297,7 @@ class ShadItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: effectiveRadius,
-          border: Border.all(
-            color: resolvedBorderColor(focused),
-            width: 1.0,
-          ),
+          border: Border.all(color: resolvedBorderColor(focused), width: 1.0),
           boxShadow: shadFocusRingShadows(theme, focused: focused),
         ),
         child: DefaultTextStyle.merge(
@@ -333,7 +324,8 @@ class ShadItem extends StatelessWidget {
         onLongPress: onLongPress,
         focusNode: focusNode,
         autofocus: autofocus,
-        cursor: cursor ??
+        cursor:
+            cursor ??
             (_isInteractive
                 ? SystemMouseCursors.click
                 : SystemMouseCursors.basic),
@@ -352,17 +344,10 @@ class ShadItem extends StatelessWidget {
       );
     }
 
-    result = _ShadItemScope(
-      variant: variant,
-      size: size,
-      child: result,
-    );
+    result = _ShadItemScope(variant: variant, size: size, child: result);
 
     if (textDirection != null) {
-      result = Directionality(
-        textDirection: textDirection!,
-        child: result,
-      );
+      result = Directionality(textDirection: textDirection!, child: result);
     }
 
     return result;
@@ -414,10 +399,7 @@ class ShadItemMedia extends StatelessWidget {
           decoration: BoxDecoration(
             color: backgroundColor ?? colors.muted,
             borderRadius: effectiveRadius,
-            border: Border.all(
-              color: borderColor ?? colors.border,
-              width: 1.0,
-            ),
+            border: Border.all(color: borderColor ?? colors.border, width: 1.0),
           ),
           child: IconTheme(
             data: IconThemeData(size: iconSize, color: colors.foreground),
@@ -425,16 +407,13 @@ class ShadItemMedia extends StatelessWidget {
           ),
         );
       case ShadItemMediaVariant.image:
-        final defaultImageSize =
-            itemScope?.size == ShadItemSize.xs ? 32.0 : 40.0;
+        final defaultImageSize = itemScope?.size == ShadItemSize.xs
+            ? 32.0
+            : 40.0;
         final boxSize = size ?? defaultImageSize;
         return ClipRRect(
           borderRadius: effectiveRadius,
-          child: SizedBox(
-            width: boxSize,
-            height: boxSize,
-            child: child,
-          ),
+          child: SizedBox(width: boxSize, height: boxSize, child: child),
         );
     }
   }
@@ -451,9 +430,9 @@ class ShadItemContent extends StatelessWidget {
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.expand = true,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -487,9 +466,9 @@ class ShadItemTitle extends StatelessWidget {
     this.overflow,
     this.textAlign,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -517,7 +496,8 @@ class ShadItemTitle extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow ?? (maxLines != null ? TextOverflow.ellipsis : null),
       textAlign: textAlign,
-      child: child ??
+      child:
+          child ??
           Text(
             text!,
             maxLines: maxLines,
@@ -540,9 +520,9 @@ class ShadItemDescription extends StatelessWidget {
     this.overflow = TextOverflow.ellipsis,
     this.textAlign,
   }) : assert(
-          (text != null) != (child != null),
-          'Provide either text or child, but not both.',
-        );
+         (text != null) != (child != null),
+         'Provide either text or child, but not both.',
+       );
 
   final String? text;
   final Widget? child;
@@ -566,7 +546,8 @@ class ShadItemDescription extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow,
       textAlign: textAlign,
-      child: child ??
+      child:
+          child ??
           Text(
             text!,
             maxLines: maxLines,
@@ -580,15 +561,11 @@ class ShadItemDescription extends StatelessWidget {
 /// Trailing container for buttons or affordances inside [ShadItem], matching
 /// shadcn/ui `ItemActions`.
 class ShadItemActions extends StatelessWidget {
-  const ShadItemActions({
-    super.key,
-    this.child,
-    this.children,
-    this.gap = 8.0,
-  }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+  const ShadItemActions({super.key, this.child, this.children, this.gap = 8.0})
+    : assert(
+        (child != null) != (children != null),
+        'Provide either child or children, but not both.',
+      );
 
   final Widget? child;
   final List<Widget>? children;
@@ -616,9 +593,9 @@ class ShadItemHeader extends StatelessWidget {
     this.mainAxisAlignment = MainAxisAlignment.spaceBetween,
     this.gap = 8.0,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;
@@ -647,9 +624,9 @@ class ShadItemFooter extends StatelessWidget {
     this.mainAxisAlignment = MainAxisAlignment.spaceBetween,
     this.gap = 8.0,
   }) : assert(
-          (child != null) != (children != null),
-          'Provide either child or children, but not both.',
-        );
+         (child != null) != (children != null),
+         'Provide either child or children, but not both.',
+       );
 
   final Widget? child;
   final List<Widget>? children;

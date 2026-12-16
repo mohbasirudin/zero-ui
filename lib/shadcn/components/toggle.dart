@@ -6,17 +6,10 @@ import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 
 /// Visual variants for [ShadToggle], matching shadcn/ui `Toggle`.
-enum ShadToggleVariant {
-  defaultVariant,
-  outline,
-}
+enum ShadToggleVariant { defaultVariant, outline }
 
 /// Size presets for [ShadToggle], matching shadcn/ui `Toggle`.
-enum ShadToggleSize {
-  sm,
-  defaultSize,
-  lg,
-}
+enum ShadToggleSize { sm, defaultSize, lg }
 
 /// Resolved visual tokens for a [ShadToggle] state.
 @immutable
@@ -146,11 +139,7 @@ ShadToggleStyle shadToggleStyle(
   );
 
   final textStyle = theme.typography.resolve(
-    TextStyle(
-      fontSize: fontSize,
-      fontWeight: FontWeight.w500,
-      height: 1.2,
-    ),
+    TextStyle(fontSize: fontSize, fontWeight: FontWeight.w500, height: 1.2),
     color: fg,
   );
 
@@ -411,17 +400,17 @@ class _ShadToggleDecoration extends BoxDecoration {
 
   @override
   BoxDecoration? lerpFrom(Decoration? a, double t) => switch (a) {
-        null => _ShadToggleDecoration._from(scale(t)),
-        BoxDecoration() => _lerp(a, this, t),
-        _ => super.lerpFrom(a, t),
-      };
+    null => _ShadToggleDecoration._from(scale(t)),
+    BoxDecoration() => _lerp(a, this, t),
+    _ => super.lerpFrom(a, t),
+  };
 
   @override
   BoxDecoration? lerpTo(Decoration? b, double t) => switch (b) {
-        null => _ShadToggleDecoration._from(scale(1.0 - t)),
-        BoxDecoration() => _lerp(this, b, t),
-        _ => super.lerpTo(b, t),
-      };
+    null => _ShadToggleDecoration._from(scale(1.0 - t)),
+    BoxDecoration() => _lerp(this, b, t),
+    _ => super.lerpTo(b, t),
+  };
 
   static BoxDecoration _lerp(BoxDecoration a, BoxDecoration b, double t) {
     if (identical(a, b)) {
@@ -437,7 +426,11 @@ class _ShadToggleDecoration extends BoxDecoration {
       color: Color.lerp(a.color, b.color, t),
       image: DecorationImage.lerp(a.image, b.image, t),
       border: _lerpBoxBorderSafely(a.border, b.border, t),
-      borderRadius: BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t),
+      borderRadius: BorderRadiusGeometry.lerp(
+        a.borderRadius,
+        b.borderRadius,
+        t,
+      ),
       boxShadow: BoxShadow.lerpList(a.boxShadow, b.boxShadow, t),
       gradient: Gradient.lerp(a.gradient, b.gradient, t),
       shape: t < 0.5 ? a.shape : b.shape,
@@ -463,11 +456,7 @@ class _ShadToggleDecoration extends BoxDecoration {
     return found;
   }
 
-  static BoxBorder? _lerpBoxBorderSafely(
-    BoxBorder? a,
-    BoxBorder? b,
-    double t,
-  ) {
+  static BoxBorder? _lerpBoxBorderSafely(BoxBorder? a, BoxBorder? b, double t) {
     if (identical(a, b)) return a;
     if (a is! Border || b is! Border) {
       return BoxBorder.lerp(a, b, t);
@@ -487,7 +476,11 @@ class _ShadToggleDecoration extends BoxDecoration {
         (_hasVisibleSides(b) && visibleB == null)) {
       return Border.lerp(a, b, t);
     }
-    final uniformColor = Color.lerp(visibleA ?? visibleB, visibleB ?? visibleA, t);
+    final uniformColor = Color.lerp(
+      visibleA ?? visibleB,
+      visibleB ?? visibleA,
+      t,
+    );
     if (uniformColor == null) {
       return Border.lerp(a, b, t);
     }

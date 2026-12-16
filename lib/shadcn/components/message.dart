@@ -6,10 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/shad_theme.dart';
 
 /// Horizontal alignment of a [ShadMessage] row in a conversation.
-enum ShadMessageAlign {
-  start,
-  end,
-}
+enum ShadMessageAlign { start, end }
 
 class _ShadMessageScope extends InheritedWidget {
   const _ShadMessageScope({
@@ -48,9 +45,9 @@ class ShadMessage extends StatefulWidget {
     this.padding,
     this.semanticLabel,
   }) : assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Side of the conversation (`start` for incoming, `end` for outgoing).
   final ShadMessageAlign align;
@@ -131,8 +128,9 @@ class _ShadMessageState extends State<ShadMessage> {
   @override
   Widget build(BuildContext context) {
     final hasFooter = _detectHasFooter();
-    final effectiveFooterOffset =
-        hasFooter ? (_measuredFooterOffset > 0 ? _measuredFooterOffset : 20.0) : 0.0;
+    final effectiveFooterOffset = hasFooter
+        ? (_measuredFooterOffset > 0 ? _measuredFooterOffset : 20.0)
+        : 0.0;
 
     final rawItems = <Widget>[];
     if (widget.avatar != null) rawItems.add(widget.avatar!);
@@ -170,11 +168,7 @@ class _ShadMessageState extends State<ShadMessage> {
     );
 
     if (widget.semanticLabel != null) {
-      row = Semantics(
-        container: true,
-        label: widget.semanticLabel,
-        child: row,
-      );
+      row = Semantics(container: true, label: widget.semanticLabel, child: row);
     }
 
     return row;
@@ -246,9 +240,9 @@ class ShadMessageContent extends StatelessWidget {
     this.padding,
     this.maxWidth,
   }) : assert(
-          child == null || children == null,
-          'Provide either child or children, not both.',
-        );
+         child == null || children == null,
+         'Provide either child or children, not both.',
+       );
 
   /// Optional header slot (typically [ShadMessageHeader]).
   final Widget? header;
@@ -285,10 +279,7 @@ class ShadMessageContent extends StatelessWidget {
 
     final wrapped = items.map<Widget>((item) {
       final isHeader = item is ShadMessageHeader;
-      return _ShadMessageContentItem(
-        pinToStart: isHeader,
-        child: item,
-      );
+      return _ShadMessageContentItem(pinToStart: isHeader, child: item);
     }).toList();
 
     Widget column = _ShadMessageContentLayout(
@@ -379,8 +370,10 @@ class _ShadMessageContentLayout extends MultiChildRenderObjectWidget {
 class _RenderShadMessageContentLayout extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _ShadMessageContentParentData>,
-        RenderBoxContainerDefaultsMixin<RenderBox,
-            _ShadMessageContentParentData> {
+        RenderBoxContainerDefaultsMixin<
+          RenderBox,
+          _ShadMessageContentParentData
+        > {
   _RenderShadMessageContentLayout({
     required this._align,
     required this._textDirection,
@@ -470,9 +463,7 @@ class _RenderShadMessageContentLayout extends RenderBox
 
   @override
   void performLayout() {
-    final childConstraints = BoxConstraints(
-      maxWidth: constraints.maxWidth,
-    );
+    final childConstraints = BoxConstraints(maxWidth: constraints.maxWidth);
 
     var maxWidth = 0.0;
     var totalHeight = 0.0;
@@ -496,9 +487,11 @@ class _RenderShadMessageContentLayout extends RenderBox
     child = firstChild;
     while (child != null) {
       final parentData = child.parentData! as _ShadMessageContentParentData;
-      final effectiveAlign =
-          parentData.pinToStart ? ShadMessageAlign.start : align;
-      final placeAtRight = (effectiveAlign == ShadMessageAlign.end && !isRtl) ||
+      final effectiveAlign = parentData.pinToStart
+          ? ShadMessageAlign.start
+          : align;
+      final placeAtRight =
+          (effectiveAlign == ShadMessageAlign.end && !isRtl) ||
           (effectiveAlign == ShadMessageAlign.start && isRtl);
       final dx = placeAtRight ? size.width - child.size.width : 0.0;
       parentData.offset = Offset(dx, y);
@@ -530,9 +523,9 @@ class ShadMessageHeader extends StatelessWidget {
     this.padding = const EdgeInsetsDirectional.only(start: 4.0),
     this.style,
   }) : assert(
-          text != null || child != null || children != null,
-          'Provide text, child, or children.',
-        );
+         text != null || child != null || children != null,
+         'Provide text, child, or children.',
+       );
 
   /// Plain text sender name or header label.
   final String? text;
@@ -573,10 +566,7 @@ class ShadMessageHeader extends StatelessWidget {
 
     return Padding(
       padding: padding,
-      child: DefaultTextStyle(
-        style: effectiveStyle,
-        child: content,
-      ),
+      child: DefaultTextStyle(style: effectiveStyle, child: content),
     );
   }
 }
@@ -595,9 +585,9 @@ class ShadMessageFooter extends StatefulWidget {
     this.padding = const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
     this.style,
   }) : assert(
-          text != null || child != null || children != null,
-          'Provide text, child, or children.',
-        );
+         text != null || child != null || children != null,
+         'Provide text, child, or children.',
+       );
 
   /// Plain text footer status (e.g. `"Delivered"`).
   final String? text;
@@ -737,11 +727,7 @@ class ShadMessageGroup extends StatelessWidget {
     }
 
     if (semanticLabel != null) {
-      group = Semantics(
-        container: true,
-        label: semanticLabel,
-        child: group,
-      );
+      group = Semantics(container: true, label: semanticLabel, child: group);
     }
 
     return group;

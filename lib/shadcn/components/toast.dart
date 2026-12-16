@@ -9,20 +9,10 @@ import 'button.dart';
 import 'spinner.dart';
 
 /// Visual status type for a toast notification.
-enum ShadToastType {
-  defaultType,
-  success,
-  info,
-  warning,
-  error,
-  loading,
-}
+enum ShadToastType { defaultType, success, info, warning, error, loading }
 
 /// Announcement priority for assistive technologies and ordering.
-enum ShadToastPriority {
-  low,
-  high,
-}
+enum ShadToastPriority { low, high }
 
 /// Viewport corner or edge placement for [ShadToaster].
 enum ShadToastPosition {
@@ -106,9 +96,7 @@ class ShadToastData {
 /// Manages active toast notifications, auto-dismiss timers, updates, and
 /// asynchronous [promise] lifecycles, matching shadcn/ui `toast` manager.
 class ShadToastManager extends ChangeNotifier {
-  ShadToastManager({
-    this.defaultDuration = const Duration(seconds: 5),
-  });
+  ShadToastManager({this.defaultDuration = const Duration(seconds: 5)});
 
   /// Default auto-dismiss duration for non-loading toasts.
   final Duration defaultDuration;
@@ -131,7 +119,8 @@ class ShadToastManager extends ChangeNotifier {
 
     // Loading toasts stay visible until updated or explicitly closed unless a
     // positive duration is explicitly specified.
-    final Duration? effectiveDuration = data.duration ??
+    final Duration? effectiveDuration =
+        data.duration ??
         (data.type == ShadToastType.loading ? null : defaultDuration);
 
     if (effectiveDuration == null || effectiveDuration <= Duration.zero) {
@@ -473,11 +462,7 @@ class _ShadToasterState extends State<ShadToaster> {
 }
 
 class _ShadToastCard extends StatelessWidget {
-  const _ShadToastCard({
-    super.key,
-    required this.data,
-    required this.onClose,
-  });
+  const _ShadToastCard({super.key, required this.data, required this.onClose});
 
   final ShadToastData data;
   final VoidCallback onClose;
@@ -487,16 +472,30 @@ class _ShadToastCard extends StatelessWidget {
     final c = theme.colors;
     return switch (data.type) {
       ShadToastType.defaultType => null,
-      ShadToastType.success =>
-        ShadIcon(ShadIconData.checkCircle, size: 16.0, color: c.success),
-      ShadToastType.info =>
-        ShadIcon(ShadIconData.info, size: 16.0, color: c.info),
-      ShadToastType.warning =>
-        ShadIcon(ShadIconData.alertTriangle, size: 16.0, color: c.warning),
-      ShadToastType.error =>
-        ShadIcon(ShadIconData.alertCircle, size: 16.0, color: c.destructive),
-      ShadToastType.loading =>
-        ShadSpinner(size: 16.0, color: c.mutedForeground),
+      ShadToastType.success => ShadIcon(
+        ShadIconData.checkCircle,
+        size: 16.0,
+        color: c.success,
+      ),
+      ShadToastType.info => ShadIcon(
+        ShadIconData.info,
+        size: 16.0,
+        color: c.info,
+      ),
+      ShadToastType.warning => ShadIcon(
+        ShadIconData.alertTriangle,
+        size: 16.0,
+        color: c.warning,
+      ),
+      ShadToastType.error => ShadIcon(
+        ShadIconData.alertCircle,
+        size: 16.0,
+        color: c.destructive,
+      ),
+      ShadToastType.loading => ShadSpinner(
+        size: 16.0,
+        color: c.mutedForeground,
+      ),
     };
   }
 
@@ -507,11 +506,7 @@ class _ShadToastCard extends StatelessWidget {
     final statusIcon = _buildStatusIcon(theme);
 
     final titleStyle = theme.typography.resolve(
-      const TextStyle(
-        fontSize: 14.0,
-        fontWeight: FontWeight.w500,
-        height: 1.3,
-      ),
+      const TextStyle(fontSize: 14.0, fontWeight: FontWeight.w500, height: 1.3),
       color: c.popoverForeground,
     );
 
@@ -521,16 +516,8 @@ class _ShadToastCard extends StatelessWidget {
     );
 
     final textChildren = <Widget>[
-      if (data.title != null)
-        Text(
-          data.title!,
-          style: titleStyle,
-        ),
-      if (data.description != null)
-        Text(
-          data.description!,
-          style: descStyle,
-        ),
+      if (data.title != null) Text(data.title!, style: titleStyle),
+      if (data.description != null) Text(data.description!, style: descStyle),
     ];
 
     final card = DecoratedBox(

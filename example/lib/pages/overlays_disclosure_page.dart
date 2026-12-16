@@ -9,7 +9,8 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
       id: 'accordion',
       title: 'Accordion',
       category: 'Overlays & Disclosure',
-      description: 'Vertically stacked collapsible sections with rotating chevrons.',
+      description:
+          'Vertically stacked collapsible sections with rotating chevrons.',
       builder: (_) => const ShadAccordion(
         defaultValue: 'item-1',
         children: [
@@ -18,16 +19,22 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
             children: [
               ShadAccordionTrigger(child: Text('Is it pure Flutter?')),
               ShadAccordionContent(
-                child: Text('Yes — built strictly on package:flutter/widgets.dart.'),
+                child: Text(
+                  'Yes — built strictly on package:flutter/widgets.dart.',
+                ),
               ),
             ],
           ),
           ShadAccordionItem(
             value: 'item-2',
             children: [
-              ShadAccordionTrigger(child: Text('Does it support RTL & Dark Mode?')),
+              ShadAccordionTrigger(
+                child: Text('Does it support RTL & Dark Mode?'),
+              ),
               ShadAccordionContent(
-                child: Text('Yes, every component mirrors directionally and adapts tokens.'),
+                child: Text(
+                  'Yes, every component mirrors directionally and adapts tokens.',
+                ),
               ),
             ],
           ),
@@ -38,7 +45,8 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
       id: 'alert',
       title: 'Alert',
       category: 'Overlays & Disclosure',
-      description: 'Callouts in default and destructive variants with optional action.',
+      description:
+          'Callouts in default and destructive variants with optional action.',
       builder: (_) => Column(
         spacing: 10,
         children: [
@@ -72,7 +80,8 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
       id: 'alert-dialog',
       title: 'Alert Dialog',
       category: 'Overlays & Disclosure',
-      description: 'Interruptive confirmation modal requiring explicit user action.',
+      description:
+          'Interruptive confirmation modal requiring explicit user action.',
       builder: (context) => ShadButton(
         variant: ShadButtonVariant.outline,
         onPressed: () {
@@ -126,7 +135,9 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
                 size: 14,
               ),
               onPressed: toggle,
-              child: Text(isOpen ? 'Hide 2 repositories' : 'Show 2 repositories'),
+              child: Text(
+                isOpen ? 'Hide 2 repositories' : 'Show 2 repositories',
+              ),
             ),
           ),
           const ShadCollapsibleContent(
@@ -135,10 +146,7 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 6,
-                children: [
-                  Text('@zero_ui/core'),
-                  Text('@zero_ui/shadcn'),
-                ],
+                children: [Text('@zero_ui/core'), Text('@zero_ui/shadcn')],
               ),
             ),
           ),
@@ -272,7 +280,8 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
       id: 'sheet',
       title: 'Sheet',
       category: 'Overlays & Disclosure',
-      description: 'Side-anchored overlay panel from left, right, top, or bottom.',
+      description:
+          'Side-anchored overlay panel from left, right, top, or bottom.',
       builder: (context) => Wrap(
         spacing: 8,
         children: [
@@ -366,7 +375,10 @@ List<ShowcaseEntry> buildOverlaysDisclosureEntries() {
             size: ShadButtonSize.sm,
             onPressed: () {
               shadToast.promise<String>(
-                Future.delayed(const Duration(milliseconds: 900), () => 'Export'),
+                Future.delayed(
+                  const Duration(milliseconds: 900),
+                  () => 'Export',
+                ),
                 loading: 'Generating export...',
                 success: (name) => '$name ready!',
               );
