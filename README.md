@@ -4,6 +4,8 @@ A zero-dependency Flutter UI component library that recreates **all 66 shadcn/ui
 
 Built strictly on `package:flutter/widgets.dart` with **no external runtime packages** and **no Material or Cupertino dependency**, `zero_ui` works seamlessly inside `WidgetsApp`, `MaterialApp`, or `CupertinoApp` with full light/dark theming, keyboard navigation, accessibility semantics, and RTL mirroring.
 
+> **Disclaimer:** `zero_ui` is an **unofficial** package and is not affiliated with, maintained by, or endorsed by [shadcn/ui](https://ui.shadcn.com/) or the Flutter team.
+
 ---
 
 ## Highlights
