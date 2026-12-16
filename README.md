@@ -1,4 +1,4 @@
-# zero_ui
+# Zero UI
 
 A zero-dependency Flutter UI component library that recreates **all 66 shadcn/ui components** as pure, composable, reusable Flutter widgets in `lib/shadcn/`.
 

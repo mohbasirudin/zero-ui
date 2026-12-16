@@ -1,5 +1,5 @@
-name: zero_ui
-description: "A new Flutter package project."
+name: Zero UI
+description: "A zero-dependency Flutter UI component library."
 version: 0.0.1
 
 homepage: https://github.com/mohbasirudin/zero_ui
