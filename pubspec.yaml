@@ -1,7 +1,10 @@
 name: zero_ui
 description: "A new Flutter package project."
 version: 0.0.1
-homepage:
+
+homepage: https://github.com/mohbasirudin/zero_ui
+repository: https://github.com/mohbasirudin/zero_ui
+issue_tracker: https://github.com/mohbasirudin/zero_ui/issues
 
 environment:
   sdk: ^3.14.0
