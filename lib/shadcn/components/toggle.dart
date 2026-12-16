@@ -1,3 +1,5 @@
+import 'dart:ui' as ui show lerpDouble;
+
 import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
@@ -350,7 +352,7 @@ class _ShadToggleState extends State<ShadToggle> {
             duration: theme.animationDuration,
             constraints: constraints,
             padding: style.padding,
-            decoration: style.decoration,
+            decoration: _ShadToggleDecoration._from(style.decoration),
             alignment: Alignment.center,
             child: DefaultTextStyle.merge(
               style: style.textStyle,
@@ -373,6 +375,154 @@ class _ShadToggleState extends State<ShadToggle> {
           return box;
         },
       ),
+    );
+  }
+}
+
+/// A [BoxDecoration] wrapper whose [lerpFrom]/[lerpTo] keeps non-uniform
+/// border sides color-uniform whenever sides transition between
+/// [BorderStyle.none] and [BorderStyle.solid], preventing Flutter's
+/// `Border.paint` assertion when `borderRadius` is non-zero (e.g. during
+/// LTR <-> RTL transitions in grouped outline toggles).
+class _ShadToggleDecoration extends BoxDecoration {
+  const _ShadToggleDecoration({
+    super.color,
+    super.image,
+    super.border,
+    super.borderRadius,
+    super.boxShadow,
+    super.gradient,
+    super.backgroundBlendMode,
+    super.shape,
+  });
+
+  factory _ShadToggleDecoration._from(BoxDecoration source) {
+    return _ShadToggleDecoration(
+      color: source.color,
+      image: source.image,
+      border: source.border,
+      borderRadius: source.borderRadius,
+      boxShadow: source.boxShadow,
+      gradient: source.gradient,
+      backgroundBlendMode: source.backgroundBlendMode,
+      shape: source.shape,
+    );
+  }
+
+  @override
+  BoxDecoration? lerpFrom(Decoration? a, double t) => switch (a) {
+        null => _ShadToggleDecoration._from(scale(t)),
+        BoxDecoration() => _lerp(a, this, t),
+        _ => super.lerpFrom(a, t),
+      };
+
+  @override
+  BoxDecoration? lerpTo(Decoration? b, double t) => switch (b) {
+        null => _ShadToggleDecoration._from(scale(1.0 - t)),
+        BoxDecoration() => _lerp(this, b, t),
+        _ => super.lerpTo(b, t),
+      };
+
+  static BoxDecoration _lerp(BoxDecoration a, BoxDecoration b, double t) {
+    if (identical(a, b)) {
+      return a is _ShadToggleDecoration ? a : _ShadToggleDecoration._from(a);
+    }
+    if (t == 0.0) {
+      return a is _ShadToggleDecoration ? a : _ShadToggleDecoration._from(a);
+    }
+    if (t == 1.0) {
+      return b is _ShadToggleDecoration ? b : _ShadToggleDecoration._from(b);
+    }
+    return _ShadToggleDecoration(
+      color: Color.lerp(a.color, b.color, t),
+      image: DecorationImage.lerp(a.image, b.image, t),
+      border: _lerpBoxBorderSafely(a.border, b.border, t),
+      borderRadius: BorderRadiusGeometry.lerp(a.borderRadius, b.borderRadius, t),
+      boxShadow: BoxShadow.lerpList(a.boxShadow, b.boxShadow, t),
+      gradient: Gradient.lerp(a.gradient, b.gradient, t),
+      shape: t < 0.5 ? a.shape : b.shape,
+    );
+  }
+
+  static bool _hasVisibleSides(Border border) =>
+      border.top.style != BorderStyle.none ||
+      border.right.style != BorderStyle.none ||
+      border.bottom.style != BorderStyle.none ||
+      border.left.style != BorderStyle.none;
+
+  static Color? _singleVisibleBorderColor(Border border) {
+    Color? found;
+    for (final side in [border.top, border.right, border.bottom, border.left]) {
+      if (side.style == BorderStyle.none) continue;
+      if (found == null) {
+        found = side.color;
+      } else if (found != side.color) {
+        return null;
+      }
+    }
+    return found;
+  }
+
+  static BoxBorder? _lerpBoxBorderSafely(
+    BoxBorder? a,
+    BoxBorder? b,
+    double t,
+  ) {
+    if (identical(a, b)) return a;
+    if (a is! Border || b is! Border) {
+      return BoxBorder.lerp(a, b, t);
+    }
+    final hasStyleChange =
+        a.top.style != b.top.style ||
+        a.right.style != b.right.style ||
+        a.bottom.style != b.bottom.style ||
+        a.left.style != b.left.style;
+    if (!hasStyleChange) {
+      return Border.lerp(a, b, t);
+    }
+
+    final visibleA = _singleVisibleBorderColor(a);
+    final visibleB = _singleVisibleBorderColor(b);
+    if ((_hasVisibleSides(a) && visibleA == null) ||
+        (_hasVisibleSides(b) && visibleB == null)) {
+      return Border.lerp(a, b, t);
+    }
+    final uniformColor = Color.lerp(visibleA ?? visibleB, visibleB ?? visibleA, t);
+    if (uniformColor == null) {
+      return Border.lerp(a, b, t);
+    }
+
+    BorderSide lerpSide(BorderSide sa, BorderSide sb) {
+      if (sa.style == sb.style) {
+        if (sa.style == BorderStyle.none) return BorderSide.none;
+        final lerped = BorderSide.lerp(sa, sb, t);
+        if (lerped.style == BorderStyle.none || lerped.width <= 0.001) {
+          return BorderSide.none;
+        }
+        return lerped.copyWith(color: uniformColor);
+      }
+      final wa = sa.style == BorderStyle.none ? 0.0 : sa.width;
+      final wb = sb.style == BorderStyle.none ? 0.0 : sb.width;
+      final width = ui.lerpDouble(wa, wb, t)!;
+      if (width <= 0.001) {
+        return BorderSide.none;
+      }
+      final strokeAlign = sa.strokeAlign == sb.strokeAlign
+          ? sa.strokeAlign
+          : ui.lerpDouble(sa.strokeAlign, sb.strokeAlign, t)!;
+      return BorderSide(
+        color: uniformColor,
+        width: width,
+        style: BorderStyle.solid,
+        strokeAlign: strokeAlign,
+      );
+    }
+
+    return Border(
+      top: lerpSide(a.top, b.top),
+      right: lerpSide(a.right, b.right),
+      bottom: lerpSide(a.bottom, b.bottom),
+      left: lerpSide(a.left, b.left),
     );
   }
 }

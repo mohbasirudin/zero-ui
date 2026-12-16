@@ -323,5 +323,81 @@ void main() {
       await tester.pump();
       expect(changed, isFalse);
     });
+
+    testWidgets(
+      'animates LTR <-> RTL, spacing, and dark <-> light without border errors',
+      (tester) async {
+        Future<void> pumpConfig({
+          required ShadThemeData theme,
+          required TextDirection dir,
+          double spacing = 0.0,
+        }) async {
+          await tester.pumpWidget(
+            ShadTheme(
+              data: theme,
+              child: Directionality(
+                textDirection: dir,
+                child: Center(
+                  child: ShadToggleGroup<String>(
+                    type: ShadToggleGroupType.single,
+                    variant: ShadToggleVariant.outline,
+                    defaultValue: 'a',
+                    spacing: spacing,
+                    children: const [
+                      ShadToggleGroupItem(value: 'a', child: Text('A')),
+                      ShadToggleGroupItem(value: 'b', child: Text('B')),
+                      ShadToggleGroupItem(value: 'c', child: Text('C')),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+
+        Future<void> pumpAnimationFrames() async {
+          for (final ms in [16, 32, 48, 80, 120, 200]) {
+            await tester.pump(Duration(milliseconds: ms));
+            expect(tester.takeException(), isNull);
+          }
+        }
+
+        // Start in dark mode LTR (where BorderSide.none + white input color collide).
+        await pumpConfig(
+          theme: ShadThemeData.dark(),
+          dir: TextDirection.ltr,
+        );
+        await tester.pump();
+
+        // Flip LTR -> RTL and step through intermediate animation frames.
+        await pumpConfig(
+          theme: ShadThemeData.dark(),
+          dir: TextDirection.rtl,
+        );
+        await pumpAnimationFrames();
+
+        // Flip RTL -> LTR + Dark -> Light simultaneously.
+        await pumpConfig(
+          theme: ShadThemeData.light(),
+          dir: TextDirection.ltr,
+        );
+        await pumpAnimationFrames();
+
+        // Toggle grouped -> separated spacing in Dark RTL.
+        await pumpConfig(
+          theme: ShadThemeData.dark(),
+          dir: TextDirection.rtl,
+          spacing: 8.0,
+        );
+        await pumpAnimationFrames();
+
+        await pumpConfig(
+          theme: ShadThemeData.dark(),
+          dir: TextDirection.rtl,
+          spacing: 0.0,
+        );
+        await pumpAnimationFrames();
+      },
+    );
   });
 }
