@@ -2,9 +2,9 @@ name: zero_ui
 description: "A zero-dependency Flutter UI component library."
 version: 0.0.1
 
-homepage: https://github.com/mohbasirudin/zero_ui
-repository: https://github.com/mohbasirudin/zero_ui
-issue_tracker: https://github.com/mohbasirudin/zero_ui/issues
+homepage: https://github.com/mohbasirudin/zero-ui
+repository: https://github.com/mohbasirudin/zero-ui
+issue_tracker: https://github.com/mohbasirudin/zero-ui/issues
 
 environment:
   sdk: ^3.14.0
