@@ -1,4 +1,11 @@
-## Unreleased
+## 0.0.3
+
+* **New Untitled UI collection** in `lib/untitled/`: an unofficial port of the 40 free components of [Untitled UI React](https://github.com/untitleduico/react) (MIT), prefixed `Uui`. `package:zero_ui/zero_ui.dart` now also exports `untitled/untitled.dart`.
+  * Base components: avatars, badges & badge groups, buttons, button groups, checkboxes, context menus, credit cards, dropdowns, featured icons, illustrations, inputs, mobile app store buttons, progress indicators, QR codes, radio buttons, rating badge & stars, select, multi-select, sliders, social buttons, tags, textareas, toggles, tooltips, utility buttons, and verification code inputs.
+  * Application components: activity gauges, carousels, date & date-range pickers, file uploaders, header navigations, line & bar charts, loading indicators, paginations, pie charts, radar charts, sidebar navigations (simple, section dividers, section subheadings, dual-tier, slim), tables, and tabs.
+  * `UuiTheme` / `UuiThemeData` with light and dark Untitled UI color tokens, palettes, and Inter-based typography (the font is not bundled), plus 84 `UuiIcons` line icons.
+  * Pure-Dart QR code encoder (`UuiQrMatrix`), with no plugins or extra dependencies.
+  * Navigation collapses into a mobile header with a slide-in drawer below 1024px; tables, paginations, file uploaders, and range pickers adapt to narrow screens.
 
 * **Responsive layouts across Android, iOS, desktop, and web.**
 * Added `ShadBreakpoints`, `ShadScreenSize`, `shadResponsiveValue`, `ShadResponsiveBuilder`, and `BuildContext` helpers (`shadScreenSize`, `shadIsSmUp`, `shadIsMobile`).

@@ -1,10 +1,10 @@
 # Zero UI
 
-A zero-dependency Flutter UI component library that recreates **all 66 shadcn/ui components** as pure, composable, reusable Flutter widgets in `lib/shadcn/`.
+A zero-dependency Flutter UI component library that recreates **all 66 shadcn/ui components** as pure, composable, reusable Flutter widgets in `lib/shadcn/`, plus **40 Untitled UI components** in `lib/untitled/`.
 
 Built strictly on `package:flutter/widgets.dart` with **no external runtime packages** and **no Material or Cupertino dependency**, `zero_ui` works seamlessly inside `WidgetsApp`, `MaterialApp`, or `CupertinoApp` with full light/dark theming, keyboard navigation, accessibility semantics, and RTL mirroring.
 
-> **Disclaimer:** `zero_ui` is an **unofficial** package and is not affiliated with, maintained by, or endorsed by [shadcn/ui](https://ui.shadcn.com/) or the Flutter team.
+> **Disclaimer:** `zero_ui` is an **unofficial** package and is not affiliated with, maintained by, or endorsed by [shadcn/ui](https://ui.shadcn.com/), [Untitled UI](https://www.untitledui.com/), or the Flutter team.
 
 ---
 
@@ -16,7 +16,8 @@ Built strictly on `package:flutter/widgets.dart` with **no external runtime pack
 - **Accessible & Keyboard-First** — Focus rings, Arrow/Home/End/Enter/Space/Escape navigation, `Ctrl+B` / `Cmd+B` sidebar shortcut, and semantic labels.
 - **Responsive on Every Platform** — Overlays flip, shift and size to the visible viewport; dialogs, sheets and drawers scroll and avoid the on-screen keyboard; footers, calendars, pagination and rows adapt at shadcn's Tailwind breakpoints (`ShadBreakpoints`, `ShadScreenSize`, `ShadResponsiveBuilder`) so the same widgets work on Android, iOS, desktop and web.
 - **RTL-Ready Out of the Box** — Logical directional padding, corner merging, icon mirroring, and `ShadDirectionProvider`.
-- **Clean Modular Structure** — All shadcn widgets are isolated under `lib/shadcn/` so additional widget collections can live cleanly alongside them.
+- **40 Untitled UI Components** — The free base and application components of [Untitled UI React](https://github.com/untitleduico/react) (MIT), prefixed `Uui`, with their own `UuiTheme` tokens. See [Untitled UI Components](#untitled-ui-components).
+- **Clean Modular Structure** — shadcn widgets live under `lib/shadcn/` and Untitled UI widgets under `lib/untitled/`; both are exported from `package:zero_ui/zero_ui.dart`.
 
 > **Full Component Guide:** Looking for detailed descriptions, public APIs, and runnable usage snippets for **every single widget**? Read **[how_to_use.md](how_to_use.md)**!
 
@@ -36,6 +37,7 @@ Built strictly on `package:flutter/widgets.dart` with **no external runtime pack
   - [6. AI, Chat, Code Blocks, Traces & Questionnaires](#6-ai-chat-code-blocks-traces--questionnaires)
   - [7. Shared Utilities & Icons](#7-shared-utilities--icons)
 - [Complete 66-Component Reference](#complete-66-component-reference)
+- [Untitled UI Components](#untitled-ui-components)
 - [Package Folder Structure](#package-folder-structure)
 - [Running Analysis & Tests](#running-analysis--tests)
 
@@ -978,11 +980,66 @@ ShadQuestionnaire(
 
 ---
 
+## Untitled UI Components
+
+`lib/untitled/` is an unofficial Flutter port of the **40 free components** of [Untitled UI React](https://github.com/untitleduico/react) (MIT license). Every class is prefixed with `Uui`, uses only `flutter/widgets.dart`, and follows Untitled UI's own design tokens, so it can be used alongside the shadcn widgets or on its own.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:zero_ui/zero_ui.dart'; // or 'package:zero_ui/untitled/untitled.dart'
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return UuiTheme(
+      data: UuiThemeData.light(), // or UuiThemeData.dark()
+      child: Column(
+        children: [
+          UuiButton(
+            color: UuiButtonColor.primary,
+            iconLeading: const UuiIcon(UuiIcons.plus),
+            onPressed: () {},
+            child: const Text('New project'),
+          ),
+          UuiBadge.dot(color: UuiColor.success, child: const Text('Online')),
+          UuiInput(label: 'Email', placeholder: 'olivia@untitledui.com'),
+        ],
+      ),
+    );
+  }
+}
+```
+
+`UuiTheme` is optional: without it `UuiTheme.of(context)` follows the platform brightness. Typography uses the **Inter** font family, which is not bundled. Add Inter to your app's `pubspec.yaml` fonts, or the platform fallback fonts are used.
+
+| Group | Components |
+| --- | --- |
+| Base | `UuiAvatar` (+ label group, group, profile photo), `UuiBadge` & `UuiBadgeGroup`, `UuiButton`, `UuiButtonGroup`, `UuiCheckbox`, `UuiContextMenu`, `UuiCreditCard`, `UuiDropdown` / `UuiMenu`, `UuiFeaturedIcon`, `UuiIllustration`, `UuiInput`, `UuiAppStoreButton`, `UuiProgressBar` / `UuiProgressCircle` / `UuiProgressHalfCircle`, `UuiQrCode`, `UuiRadioGroup`, `UuiRatingBadge` & `UuiRatingStars`, `UuiSelect`, `UuiMultiSelect`, `UuiSlider`, `UuiSocialButton`, `UuiTag` & `UuiTagGroup`, `UuiTextarea`, `UuiToggle`, `UuiTooltip`, `UuiUtilityButton`, `UuiVerificationCodeInput` |
+| Application | `UuiActivityGauge`, `UuiCarousel`, `UuiCalendar` / `UuiRangeCalendar` / `UuiDatePicker` / `UuiDateRangePicker`, `UuiFileUpload` (drop zone & file list items), `UuiHeaderNavigation`, `UuiLineChart` & `UuiBarChart`, `UuiLoadingIndicator`, `UuiPagination` (+ card, button group, dot & line variants), `UuiPieChart`, `UuiRadarChart`, `UuiSidebarNavigation` (simple, section dividers, section subheadings, dual-tier, slim) & `UuiSidebarLayout`, `UuiTable` & `UuiTableCard`, `UuiTabs` / `UuiTabList` |
+
+Notes:
+
+- **No platform plugins.** `UuiFileUploadDropZone` exposes `onUploadPressed` and `isDraggingOver`; connect them to the file picker and drag-and-drop package of your choice. `UuiQrCode` includes a pure-Dart QR encoder.
+- **Responsive.** Navigation switches to a mobile header with a slide-in drawer below 1024px. Paginations, tables, file uploaders and range pickers switch to compact layouts on narrow screens.
+- **Assets.** Logos, illustrations, credit-card art and the 84 bundled `UuiIcons` are converted from the Untitled UI sources into vector paths. App-specific logos (e.g. in navigation) are passed in as widgets.
+
+See [how_to_use.md › Untitled UI Components](how_to_use.md#untitled-ui-components) for usage snippets of every component.
+
+---
+
 ## Package Folder Structure
 
 ```text
 lib/
-├── zero_ui.dart                     # Package entrypoint (re-exports shadcn/)
+├── zero_ui.dart                     # Package entrypoint (re-exports shadcn/ and untitled/)
+├── untitled/
+│   ├── untitled.dart                # Untitled UI barrel export
+│   ├── theme/                       # UuiTheme, color scheme, palettes, typography
+│   ├── foundations/                 # UuiIcon / UuiIcons and the UuiSvg renderer
+│   ├── utils/                       # Focus outline, surfaces, text field core
+│   └── components/                  # 40 Untitled UI components
 └── shadcn/
     ├── shadcn.dart                  # Shadcn barrel export
     ├── theme/
@@ -1007,6 +1064,10 @@ test/
     ├── responsive_test.dart         # Overlays & modals on phone / landscape / desktop sizes
     ├── responsive_stress_test.dart  # Long labels & many items at 320px / 390px widths
     └── components/                  # 66 dedicated component widget test suites
+└── untitled/
+    ├── untitled_smoke_test.dart          # Buttons, social, store, illustration & card artwork
+    ├── untitled_base_components_test.dart # Base components (light/dark, phone/desktop)
+    └── untitled_app_components_test.dart  # Application components & interactions
 ```
 
 ---
