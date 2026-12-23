@@ -412,7 +412,10 @@ class ShadPopoverContent extends StatelessWidget {
                 theme.typography.body,
                 color: colors.popoverForeground,
               ),
-              child: Padding(padding: padding, child: contentBody),
+              child: SingleChildScrollView(
+                padding: padding,
+                child: contentBody,
+              ),
             ),
           ),
         ),

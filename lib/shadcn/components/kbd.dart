@@ -127,13 +127,26 @@ class ShadKbdGroup extends StatelessWidget {
         theme.typography.bodyXs,
         color: theme.colors.mutedForeground,
       ),
-      child: Row(
-        mainAxisSize: mainAxisSize,
-        crossAxisAlignment: crossAxisAlignment,
-        textDirection: textDirection,
-        spacing: gap,
-        children: items,
-      ),
+      child: items.any((w) => w is Flexible)
+          ? Row(
+              mainAxisSize: mainAxisSize,
+              crossAxisAlignment: crossAxisAlignment,
+              textDirection: textDirection,
+              spacing: gap,
+              children: items,
+            )
+          // Wraps long key combinations instead of overflowing on phones.
+          : Wrap(
+              crossAxisAlignment: switch (crossAxisAlignment) {
+                CrossAxisAlignment.start => WrapCrossAlignment.start,
+                CrossAxisAlignment.end => WrapCrossAlignment.end,
+                _ => WrapCrossAlignment.center,
+              },
+              textDirection: textDirection,
+              spacing: gap,
+              runSpacing: gap,
+              children: items,
+            ),
     );
   }
 }

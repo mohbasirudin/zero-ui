@@ -455,7 +455,9 @@ class _SwitchShowcaseState extends State<_SwitchShowcase> {
               checked: _enabled,
               onChanged: (next) => setState(() => _enabled = next),
             ),
-            Text(_enabled ? 'Notifications On' : 'Notifications Off'),
+            Flexible(
+              child: Text(_enabled ? 'Notifications On' : 'Notifications Off'),
+            ),
           ],
         ),
         const ShadSwitch(defaultChecked: true, size: ShadSwitchSize.sm),

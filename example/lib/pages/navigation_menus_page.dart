@@ -313,7 +313,7 @@ List<ShowcaseEntry> buildNavigationMenusEntries() {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const ShadSidebarTrigger(),
+            if (scope != null) const ShadSidebarTrigger(),
             ShadBadge(
               variant: ShadBadgeVariant.outline,
               child: Text(

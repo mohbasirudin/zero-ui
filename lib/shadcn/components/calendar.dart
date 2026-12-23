@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
+import '../utils/shad_breakpoints.dart';
 import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
 import 'button.dart';
@@ -1558,19 +1559,32 @@ class _ShadCalendarState extends State<ShadCalendar> {
         Directionality.maybeOf(context) ??
         TextDirection.ltr;
 
+    // shadcn/ui: `flex flex-col gap-4 md:flex-row` — multiple months stack
+    // vertically on phone-sized windows and sit side by side from `md` up.
+    final stackMonths = widget.numberOfMonths > 1 && context.shadIsMobile;
     final monthWidgets = <Widget>[];
     for (var i = 0; i < widget.numberOfMonths; i++) {
       if (i > 0) {
-        monthWidgets.add(const SizedBox(width: 16.0));
+        monthWidgets.add(
+          stackMonths
+              ? const SizedBox(height: 16.0)
+              : const SizedBox(width: 16.0),
+        );
       }
       monthWidgets.add(_buildMonthView(context, theme, dir, i));
     }
 
-    Widget body = Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: monthWidgets,
-    );
+    Widget body = stackMonths
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: monthWidgets,
+          )
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: monthWidgets,
+          );
 
     if (widget.presets != null && widget.presets!.isNotEmpty) {
       body = IntrinsicWidth(

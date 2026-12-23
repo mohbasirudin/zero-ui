@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'button.dart';
 
 /// Size presets for [ShadAlertDialogContent], matching shadcn/ui `AlertDialog`
@@ -103,11 +104,13 @@ Future<T?> showShadAlertDialog<T>({
               },
               child: FocusScope(
                 autofocus: true,
-                child: SafeArea(
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: builder(dialogContext),
+                child: ShadKeyboardInsets(
+                  child: SafeArea(
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: builder(dialogContext),
+                      ),
                     ),
                   ),
                 ),
@@ -341,18 +344,20 @@ class _ShadAlertDialogState extends State<ShadAlertDialog>
                     Positioned.fill(
                       child: FocusScope(
                         autofocus: true,
-                        child: SafeArea(
-                          child: Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(16.0),
-                              child: FadeTransition(
-                                opacity: curved,
-                                child: ScaleTransition(
-                                  scale: Tween<double>(
-                                    begin: 0.95,
-                                    end: 1.0,
-                                  ).animate(curved),
-                                  child: contentWidget,
+                        child: ShadKeyboardInsets(
+                          child: SafeArea(
+                            child: Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: FadeTransition(
+                                  opacity: curved,
+                                  child: ScaleTransition(
+                                    scale: Tween<double>(
+                                      begin: 0.95,
+                                      end: 1.0,
+                                    ).animate(curved),
+                                    child: contentWidget,
+                                  ),
                                 ),
                               ),
                             ),
@@ -514,7 +519,7 @@ class ShadAlertDialogContent extends StatelessWidget {
                   theme.typography.body,
                   color: colors.foreground,
                 ),
-                child: Padding(
+                child: SingleChildScrollView(
                   padding: effectivePadding,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -771,18 +776,16 @@ class ShadAlertDialogFooter extends StatelessWidget {
     final dialogSize = _ShadAlertDialogSizeScope.of(context);
     final isSm = dialogSize == ShadAlertDialogSize.sm;
 
-    final spaced = <Widget>[];
-    for (var i = 0; i < children.length; i++) {
-      if (i > 0) spaced.add(SizedBox(width: gap));
-      spaced.add(isSm ? Expanded(child: children[i]) : children[i]);
-    }
-
-    return Row(
+    // shadcn/ui: `flex-col-reverse gap-2 sm:flex-row sm:justify-end`, and a
+    // two-column grid for the `sm` size on every screen.
+    return ShadResponsiveActions(
+      gap: gap,
       mainAxisAlignment:
           mainAxisAlignment ??
           (isSm ? MainAxisAlignment.center : MainAxisAlignment.end),
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: spaced,
+      stackOnMobile: !isSm,
+      expandInRow: isSm,
+      children: children,
     );
   }
 }

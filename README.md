@@ -14,6 +14,7 @@ Built strictly on `package:flutter/widgets.dart` with **no external runtime pack
 - **Zero External Dependencies** — Only relies on the Flutter SDK (`flutter/widgets.dart`, `flutter/services.dart`, `flutter/rendering.dart`, `flutter/gestures.dart`).
 - **Built-in Light & Dark Design Tokens** — `ShadTheme`, `ShadColorScheme`, `ShadTypographyTokens`, `ShadRadii`, and `ShadShadows` automatically follow ambient brightness or explicit overrides.
 - **Accessible & Keyboard-First** — Focus rings, Arrow/Home/End/Enter/Space/Escape navigation, `Ctrl+B` / `Cmd+B` sidebar shortcut, and semantic labels.
+- **Responsive on Every Platform** — Overlays flip, shift and size to the visible viewport; dialogs, sheets and drawers scroll and avoid the on-screen keyboard; footers, calendars, pagination and rows adapt at shadcn's Tailwind breakpoints (`ShadBreakpoints`, `ShadScreenSize`, `ShadResponsiveBuilder`) so the same widgets work on Android, iOS, desktop and web.
 - **RTL-Ready Out of the Box** — Logical directional padding, corner merging, icon mirroring, and `ShadDirectionProvider`.
 - **Clean Modular Structure** — All shadcn widgets are isolated under `lib/shadcn/` so additional widget collections can live cleanly alongside them.
 
@@ -893,7 +894,9 @@ ShadQuestionnaire(
 | Utility | File | Purpose |
 | --- | --- | --- |
 | `ShadIcon` / `ShadIconData` | [shad_icons.dart](lib/shadcn/utils/shad_icons.dart) | 40+ crisp custom-painted Lucide-style vector icons (zero icon font required). |
-| `ShadPortal` | [shad_portal.dart](lib/shadcn/utils/shad_portal.dart) | Anchored overlay portal with `ShadSide`, `ShadAlign`, Escape, and outside-tap dismissal. |
+| `ShadPortal` | [shad_portal.dart](lib/shadcn/utils/shad_portal.dart) | Anchored overlay portal with `ShadSide`, `ShadAlign`, viewport collision handling (flip / shift / size), Escape, and outside-tap dismissal. |
+| `ShadBreakpoints` / `ShadScreenSize` / `ShadResponsiveBuilder` | [shad_breakpoints.dart](lib/shadcn/utils/shad_breakpoints.dart) | Tailwind breakpoints, size classes, `shadResponsiveValue(...)`, and container-query builder. |
+| `ShadResponsiveActions` / `ShadKeyboardInsets` / `ShadOverflowScroll` | [shad_responsive_layout.dart](lib/shadcn/utils/shad_responsive_layout.dart) | Responsive footer actions, keyboard-aware modals, and overflow-safe horizontal rows. |
 | `ShadInteractive` | [shad_focus_ring.dart](lib/shadcn/utils/shad_focus_ring.dart) | Hover/focus/press/disabled state wrapper with `shadFocusRingShadows(...)` & keyboard activation. |
 | `ShadShimmer` | [shad_shimmer.dart](lib/shadcn/utils/shad_shimmer.dart) | Animated text sweep shimmer honoring reduced motion and RTL direction. |
 | `ShadScrollFade` | [shad_scroll_fade.dart](lib/shadcn/utils/shad_scroll_fade.dart) | Overflow-aware linear edge fade mask for vertical and horizontal scrollers. |
@@ -987,9 +990,11 @@ lib/
     │   ├── shad_theme.dart          # ShadTheme, ShadThemeData, ShadRadii, ShadShadows
     │   └── shad_typography_tokens.dart
     ├── utils/
+    │   ├── shad_breakpoints.dart    # Tailwind breakpoints & responsive helpers
     │   ├── shad_focus_ring.dart     # ShadInteractive + focus/validation ring shadows
     │   ├── shad_icons.dart          # Built-in vector icons (ShadIcon / ShadIconData)
-    │   ├── shad_portal.dart         # Anchored overlay portal
+    │   ├── shad_portal.dart         # Anchored, collision-aware overlay portal
+    │   ├── shad_responsive_layout.dart # Responsive actions, keyboard insets, overflow scroll
     │   ├── shad_scroll_fade.dart    # Scroll-aware edge fade mask
     │   └── shad_shimmer.dart        # Shimmer highlight animation
     └── components/                  # 66 standalone shadcn widget modules
@@ -999,6 +1004,8 @@ test/
 └── shadcn/
     ├── test_helpers.dart            # Pure WidgetsApp test harness (pumpShadApp)
     ├── theme_test.dart              # Theme & utility unit/widget tests
+    ├── responsive_test.dart         # Overlays & modals on phone / landscape / desktop sizes
+    ├── responsive_stress_test.dart  # Long labels & many items at 320px / 390px widths
     └── components/                  # 66 dedicated component widget test suites
 ```
 
@@ -1006,9 +1013,10 @@ test/
 
 ## Running Analysis & Tests
 
-Verify formatting, static analysis, and all 344 unit & widget tests locally:
+Verify formatting, static analysis, and all unit & widget tests locally. The example app also renders all 66 showcases at phone, landscape, tablet, and desktop sizes (`example/test/responsive_matrix_test.dart`):
 
 ```bash
 flutter analyze
 flutter test
+cd example && flutter test
 ```

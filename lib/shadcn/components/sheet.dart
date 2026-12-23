@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'button.dart';
 
 /// Screen edge from which a [ShadSheet] slides into view.
@@ -108,18 +109,24 @@ Future<T?> showShadSheet<T>({
         reverseCurve: Curves.easeInCubic,
       );
 
-      Widget sheetBody = Align(
-        alignment: _sheetAlignment(resolvedSide),
-        child: SlideTransition(
-          // Use LTR so physical left/right offsets always match the chosen edge.
-          textDirection: TextDirection.ltr,
-          position: Tween<Offset>(
-            begin: _sheetSlideBegin(resolvedSide),
-            end: Offset.zero,
-          ).animate(curved),
-          child: FocusScope(
-            autofocus: true,
-            child: Focus(autofocus: true, canRequestFocus: true, child: built),
+      Widget sheetBody = ShadKeyboardInsets(
+        child: Align(
+          alignment: _sheetAlignment(resolvedSide),
+          child: SlideTransition(
+            // Use LTR so physical left/right offsets always match the chosen edge.
+            textDirection: TextDirection.ltr,
+            position: Tween<Offset>(
+              begin: _sheetSlideBegin(resolvedSide),
+              end: Offset.zero,
+            ).animate(curved),
+            child: FocusScope(
+              autofocus: true,
+              child: Focus(
+                autofocus: true,
+                canRequestFocus: true,
+                child: built,
+              ),
+            ),
           ),
         ),
       );
@@ -345,15 +352,17 @@ class _ShadSheetState extends State<ShadSheet>
             reverseCurve: Curves.easeInCubic,
           );
 
-          Widget panel = Align(
-            alignment: _sheetAlignment(effectiveSide),
-            child: SlideTransition(
-              textDirection: TextDirection.ltr,
-              position: Tween<Offset>(
-                begin: _sheetSlideBegin(effectiveSide),
-                end: Offset.zero,
-              ).animate(curved),
-              child: contentWidget,
+          Widget panel = ShadKeyboardInsets(
+            child: Align(
+              alignment: _sheetAlignment(effectiveSide),
+              child: SlideTransition(
+                textDirection: TextDirection.ltr,
+                position: Tween<Offset>(
+                  begin: _sheetSlideBegin(effectiveSide),
+                  end: Offset.zero,
+                ).animate(curved),
+                child: contentWidget,
+              ),
             ),
           );
 
@@ -503,7 +512,6 @@ class ShadSheetContent extends StatelessWidget {
     final isHorizontal =
         resolvedSide == ShadSheetSide.left ||
         resolvedSide == ShadSheetSide.right;
-    final viewport = MediaQuery.maybeSizeOf(context) ?? const Size(800, 600);
 
     final edgeBorder = BorderSide(
       color: borderColor ?? colors.border,
@@ -520,17 +528,41 @@ class ShadSheetContent extends StatelessWidget {
 
     final hasFlexChild = items.any((w) => w is Flexible);
     final columnChildren = <Widget>[];
-    if (isHorizontal && !hasFlexChild && items.length >= 2) {
-      final endsWithFooter = items.last is ShadSheetFooter;
-      if (endsWithFooter) {
-        columnChildren.addAll(items.sublist(0, items.length - 1));
-        columnChildren.add(const Spacer());
-        columnChildren.add(items.last);
-      } else {
-        columnChildren.addAll(items);
-      }
-    } else {
+    if (hasFlexChild) {
       columnChildren.addAll(items);
+    } else {
+      // Sticky header & footer with a scrollable middle so long content
+      // never overflows on short screens (landscape phones, split-screen
+      // windows, or with the on-screen keyboard open).
+      final leading = <Widget>[];
+      final middle = <Widget>[];
+      final trailing = <Widget>[];
+      for (final item in items) {
+        if (trailing.isEmpty &&
+            middle.isEmpty &&
+            (identical(item, header) || item is ShadSheetHeader)) {
+          leading.add(item);
+        } else if (identical(item, footer) || item is ShadSheetFooter) {
+          trailing.add(item);
+        } else {
+          middle.add(item);
+        }
+      }
+      columnChildren.addAll(leading);
+      final scrollBody = SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: middle,
+        ),
+      );
+      if (isHorizontal) {
+        // Fills the height so the footer stays pinned to the bottom.
+        columnChildren.add(Expanded(child: scrollBody));
+      } else if (middle.isNotEmpty) {
+        columnChildren.add(Flexible(child: scrollBody));
+      }
+      columnChildren.addAll(trailing);
     }
 
     Widget body = Column(
@@ -566,57 +598,69 @@ class ShadSheetContent extends StatelessWidget {
       );
     }
 
-    final BoxConstraints constraints;
-    if (isHorizontal) {
-      final defaultW = math.min(viewport.width * 0.75, 384.0);
-      final resolvedW =
-          width ??
-          (maxWidth != null ? math.min(defaultW, maxWidth!) : defaultW);
-      constraints = BoxConstraints(
-        minWidth: resolvedW,
-        maxWidth: maxWidth ?? resolvedW,
-        minHeight: viewport.height,
-        maxHeight: viewport.height,
-      );
-    } else {
-      final resolvedMaxH = maxHeight ?? viewport.height * 0.85;
-      constraints = BoxConstraints(
-        minWidth: width ?? viewport.width,
-        maxWidth: maxWidth ?? viewport.width,
-        minHeight: height ?? 0.0,
-        maxHeight: height ?? resolvedMaxH,
-      );
-    }
+    return LayoutBuilder(
+      builder: (context, layout) {
+        // Size against the space actually available to the sheet (window
+        // minus the on-screen keyboard), falling back to the window size.
+        final windowSize =
+            MediaQuery.maybeSizeOf(context) ?? const Size(800, 600);
+        final viewport = Size(
+          layout.hasBoundedWidth ? layout.maxWidth : windowSize.width,
+          layout.hasBoundedHeight ? layout.maxHeight : windowSize.height,
+        );
+        final BoxConstraints constraints;
+        if (isHorizontal) {
+          final defaultW = math.min(viewport.width * 0.75, 384.0);
+          final resolvedW =
+              width ??
+              (maxWidth != null ? math.min(defaultW, maxWidth!) : defaultW);
+          constraints = BoxConstraints(
+            minWidth: resolvedW,
+            maxWidth: maxWidth ?? resolvedW,
+            minHeight: viewport.height,
+            maxHeight: viewport.height,
+          );
+        } else {
+          final resolvedMaxH = maxHeight ?? viewport.height * 0.85;
+          constraints = BoxConstraints(
+            minWidth: width ?? viewport.width,
+            maxWidth: maxWidth ?? viewport.width,
+            minHeight: height ?? 0.0,
+            maxHeight: height ?? resolvedMaxH,
+          );
+        }
 
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      scopesRoute: true,
-      namesRoute: semanticLabel != null,
-      label: semanticLabel,
-      child: ConstrainedBox(
-        constraints: constraints,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: backgroundColor ?? colors.background,
-            border: border,
-            boxShadow: shadows ?? theme.shadows.lg,
-          ),
-          child: DefaultTextStyle.merge(
-            style: theme.typography.resolve(
-              theme.typography.body,
-              color: colors.foreground,
+        return Semantics(
+          container: true,
+          explicitChildNodes: true,
+          scopesRoute: true,
+          namesRoute: semanticLabel != null,
+          label: semanticLabel,
+          child: ConstrainedBox(
+            constraints: constraints,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: backgroundColor ?? colors.background,
+                border: border,
+                boxShadow: shadows ?? theme.shadows.lg,
+              ),
+              child: DefaultTextStyle.merge(
+                style: theme.typography.resolve(
+                  theme.typography.body,
+                  color: colors.foreground,
+                ),
+                child: SafeArea(
+                  top: resolvedSide != ShadSheetSide.bottom,
+                  bottom: resolvedSide != ShadSheetSide.top,
+                  left: resolvedSide != ShadSheetSide.right,
+                  right: resolvedSide != ShadSheetSide.left,
+                  child: body,
+                ),
+              ),
             ),
-            child: SafeArea(
-              top: resolvedSide != ShadSheetSide.bottom,
-              bottom: resolvedSide != ShadSheetSide.top,
-              left: resolvedSide != ShadSheetSide.right,
-              right: resolvedSide != ShadSheetSide.left,
-              child: body,
-            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

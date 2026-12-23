@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'toggle.dart';
 
 /// Selection mode for [ShadToggleGroup].
@@ -227,10 +228,13 @@ class _ShadToggleGroupState<T> extends State<ShadToggleGroup<T>> {
     }
 
     final Widget layout = isHorizontal
-        ? Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: builtChildren,
+        // Scrolls sideways instead of overflowing on narrow screens.
+        ? ShadOverflowScroll(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: builtChildren,
+            ),
           )
         : IntrinsicWidth(
             child: Column(

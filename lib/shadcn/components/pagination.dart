@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
+import '../utils/shad_breakpoints.dart';
 import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
 import 'button.dart';
@@ -41,10 +42,25 @@ class ShadPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget content = Row(
-      mainAxisSize: mainAxisSize,
-      mainAxisAlignment: mainAxisAlignment,
-      children: [child ?? ShadPaginationContent(children: children!)],
+    final inner = child ?? ShadPaginationContent(children: children!);
+    Widget content = LayoutBuilder(
+      builder: (context, constraints) {
+        // Scrolls horizontally instead of overflowing when there are more
+        // page links than fit on narrow screens.
+        final fitted = constraints.hasBoundedWidth
+            ? Flexible(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: inner,
+                ),
+              )
+            : inner;
+        return Row(
+          mainAxisSize: mainAxisSize,
+          mainAxisAlignment: mainAxisAlignment,
+          children: [fitted],
+        );
+      },
     );
 
     if (textDirection != null) {
@@ -260,7 +276,7 @@ class ShadPaginationPrevious extends StatelessWidget {
   const ShadPaginationPrevious({
     super.key,
     this.label = 'Previous',
-    this.iconOnly = false,
+    this.iconOnly,
     this.disabled = false,
     this.onTap,
     this.size,
@@ -272,8 +288,11 @@ class ShadPaginationPrevious extends StatelessWidget {
   /// Visible button text when [iconOnly] is `false` (defaults to `'Previous'`).
   final String label;
 
-  /// Renders only the chevron icon when `true`.
-  final bool iconOnly;
+  /// Renders only the chevron icon when `true` and always shows the label
+  /// when `false`. When `null` (the default) the label is hidden on windows
+  /// narrower than [ShadBreakpoints.sm], matching shadcn/ui's
+  /// `hidden sm:block`.
+  final bool? iconOnly;
 
   /// Disables the button when `true`.
   final bool disabled;
@@ -296,7 +315,7 @@ class ShadPaginationPrevious extends StatelessWidget {
       size: 16.0,
     );
 
-    if (iconOnly) {
+    if (iconOnly ?? !context.shadIsSmUp) {
       return ShadPaginationLink(
         size: size ?? ShadButtonSize.icon,
         disabled: disabled,
@@ -328,7 +347,7 @@ class ShadPaginationNext extends StatelessWidget {
   const ShadPaginationNext({
     super.key,
     this.label = 'Next',
-    this.iconOnly = false,
+    this.iconOnly,
     this.disabled = false,
     this.onTap,
     this.size,
@@ -340,8 +359,11 @@ class ShadPaginationNext extends StatelessWidget {
   /// Visible button text when [iconOnly] is `false` (defaults to `'Next'`).
   final String label;
 
-  /// Renders only the chevron icon when `true`.
-  final bool iconOnly;
+  /// Renders only the chevron icon when `true` and always shows the label
+  /// when `false`. When `null` (the default) the label is hidden on windows
+  /// narrower than [ShadBreakpoints.sm], matching shadcn/ui's
+  /// `hidden sm:block`.
+  final bool? iconOnly;
 
   /// Disables the button when `true`.
   final bool disabled;
@@ -364,7 +386,7 @@ class ShadPaginationNext extends StatelessWidget {
       size: 16.0,
     );
 
-    if (iconOnly) {
+    if (iconOnly ?? !context.shadIsSmUp) {
       return ShadPaginationLink(
         size: size ?? ShadButtonSize.icon,
         disabled: disabled,

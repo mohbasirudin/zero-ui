@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
@@ -209,7 +212,7 @@ class ShadItem extends StatelessWidget {
     }
   }
 
-  Widget _buildBody(double effectiveGap) {
+  Widget _buildBody(BuildContext context, double effectiveGap) {
     if (child != null) return child!;
 
     final headers = <Widget>[];
@@ -221,8 +224,6 @@ class ShadItem extends StatelessWidget {
         headers.add(entry);
       } else if (entry is ShadItemFooter) {
         footers.add(entry);
-      } else if (entry is ShadItemContent && entry.expand) {
-        bodyItems.add(Expanded(child: entry));
       } else {
         bodyItems.add(entry);
       }
@@ -230,11 +231,31 @@ class ShadItem extends StatelessWidget {
 
     Widget? mainRow;
     if (bodyItems.isNotEmpty) {
-      mainRow = Row(
-        crossAxisAlignment: crossAxisAlignment,
-        spacing: effectiveGap,
-        children: bodyItems,
+      final flexIndex = bodyItems.indexWhere(
+        (w) => w is ShadItemContent && w.expand,
       );
+      final hasOtherFlex = bodyItems.any((w) => w is Flexible);
+      if (flexIndex >= 0 && !hasOtherFlex) {
+        // shadcn/ui Item is `flex flex-wrap`: on narrow screens trailing
+        // actions wrap below the content instead of overflowing.
+        mainRow = _ShadItemWrapRow(
+          flexIndex: flexIndex,
+          gap: effectiveGap,
+          crossAxisAlignment: crossAxisAlignment,
+          textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
+          minFlexWidth: 120.0,
+          children: bodyItems,
+        );
+      } else {
+        mainRow = Row(
+          crossAxisAlignment: crossAxisAlignment,
+          spacing: effectiveGap,
+          children: [
+            for (final w in bodyItems)
+              w is ShadItemContent && w.expand ? Expanded(child: w) : w,
+          ],
+        );
+      }
     }
 
     if (headers.isEmpty && footers.isEmpty) {
@@ -305,7 +326,7 @@ class ShadItem extends StatelessWidget {
             theme.typography.body,
             color: colors.foreground,
           ),
-          child: _buildBody(effectiveGap),
+          child: _buildBody(context, effectiveGap),
         ),
       );
 
@@ -574,10 +595,19 @@ class ShadItemActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (child != null) return child!;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
+    if (children!.any((w) => w is Flexible)) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        spacing: gap,
+        children: children!,
+      );
+    }
+    // Wraps instead of overflowing when several actions do not fit.
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       spacing: gap,
+      runSpacing: gap,
       children: children!,
     );
   }
@@ -642,5 +672,275 @@ class ShadItemFooter extends StatelessWidget {
       spacing: gap,
       children: children!,
     );
+  }
+}
+
+/// Row with one `flex-1` child that wraps the children after it onto new
+/// lines when the row cannot fit, mirroring shadcn/ui's
+/// `flex flex-wrap` + `flex-1` Item layout on narrow screens.
+class _ShadItemWrapRow extends MultiChildRenderObjectWidget {
+  const _ShadItemWrapRow({
+    required this.flexIndex,
+    required this.gap,
+    required this.crossAxisAlignment,
+    required this.textDirection,
+    required this.minFlexWidth,
+    required super.children,
+  });
+
+  final int flexIndex;
+  final double gap;
+  final CrossAxisAlignment crossAxisAlignment;
+  final TextDirection textDirection;
+  final double minFlexWidth;
+
+  @override
+  _RenderShadItemWrapRow createRenderObject(BuildContext context) {
+    return _RenderShadItemWrapRow(
+      flexIndex: flexIndex,
+      gap: gap,
+      crossAxisAlignment: crossAxisAlignment,
+      textDirection: textDirection,
+      minFlexWidth: minFlexWidth,
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderShadItemWrapRow renderObject,
+  ) {
+    renderObject
+      ..flexIndex = flexIndex
+      ..gap = gap
+      ..crossAxisAlignment = crossAxisAlignment
+      ..textDirection = textDirection
+      ..minFlexWidth = minFlexWidth;
+  }
+}
+
+class _ShadItemWrapParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderShadItemWrapRow extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _ShadItemWrapParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _ShadItemWrapParentData> {
+  _RenderShadItemWrapRow({
+    required this._flexIndex,
+    required this._gap,
+    required this._crossAxisAlignment,
+    required this._textDirection,
+    required this._minFlexWidth,
+  });
+
+  int _flexIndex;
+  set flexIndex(int value) {
+    if (value == _flexIndex) return;
+    _flexIndex = value;
+    markNeedsLayout();
+  }
+
+  double _gap;
+  set gap(double value) {
+    if (value == _gap) return;
+    _gap = value;
+    markNeedsLayout();
+  }
+
+  CrossAxisAlignment _crossAxisAlignment;
+  set crossAxisAlignment(CrossAxisAlignment value) {
+    if (value == _crossAxisAlignment) return;
+    _crossAxisAlignment = value;
+    markNeedsLayout();
+  }
+
+  TextDirection _textDirection;
+  set textDirection(TextDirection value) {
+    if (value == _textDirection) return;
+    _textDirection = value;
+    markNeedsLayout();
+  }
+
+  double _minFlexWidth;
+  set minFlexWidth(double value) {
+    if (value == _minFlexWidth) return;
+    _minFlexWidth = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _ShadItemWrapParentData) {
+      child.parentData = _ShadItemWrapParentData();
+    }
+  }
+
+  List<RenderBox> get _children {
+    final result = <RenderBox>[];
+    var child = firstChild;
+    while (child != null) {
+      result.add(child);
+      child = childAfter(child);
+    }
+    return result;
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) {
+    var result = 0.0;
+    for (final child in _children) {
+      result = math.max(result, child.getMinIntrinsicWidth(height));
+    }
+    return result;
+  }
+
+  @override
+  double computeMaxIntrinsicWidth(double height) {
+    final children = _children;
+    var result = 0.0;
+    for (final child in children) {
+      result += child.getMaxIntrinsicWidth(height);
+    }
+    return result + _gap * math.max(0, children.length - 1);
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      _computeLayout(BoxConstraints(maxWidth: width), dry: true).height;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      _computeLayout(BoxConstraints(maxWidth: width), dry: true).height;
+
+  @override
+  Size computeDryLayout(covariant BoxConstraints constraints) =>
+      _computeLayout(constraints, dry: true);
+
+  @override
+  void performLayout() {
+    size = _computeLayout(constraints, dry: false);
+  }
+
+  Size _computeLayout(BoxConstraints constraints, {required bool dry}) {
+    final children = _children;
+    if (children.isEmpty) return constraints.smallest;
+
+    Size layoutChild(RenderBox child, BoxConstraints c) {
+      if (dry) return child.getDryLayout(c);
+      child.layout(c, parentUsesSize: true);
+      return child.size;
+    }
+
+    final maxWidth = constraints.maxWidth;
+    final flexIndex = _flexIndex.clamp(-1, children.length - 1);
+    final sizes = List<Size>.filled(children.length, Size.zero);
+    final loose = BoxConstraints(
+      maxWidth: maxWidth.isFinite ? maxWidth : double.infinity,
+    );
+
+    var fixedWidth = 0.0;
+    for (var i = 0; i < children.length; i++) {
+      if (i == flexIndex) continue;
+      sizes[i] = layoutChild(children[i], loose);
+      fixedWidth += sizes[i].width;
+    }
+    final gaps = _gap * (children.length - 1);
+
+    // Lines of child indices; each line is laid out like a row.
+    final lines = <List<int>>[];
+    if (flexIndex < 0 || !maxWidth.isFinite) {
+      lines.add([for (var i = 0; i < children.length; i++) i]);
+      if (flexIndex >= 0) {
+        sizes[flexIndex] = layoutChild(children[flexIndex], loose);
+      }
+    } else if (fixedWidth + gaps + _minFlexWidth <= maxWidth) {
+      lines.add([for (var i = 0; i < children.length; i++) i]);
+      final flexWidth = math.max(0.0, maxWidth - fixedWidth - gaps);
+      sizes[flexIndex] = layoutChild(
+        children[flexIndex],
+        BoxConstraints.tightFor(width: flexWidth),
+      );
+    } else {
+      // First line: everything up to and including the flex child, which
+      // takes the remaining width. Following children wrap like flex-wrap.
+      var leadingWidth = 0.0;
+      for (var i = 0; i < flexIndex; i++) {
+        leadingWidth += sizes[i].width + _gap;
+      }
+      final flexWidth = math.max(0.0, maxWidth - leadingWidth);
+      sizes[flexIndex] = layoutChild(
+        children[flexIndex],
+        BoxConstraints.tightFor(width: flexWidth),
+      );
+      lines.add([for (var i = 0; i <= flexIndex; i++) i]);
+      var current = <int>[];
+      var currentWidth = 0.0;
+      for (var i = flexIndex + 1; i < children.length; i++) {
+        final w = sizes[i].width;
+        final needed = current.isEmpty ? w : currentWidth + _gap + w;
+        if (current.isNotEmpty && needed > maxWidth) {
+          lines.add(current);
+          current = <int>[i];
+          currentWidth = w;
+        } else {
+          current.add(i);
+          currentWidth = needed;
+        }
+      }
+      if (current.isNotEmpty) lines.add(current);
+    }
+
+    var width = 0.0;
+    var y = 0.0;
+    final isRtl = _textDirection == TextDirection.rtl;
+    final positions = List<Offset>.filled(children.length, Offset.zero);
+    for (var l = 0; l < lines.length; l++) {
+      final line = lines[l];
+      var lineHeight = 0.0;
+      var lineWidth = 0.0;
+      for (final i in line) {
+        lineHeight = math.max(lineHeight, sizes[i].height);
+        lineWidth += sizes[i].width;
+      }
+      lineWidth += _gap * (line.length - 1);
+      width = math.max(width, lineWidth);
+      var x = 0.0;
+      for (final i in line) {
+        final dy = switch (_crossAxisAlignment) {
+          CrossAxisAlignment.start || CrossAxisAlignment.baseline => 0.0,
+          CrossAxisAlignment.end => lineHeight - sizes[i].height,
+          _ => (lineHeight - sizes[i].height) / 2,
+        };
+        positions[i] = Offset(x, y + dy);
+        x += sizes[i].width + _gap;
+      }
+      y += lineHeight;
+      if (l < lines.length - 1) y += _gap;
+    }
+
+    final result = constraints.constrain(
+      Size(maxWidth.isFinite ? maxWidth : width, y),
+    );
+    if (!dry) {
+      for (var i = 0; i < children.length; i++) {
+        final p = positions[i];
+        final dx = isRtl ? result.width - p.dx - sizes[i].width : p.dx;
+        (children[i].parentData! as _ShadItemWrapParentData).offset = Offset(
+          dx,
+          p.dy,
+        );
+      }
+    }
+    return result;
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    defaultPaint(context, offset);
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    return defaultHitTestChildren(result, position: position);
   }
 }

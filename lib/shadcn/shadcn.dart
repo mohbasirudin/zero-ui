@@ -11,9 +11,11 @@ export 'theme/shad_theme.dart';
 export 'theme/shad_typography_tokens.dart';
 
 // Shared utilities
+export 'utils/shad_breakpoints.dart';
 export 'utils/shad_focus_ring.dart';
 export 'utils/shad_icons.dart';
 export 'utils/shad_portal.dart';
+export 'utils/shad_responsive_layout.dart';
 export 'utils/shad_scroll_fade.dart';
 export 'utils/shad_shimmer.dart';
 

@@ -20,6 +20,8 @@ import 'package:zero_ui/zero_ui.dart';
   - [ShadColorScheme](#shadcolorscheme)
   - [ShadTypographyTokens](#shadtypographytokens)
 - [Shared Utilities](#shared-utilities)
+  - [Responsive Breakpoints](#responsive-breakpoints)
+  - [Responsive Layout Helpers](#responsive-layout-helpers)
   - [ShadInteractive & Focus Rings](#shadinteractive--focus-rings)
   - [ShadIcon & ShadIconData](#shadicon--shadicondata)
   - [ShadPortal](#shadportal)
@@ -100,6 +102,47 @@ ShadTheme(
 
 ## Shared Utilities
 
+### Responsive Breakpoints
+
+**File:** [shad_breakpoints.dart](lib/shadcn/utils/shad_breakpoints.dart)
+
+- **Description:** Tailwind / shadcn/ui breakpoints (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536) that the components use to switch layouts on phones, tablets, desktop windows, and the web. Use them in your own layouts so they line up with the components.
+- **Public API:** `ShadBreakpoints` (`sm`, `md`, `lg`, `xl`, `xxl`), `enum ShadScreenSize` (`xs`..`xxl`, with `fromWidth(double)`, `of(BuildContext)`, `>=`, `<`), `context.shadScreenSize`, `context.shadIsSmUp`, `context.shadIsMobile`, `shadResponsiveValue<T>(context, {required T xs, T? sm, T? md, T? lg, T? xl, T? xxl})` (mobile-first fallback), and `ShadResponsiveBuilder({required builder, bool useWindowSize = false})` (container query by default).
+
+```dart
+final columns = shadResponsiveValue(context, xs: 1, md: 2, xl: 4);
+
+ShadResponsiveBuilder(
+  builder: (context, size) => size >= ShadScreenSize.md
+      ? const Row(children: [Sidebar(), Expanded(child: Body())])
+      : const Body(),
+)
+```
+
+### Responsive Layout Helpers
+
+**File:** [shad_responsive_layout.dart](lib/shadcn/utils/shad_responsive_layout.dart)
+
+- **`ShadResponsiveActions`** — shadcn's `flex flex-col-reverse gap-2 sm:flex-row sm:justify-end` footer used by dialogs: stacks full-width actions (primary on top) below `sm`, wraps instead of overflowing above it.
+- **`ShadKeyboardInsets`** — lifts modal content above the on-screen keyboard (`MediaQuery.viewInsets`).
+- **`ShadOverflowScroll`** — lets a row of controls scroll sideways instead of overflowing on narrow screens, without clipping focus rings while the content fits.
+
+### How components adapt to screen size
+
+| Behavior | Components |
+| --- | --- |
+| Flip to the opposite side, shift along the edge, and cap size to the visible viewport (safe areas, keyboard, 8px `collisionPadding`) | Popover, Tooltip, Hover Card, Select, Combobox, Dropdown Menu, Menubar, Navigation Menu, Native Select, Date Pickers (via `ShadPortal`) |
+| Content scrolls when taller than the screen | Dialog, Alert Dialog, Sheet & Drawer (sticky header/footer), Popover, Hover Card, Dropdown/Context/Menubar menus |
+| Moves above the on-screen keyboard | Dialog, Alert Dialog, Sheet, Drawer, Toaster |
+| Stacked actions below `sm` | `ShadDialogFooter`, `ShadAlertDialogFooter` |
+| Months stack vertically below `md` | `ShadCalendar` / `ShadDateRangePicker` with `numberOfMonths > 1` |
+| Icon-only previous/next below `sm` | `ShadPaginationPrevious`, `ShadPaginationNext` (`iconOnly: null`) |
+| Wrap instead of overflowing | `ShadItem` (actions wrap under content), `ShadItemActions`, `ShadCardFooter`, `ShadKbdGroup`, dialog footers |
+| Horizontal scroll instead of overflowing | `ShadPagination`, `ShadButtonGroup`, `ShadToggleGroup`, `ShadMenubar`, `ShadTabsList`, `ShadNavigationMenuList`, tables |
+| Scales down to fit | `ShadInputOTP` |
+| Sheet below `md` | `ShadSidebar` |
+| Safe-area aware | Toaster, Sheet, Drawer, Dialogs |
+
 ### ShadInteractive & Focus Rings
 
 **File:** [shad_focus_ring.dart](lib/shadcn/utils/shad_focus_ring.dart)
@@ -147,8 +190,8 @@ const ShadIcon(ShadIconData.terminal, size: 18, semanticLabel: 'Terminal')
 
 **File:** [shad_portal.dart](lib/shadcn/utils/shad_portal.dart)
 
-- **Description:** Anchored `OverlayPortal` positioning floating surfaces relative to a target widget via `LayerLink`, with viewport clamping, optional `matchTargetWidth`, RTL alignment mirroring, Escape dismissal, and paired `TapRegion` outside-tap dismissal.
-- **Public API:** `ShadPortal({required bool open, required Widget child, required WidgetBuilder overlayBuilder, ShadSide side = ShadSide.bottom, ShadAlign align = ShadAlign.center, double sideOffset = 4.0, double alignOffset = 0.0, VoidCallback? onDismiss, bool dismissOnTapOutside = true, bool dismissOnEscape = true, Object? groupId, bool matchTargetWidth = false})`, `ShadSide` (`top`, `right`, `bottom`, `left`), `ShadAlign` (`start`, `center`, `end`).
+- **Description:** Anchored `OverlayPortal` positioning floating surfaces relative to a target widget. With `avoidCollisions` (default) it flips to the opposite side when there is not enough room, shifts to stay on screen, and caps its size to the visible viewport (minus safe areas, the on-screen keyboard, and `collisionPadding`). Also supports optional `matchTargetWidth`, RTL alignment mirroring, Escape dismissal, and paired `TapRegion` outside-tap dismissal.
+- **Public API:** `ShadPortal({required bool open, required Widget child, required WidgetBuilder overlayBuilder, ShadSide side = ShadSide.bottom, ShadAlign align = ShadAlign.center, double sideOffset = 4.0, double alignOffset = 0.0, VoidCallback? onDismiss, bool dismissOnTapOutside = true, bool dismissOnEscape = true, Object? groupId, bool matchTargetWidth = false, bool avoidCollisions = true, double collisionPadding = 8.0})`, `ShadSide` (`top`, `right`, `bottom`, `left`), `ShadAlign` (`start`, `center`, `end`).
 
 ### ShadScrollFade
 
@@ -1571,7 +1614,7 @@ ShadNavigationMenu(
 
 **File:** [pagination.dart](lib/shadcn/components/pagination.dart)
 
-Horizontal page navigation landmark with active-page `outline` vs `ghost` link buttons, RTL-mirrored `Previous`/`Next` buttons (`iconOnly` option available), and page ellipsis marker (`ShadPaginationEllipsis`). Supports Enter/Space keyboard activation.
+Horizontal page navigation landmark with active-page `outline` vs `ghost` link buttons, RTL-mirrored `Previous`/`Next` buttons (`iconOnly`; by default labels hide below the `sm` breakpoint), horizontal scrolling instead of overflow on narrow screens,, and page ellipsis marker (`ShadPaginationEllipsis`). Supports Enter/Space keyboard activation.
 
 - **Widgets:** `ShadPagination`, `ShadPaginationContent`, `ShadPaginationItem`, `ShadPaginationLink`, `ShadPaginationPrevious`, `ShadPaginationNext`, `ShadPaginationEllipsis`.
 

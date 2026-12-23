@@ -425,7 +425,7 @@ class ShadHoverCardContent extends StatelessWidget {
                 theme.typography.body,
                 color: colors.popoverForeground,
               ),
-              child: Padding(padding: padding, child: body),
+              child: SingleChildScrollView(padding: padding, child: body),
             ),
           ),
         ),
