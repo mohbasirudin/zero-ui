@@ -8,6 +8,7 @@ import 'package:example/pages/data_dates_charts_page.dart';
 import 'package:example/pages/form_controls_page.dart';
 import 'package:example/pages/navigation_menus_page.dart';
 import 'package:example/pages/overlays_disclosure_page.dart';
+import 'package:example/pages/untitled_pages.dart';
 import 'package:example/widgets/showcase_section.dart';
 
 /// Window sizes covering phones, landscape phones, tablets, and desktop/web.
@@ -27,6 +28,11 @@ void main() {
     ...buildNavigationMenusEntries(),
     ...buildDataDatesChartsEntries(),
     ...buildAiChatCodeEntries(),
+    ...buildUntitledActionsEntries(),
+    ...buildUntitledFormsEntries(),
+    ...buildUntitledDisplayEntries(),
+    ...buildUntitledNavigationEntries(),
+    ...buildUntitledDataEntries(),
   ];
 
   for (final MapEntry(key: label, value: size) in _sizes.entries) {

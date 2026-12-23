@@ -147,39 +147,43 @@ class UuiRatingBadge extends StatelessWidget {
       return flip ? Transform.flip(flipX: true, child: w) : w;
     }
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        wreath(),
-        Transform.translate(
-          offset: const Offset(-2, 0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 4,
-            children: [
-              UuiRatingStars(rating: rating, starSize: 16, spacing: 2),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: theme.typography.sm.semibold.withColor(
-                  light ? c.textPrimaryOnBrand : c.textPrimary,
+    // Scale down rather than overflow on very narrow screens.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          wreath(),
+          Transform.translate(
+            offset: const Offset(-2, 0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 4,
+              children: [
+                UuiRatingStars(rating: rating, starSize: 16, spacing: 2),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: theme.typography.sm.semibold.withColor(
+                    light ? c.textPrimaryOnBrand : c.textPrimary,
+                  ),
                 ),
-              ),
-              Text(
-                subtitle,
-                textAlign: TextAlign.center,
-                style: theme.typography.xs.medium.withColor(
-                  light ? c.textSecondaryOnBrand : c.textSecondary,
+                Text(
+                  subtitle,
+                  textAlign: TextAlign.center,
+                  style: theme.typography.xs.medium.withColor(
+                    light ? c.textSecondaryOnBrand : c.textSecondary,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        Transform.translate(
-          offset: const Offset(-4, 0),
-          child: wreath(flip: true),
-        ),
-      ],
+          Transform.translate(
+            offset: const Offset(-4, 0),
+            child: wreath(flip: true),
+          ),
+        ],
+      ),
     );
   }
 }

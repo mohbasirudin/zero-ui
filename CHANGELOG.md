@@ -18,6 +18,7 @@
 * Toaster respects safe areas and the on-screen keyboard.
 * Fixed `ShadButton`, `ShadToggle`, and `ShadButtonGroupText` expanding to fill all available space instead of sizing to their content.
 * Fixed progress labels overflowing on narrow screens.
+* `ShadBadge` labels now truncate with an ellipsis instead of overflowing narrow containers.
 
 ## 0.0.2
 

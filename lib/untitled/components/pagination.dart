@@ -159,30 +159,39 @@ class UuiPagination extends StatelessWidget {
               : EdgeInsets.only(top: wide ? 20 : 16),
           child: Row(
             spacing: 12,
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: prev,
-                ),
-              ),
-              if (wide)
-                UuiPageNumbers(
-                  page: page,
-                  total: total,
-                  siblingCount: siblingCount,
-                  rounded: rounded,
-                  onPageChange: onPageChange,
-                )
-              else
-                UuiPageOfTotal(page: page, total: total),
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: next,
-                ),
-              ),
-            ],
+            children: wide
+                ? [
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: prev,
+                      ),
+                    ),
+                    UuiPageNumbers(
+                      page: page,
+                      total: total,
+                      siblingCount: siblingCount,
+                      rounded: rounded,
+                      onPageChange: onPageChange,
+                    ),
+                    Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: next,
+                      ),
+                    ),
+                  ]
+                // Icon-only arrows share a width, so the label can take the
+                // middle and truncate on very narrow screens.
+                : [
+                    prev,
+                    Expanded(
+                      child: Center(
+                        child: UuiPageOfTotal(page: page, total: total),
+                      ),
+                    ),
+                    next,
+                  ],
           ),
         );
       },
@@ -245,6 +254,7 @@ class UuiPageOfTotal extends StatelessWidget {
       ),
       maxLines: 1,
       softWrap: false,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

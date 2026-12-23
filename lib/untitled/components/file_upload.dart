@@ -479,7 +479,14 @@ class UuiFileListItem extends StatelessWidget {
             strokeWidth: failed ? 2 : 2.5,
             color: iconColor,
           ),
-          Text(label, style: sm.medium.copyWith(color: labelColor)),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: sm.medium.copyWith(color: labelColor),
+            ),
+          ),
         ],
       );
     }

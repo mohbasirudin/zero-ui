@@ -169,7 +169,8 @@ class ShadBadge extends StatelessWidget {
 
     final rowChildren = <Widget>[
       if (leading != null) ...[leading!, SizedBox(width: gap)],
-      child,
+      // Truncate long labels instead of overflowing narrow containers.
+      Flexible(child: child),
       if (trailing != null) ...[SizedBox(width: gap), trailing!],
     ];
 
@@ -192,6 +193,8 @@ class ShadBadge extends StatelessWidget {
       ),
       child: DefaultTextStyle.merge(
         style: textStyle,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         child: IconTheme(
           data: IconThemeData(color: resolved.foreground, size: 12.0),
           child: Row(

@@ -667,21 +667,28 @@ class _CalendarViewState extends State<_CalendarView> {
       onKeyEvent: _onKey,
       child: MouseRegion(
         onExit: (_) => setState(() => _hovered = null),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < months; i++)
-              if (i == 0)
-                panel(i)
-              else
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border(left: BorderSide(color: c.borderSecondary)),
+        // Scale the fixed-width grid down on screens narrower than it.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.topStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < months; i++)
+                if (i == 0)
+                  panel(i)
+                else
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: c.borderSecondary),
+                      ),
+                    ),
+                    child: panel(i),
                   ),
-                  child: panel(i),
-                ),
-          ],
+            ],
+          ),
         ),
       ),
     );
