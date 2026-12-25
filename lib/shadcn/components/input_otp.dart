@@ -386,11 +386,16 @@ class _ShadInputOTPState extends State<ShadInputOTP> {
     if (widget.child != null) {
       content = widget.child!;
     } else if (widget.children != null) {
-      content = Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        spacing: widget.spacing,
-        children: widget.children!,
+      // Scales down (never up) when the slots are wider than the screen,
+      // e.g. 8-digit codes on 320px phones.
+      content = FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          spacing: widget.spacing,
+          children: widget.children!,
+        ),
       );
     } else {
       content = ShadInputOTPGroup(

@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'button.dart';
 import 'input.dart';
 import 'separator.dart';
@@ -217,14 +218,21 @@ class ShadButtonGroup extends StatelessWidget {
       }
     }
 
+    final hasFlexChild = builtChildren.any((c) => c is Flexible);
+    Widget row = IntrinsicHeight(
+      child: Row(
+        mainAxisSize: mainAxisSize,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: builtChildren,
+      ),
+    );
+    if (!hasFlexChild && mainAxisSize == MainAxisSize.min) {
+      // Scrolls sideways instead of overflowing on narrow screens.
+      row = ShadOverflowScroll(child: row);
+    }
+
     final Widget flex = _isHorizontal
-        ? IntrinsicHeight(
-            child: Row(
-              mainAxisSize: mainAxisSize,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: builtChildren,
-            ),
-          )
+        ? row
         : IntrinsicWidth(
             child: Column(
               mainAxisSize: mainAxisSize,
@@ -395,7 +403,6 @@ class ShadButtonGroupText extends StatelessWidget {
           ? const BoxConstraints(minHeight: 36.0)
           : null,
       padding: padding ?? const EdgeInsets.symmetric(horizontal: 16.0),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: bg,
         borderRadius: effectiveRadius,
@@ -406,7 +413,9 @@ class ShadButtonGroupText extends StatelessWidget {
         style: effectiveStyle,
         child: IconTheme(
           data: IconThemeData(color: fg, size: 16.0),
-          child: content,
+          // Shrink-wrap like CSS `inline-flex` instead of filling
+          // the available width (Container.alignment would expand).
+          child: Align(widthFactor: 1.0, heightFactor: 1.0, child: content),
         ),
       ),
     );

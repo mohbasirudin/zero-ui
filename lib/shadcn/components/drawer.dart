@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'button.dart';
 
 /// Edge direction from which a [ShadDrawer] slides into view.
@@ -733,9 +734,9 @@ class _ShadDrawerInteractivePanelState
       ),
     );
 
-    Widget positionedPanel = Align(
-      alignment: _alignmentForDirection(),
-      child: drawerSurface,
+    // Lifts the panel above the on-screen keyboard on mobile platforms.
+    Widget positionedPanel = ShadKeyboardInsets(
+      child: Align(alignment: _alignmentForDirection(), child: drawerSurface),
     );
 
     if (widget.modal) {
@@ -989,18 +990,43 @@ class ShadDrawerContent extends StatelessWidget {
       columnChildren.add(ShadDrawerHandle(direction: direction));
     }
 
-    if (!hasFlexChild && (!isVertical || hasSnapPoints) && items.length >= 2) {
-      // Push trailing footer to the bottom while allowing middle content to flex.
-      final endsWithFooter = items.last is ShadDrawerFooter;
-      if (endsWithFooter) {
-        columnChildren.addAll(items.sublist(0, items.length - 1));
-        columnChildren.add(const Spacer());
-        columnChildren.add(items.last);
-      } else {
-        columnChildren.addAll(items);
-      }
-    } else {
+    if (hasFlexChild) {
       columnChildren.addAll(items);
+    } else {
+      // Sticky header & footer with a scrollable middle so long content
+      // never overflows on short screens (landscape phones, split-screen
+      // windows, or with the on-screen keyboard open). The scroll view only
+      // claims drag gestures when its content actually overflows, so drag to
+      // dismiss keeps working for content that fits.
+      final leading = <Widget>[];
+      final middle = <Widget>[];
+      final trailing = <Widget>[];
+      for (final item in items) {
+        if (trailing.isEmpty &&
+            middle.isEmpty &&
+            (identical(item, header) || item is ShadDrawerHeader)) {
+          leading.add(item);
+        } else if (identical(item, footer) || item is ShadDrawerFooter) {
+          trailing.add(item);
+        } else {
+          middle.add(item);
+        }
+      }
+      columnChildren.addAll(leading);
+      final scrollBody = SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: middle,
+        ),
+      );
+      if (!isVertical || hasSnapPoints) {
+        // Fills the panel so the footer stays pinned to its edge.
+        columnChildren.add(Expanded(child: scrollBody));
+      } else if (middle.isNotEmpty) {
+        columnChildren.add(Flexible(child: scrollBody));
+      }
+      columnChildren.addAll(trailing);
     }
 
     if (isVertical &&

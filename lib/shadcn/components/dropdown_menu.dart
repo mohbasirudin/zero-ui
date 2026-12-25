@@ -737,10 +737,13 @@ Widget _buildDropdownMenuSurface(
         children: children!,
       );
 
+  // Always scrollable so the menu stays usable when the viewport (small
+  // phones, landscape, on-screen keyboard) is shorter than its content.
+  body = SingleChildScrollView(child: body);
   if (maxHeight != null) {
     body = ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),
-      child: SingleChildScrollView(child: body),
+      child: body,
     );
   }
 

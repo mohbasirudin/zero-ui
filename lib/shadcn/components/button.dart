@@ -544,7 +544,6 @@ class ShadButton extends StatelessWidget {
           height: effectiveHeight,
           padding: style.padding,
           decoration: style.decoration,
-          alignment: Alignment.center,
           child: DefaultTextStyle.merge(
             style: style.textStyle,
             maxLines: 1,
@@ -554,7 +553,9 @@ class ShadButton extends StatelessWidget {
                 color: style.foregroundColor,
                 size: style.iconSize,
               ),
-              child: content,
+              // Shrink-wrap like CSS `inline-flex` instead of filling
+              // the available width (Container.alignment would expand).
+              child: Align(widthFactor: 1.0, heightFactor: 1.0, child: content),
             ),
           ),
         );

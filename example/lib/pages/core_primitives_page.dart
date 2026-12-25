@@ -150,9 +150,10 @@ List<ShowcaseEntry> buildCorePrimitivesEntries() {
         child: Builder(
           builder: (context) {
             final isRtl = ShadDirection.isRtl(context);
-            return Row(
-              mainAxisSize: MainAxisSize.min,
+            return Wrap(
               spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 ShadBadge(
                   variant: ShadBadgeVariant.outline,

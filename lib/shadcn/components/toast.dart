@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'button.dart';
 import 'spinner.dart';
 
@@ -422,24 +423,30 @@ class _ShadToasterState extends State<ShadToaster> {
     final visible = all.sublist(start);
     final ordered = _isTopPosition ? visible.reversed.toList() : visible;
 
-    return Align(
-      alignment: _resolveAlignment(),
-      child: Padding(
-        padding: widget.padding,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: widget.maxWidth),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: widget.gap,
-            children: [
-              for (final toast in ordered)
-                _ShadToastCard(
-                  key: ValueKey<String>(toast.id),
-                  data: toast,
-                  onClose: () => _effectiveManager.close(toast.id),
-                ),
-            ],
+    // Keeps toasts clear of notches, status bars, home indicators, and the
+    // on-screen keyboard on phones.
+    return ShadKeyboardInsets(
+      child: SafeArea(
+        child: Align(
+          alignment: _resolveAlignment(),
+          child: Padding(
+            padding: widget.padding,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: widget.maxWidth),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: widget.gap,
+                children: [
+                  for (final toast in ordered)
+                    _ShadToastCard(
+                      key: ValueKey<String>(toast.id),
+                      data: toast,
+                      onClose: () => _effectiveManager.close(toast.id),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

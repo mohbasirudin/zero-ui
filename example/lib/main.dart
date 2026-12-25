@@ -7,6 +7,7 @@ import 'pages/data_dates_charts_page.dart';
 import 'pages/form_controls_page.dart';
 import 'pages/navigation_menus_page.dart';
 import 'pages/overlays_disclosure_page.dart';
+import 'pages/untitled_pages.dart';
 import 'widgets/showcase_section.dart';
 
 void main() {
@@ -27,6 +28,24 @@ class _GalleryCategory {
   final List<ShowcaseEntry> entries;
 }
 
+/// The widget collections shipped by `zero_ui`.
+enum GalleryLibrary {
+  shadcn('shadcn/ui', 'Shadcn Gallery', 'shadcn', ShadIconData.code),
+  untitled(
+    'Untitled UI',
+    'Untitled UI Gallery',
+    'Untitled UI',
+    ShadIconData.circleDot,
+  );
+
+  const GalleryLibrary(this.label, this.title, this.shortName, this.icon);
+
+  final String label;
+  final String title;
+  final String shortName;
+  final ShadIconData icon;
+}
+
 class ZeroUiExampleApp extends StatefulWidget {
   const ZeroUiExampleApp({super.key});
 
@@ -37,11 +56,12 @@ class ZeroUiExampleApp extends StatefulWidget {
 class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
   bool _isDark = false;
   bool _isRtl = false;
+  GalleryLibrary _library = GalleryLibrary.shadcn;
   String _selectedCategoryId = 'all';
   String _searchQuery = '';
   double? _previewMaxWidth;
 
-  late final List<_GalleryCategory> _categories = [
+  late final List<_GalleryCategory> _shadcnCategories = [
     _GalleryCategory(
       id: 'core',
       label: 'Core & Layout',
@@ -80,6 +100,55 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
     ),
   ];
 
+  late final List<_GalleryCategory> _untitledCategories = [
+    _GalleryCategory(
+      id: 'uui-actions',
+      label: 'Buttons & Actions',
+      icon: ShadIconData.circleDot,
+      entries: buildUntitledActionsEntries(),
+    ),
+    _GalleryCategory(
+      id: 'uui-forms',
+      label: 'Forms & Inputs',
+      icon: ShadIconData.checkCircle,
+      entries: buildUntitledFormsEntries(),
+    ),
+    _GalleryCategory(
+      id: 'uui-display',
+      label: 'Display & Feedback',
+      icon: ShadIconData.image,
+      entries: buildUntitledDisplayEntries(),
+    ),
+    _GalleryCategory(
+      id: 'uui-navigation',
+      label: 'Navigation',
+      icon: ShadIconData.panelLeft,
+      entries: buildUntitledNavigationEntries(),
+    ),
+    _GalleryCategory(
+      id: 'uui-data',
+      label: 'Data & Charts',
+      icon: ShadIconData.calendar,
+      entries: buildUntitledDataEntries(),
+    ),
+  ];
+
+  List<_GalleryCategory> _categoriesOf(GalleryLibrary library) =>
+      switch (library) {
+        GalleryLibrary.shadcn => _shadcnCategories,
+        GalleryLibrary.untitled => _untitledCategories,
+      };
+
+  List<_GalleryCategory> get _categories => _categoriesOf(_library);
+
+  int _countOf(GalleryLibrary library) =>
+      _categoriesOf(library).fold(0, (sum, c) => sum + c.entries.length);
+
+  void _closeMobileSidebar(BuildContext context) {
+    final scope = ShadSidebar.maybeOf(context);
+    if (scope != null && scope.isMobile) scope.setOpenMobile(false);
+  }
+
   List<ShowcaseEntry> get _allEntries => [
     for (final cat in _categories) ...cat.entries,
   ];
@@ -116,228 +185,266 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
 
     return ShadTheme(
       data: theme,
-      child: ShadDirectionProvider(
-        dir: dir,
-        child: WidgetsApp(
-          color: theme.colors.primary,
-          title: 'zero_ui Shadcn Showcase',
-          pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
-            return PageRouteBuilder<T>(
-              settings: settings,
-              pageBuilder: (context, _, _) => builder(context),
-            );
-          },
-          builder: (context, child) {
-            return Directionality(
-              textDirection: dir,
-              child: DefaultTextStyle(
-                style: theme.typography.resolve(
-                  theme.typography.body,
-                  color: theme.colors.foreground,
-                ),
-                child: ColoredBox(
-                  color: theme.colors.background,
-                  child: ShadToaster(
-                    position: ShadToastPosition.bottomRight,
-                    child: child ?? const SizedBox.shrink(),
+      child: UuiTheme(
+        data: _isDark ? UuiThemeData.dark() : UuiThemeData.light(),
+        child: ShadDirectionProvider(
+          dir: dir,
+          child: WidgetsApp(
+            color: theme.colors.primary,
+            title: 'zero_ui Showcase',
+            pageRouteBuilder:
+                <T>(RouteSettings settings, WidgetBuilder builder) {
+                  return PageRouteBuilder<T>(
+                    settings: settings,
+                    pageBuilder: (context, _, _) => builder(context),
+                  );
+                },
+            builder: (context, child) {
+              return Directionality(
+                textDirection: dir,
+                child: DefaultTextStyle(
+                  style: theme.typography.resolve(
+                    theme.typography.body,
+                    color: theme.colors.foreground,
+                  ),
+                  child: ColoredBox(
+                    color: theme.colors.background,
+                    child: ShadToaster(
+                      position: ShadToastPosition.bottomRight,
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
-          home: Builder(
-            builder: (context) {
-              final visible = _visibleEntries;
-              final viewportWidth =
-                  MediaQuery.maybeSizeOf(context)?.width ?? 1024.0;
-              final totalCount = _allEntries.length;
+              );
+            },
+            home: Builder(
+              builder: (context) {
+                final visible = _visibleEntries;
+                final viewportWidth =
+                    MediaQuery.maybeSizeOf(context)?.width ?? 1024.0;
+                final totalCount = _allEntries.length;
 
-              return ShadSidebarProvider(
-                defaultOpen: true,
-                children: [
-                  ShadSidebar(
-                    collapsible: ShadSidebarCollapsible.icon,
-                    header: const ShadSidebarHeader(
-                      child: Row(
-                        spacing: 8,
+                return ShadSidebarProvider(
+                  defaultOpen: true,
+                  children: [
+                    ShadSidebar(
+                      collapsible: ShadSidebarCollapsible.icon,
+                      header: const ShadSidebarHeader(
+                        child: Row(
+                          spacing: 8,
+                          children: [
+                            ShadIcon(ShadIconData.code, size: 18),
+                            Expanded(
+                              child: Text(
+                                'zero_ui',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      content: ShadSidebarContent(
                         children: [
-                          ShadIcon(ShadIconData.code, size: 18),
+                          ShadSidebarGroup(
+                            children: [
+                              const ShadSidebarGroupLabel(text: 'Library'),
+                              ShadSidebarMenu(
+                                children: [
+                                  for (final library in GalleryLibrary.values)
+                                    ShadSidebarMenuItem(
+                                      children: [
+                                        ShadSidebarMenuButton(
+                                          isActive: _library == library,
+                                          tooltip: library.label,
+                                          leading: ShadIcon(
+                                            library.icon,
+                                            size: 16,
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              _library = library;
+                                              _selectedCategoryId = 'all';
+                                            });
+                                            _closeMobileSidebar(context);
+                                          },
+                                          child: Text(library.label),
+                                        ),
+                                        ShadSidebarMenuBadge(
+                                          text: '${_countOf(library)}',
+                                        ),
+                                      ],
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const ShadSidebarSeparator(),
+                          ShadSidebarGroup(
+                            children: [
+                              ShadSidebarGroupLabel(
+                                text: '${_library.label} components',
+                              ),
+                              ShadSidebarMenu(
+                                children: [
+                                  ShadSidebarMenuItem(
+                                    children: [
+                                      ShadSidebarMenuButton(
+                                        isActive: _selectedCategoryId == 'all',
+                                        tooltip: 'All Components',
+                                        leading: const ShadIcon(
+                                          ShadIconData.globe,
+                                          size: 16,
+                                        ),
+                                        onPressed: () {
+                                          setState(
+                                            () => _selectedCategoryId = 'all',
+                                          );
+                                          _closeMobileSidebar(context);
+                                        },
+                                        child: const Text('All Components'),
+                                      ),
+                                      ShadSidebarMenuBadge(text: '$totalCount'),
+                                    ],
+                                  ),
+                                  for (final cat in _categories)
+                                    ShadSidebarMenuItem(
+                                      children: [
+                                        ShadSidebarMenuButton(
+                                          isActive:
+                                              _selectedCategoryId == cat.id,
+                                          tooltip: cat.label,
+                                          leading: ShadIcon(cat.icon, size: 16),
+                                          onPressed: () {
+                                            setState(
+                                              () =>
+                                                  _selectedCategoryId = cat.id,
+                                            );
+                                            _closeMobileSidebar(context);
+                                          },
+                                          child: Text(cat.label),
+                                        ),
+                                        ShadSidebarMenuBadge(
+                                          text: '${cat.entries.length}',
+                                        ),
+                                      ],
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      footer: ShadSidebarFooter(
+                        child: ShadMuted(
+                          '$totalCount ${_library.shortName} widgets',
+                        ),
+                      ),
+                    ),
+                    ShadSidebarInset(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _TopToolbar(
+                            library: _library,
+                            viewportWidth: viewportWidth,
+                            visibleCount: visible.length,
+                            totalCount: totalCount,
+                            isDark: _isDark,
+                            isRtl: _isRtl,
+                            previewMaxWidth: _previewMaxWidth,
+                            onSearchChanged: (q) =>
+                                setState(() => _searchQuery = q),
+                            onToggleDark: () =>
+                                setState(() => _isDark = !_isDark),
+                            onToggleRtl: () => setState(() => _isRtl = !_isRtl),
+                            onPreviewWidthChanged: (w) =>
+                                setState(() => _previewMaxWidth = w),
+                          ),
+                          const ShadSeparator(),
                           Expanded(
-                            child: Text(
-                              'zero_ui',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontWeight: FontWeight.w700),
+                            child: ShadScrollArea(
+                              key: ValueKey(_library),
+                              padding: const EdgeInsets.all(16),
+                              child: visible.isEmpty
+                                  ? ShadEmpty(
+                                      bordered: true,
+                                      children: [
+                                        const ShadEmptyHeader(
+                                          children: [
+                                            ShadEmptyMedia(
+                                              variant:
+                                                  ShadEmptyMediaVariant.icon,
+                                              child: ShadIcon(
+                                                ShadIconData.search,
+                                              ),
+                                            ),
+                                            ShadEmptyTitle(
+                                              text: 'No matching widgets',
+                                            ),
+                                            ShadEmptyDescription(
+                                              text: 'Try clearing or changing your search query.',
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    )
+                                  : Center(
+                                      child: ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          maxWidth:
+                                              _previewMaxWidth ??
+                                              double.infinity,
+                                        ),
+                                        child: LayoutBuilder(
+                                          builder: (context, constraints) {
+                                            final twoColumns =
+                                                constraints.maxWidth >= 900;
+                                            if (!twoColumns) {
+                                              return Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.stretch,
+                                                spacing: 16,
+                                                children: [
+                                                  for (final entry in visible)
+                                                    ShowcaseSection(
+                                                      key: ValueKey(entry.id),
+                                                      entry: entry,
+                                                    ),
+                                                ],
+                                              );
+                                            }
+
+                                            final cardWidth =
+                                                (constraints.maxWidth - 16) / 2;
+                                            return Wrap(
+                                              spacing: 16,
+                                              runSpacing: 16,
+                                              children: [
+                                                for (final entry in visible)
+                                                  SizedBox(
+                                                    width: cardWidth,
+                                                    child: ShowcaseSection(
+                                                      key: ValueKey(entry.id),
+                                                      entry: entry,
+                                                    ),
+                                                  ),
+                                              ],
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    content: ShadSidebarContent(
-                      children: [
-                        ShadSidebarGroup(
-                          children: [
-                            const ShadSidebarGroupLabel(text: 'Components'),
-                            ShadSidebarMenu(
-                              children: [
-                                ShadSidebarMenuItem(
-                                  children: [
-                                    ShadSidebarMenuButton(
-                                      isActive: _selectedCategoryId == 'all',
-                                      tooltip: 'All Components',
-                                      leading: const ShadIcon(
-                                        ShadIconData.globe,
-                                        size: 16,
-                                      ),
-                                      onPressed: () {
-                                        setState(
-                                          () => _selectedCategoryId = 'all',
-                                        );
-                                        final scope = ShadSidebar.maybeOf(
-                                          context,
-                                        );
-                                        if (scope != null && scope.isMobile) {
-                                          scope.setOpenMobile(false);
-                                        }
-                                      },
-                                      child: const Text('All Components'),
-                                    ),
-                                    ShadSidebarMenuBadge(text: '$totalCount'),
-                                  ],
-                                ),
-                                for (final cat in _categories)
-                                  ShadSidebarMenuItem(
-                                    children: [
-                                      ShadSidebarMenuButton(
-                                        isActive: _selectedCategoryId == cat.id,
-                                        tooltip: cat.label,
-                                        leading: ShadIcon(cat.icon, size: 16),
-                                        onPressed: () {
-                                          setState(
-                                            () => _selectedCategoryId = cat.id,
-                                          );
-                                          final scope = ShadSidebar.maybeOf(
-                                            context,
-                                          );
-                                          if (scope != null && scope.isMobile) {
-                                            scope.setOpenMobile(false);
-                                          }
-                                        },
-                                        child: Text(cat.label),
-                                      ),
-                                      ShadSidebarMenuBadge(
-                                        text: '${cat.entries.length}',
-                                      ),
-                                    ],
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    footer: ShadSidebarFooter(
-                      child: ShadMuted('$totalCount shadcn widgets'),
-                    ),
-                  ),
-                  ShadSidebarInset(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _TopToolbar(
-                          viewportWidth: viewportWidth,
-                          visibleCount: visible.length,
-                          totalCount: totalCount,
-                          isDark: _isDark,
-                          isRtl: _isRtl,
-                          previewMaxWidth: _previewMaxWidth,
-                          onSearchChanged: (q) =>
-                              setState(() => _searchQuery = q),
-                          onToggleDark: () =>
-                              setState(() => _isDark = !_isDark),
-                          onToggleRtl: () => setState(() => _isRtl = !_isRtl),
-                          onPreviewWidthChanged: (w) =>
-                              setState(() => _previewMaxWidth = w),
-                        ),
-                        const ShadSeparator(),
-                        Expanded(
-                          child: ShadScrollArea(
-                            padding: const EdgeInsets.all(16),
-                            child: visible.isEmpty
-                                ? ShadEmpty(
-                                    bordered: true,
-                                    children: [
-                                      const ShadEmptyHeader(
-                                        children: [
-                                          ShadEmptyMedia(
-                                            variant: ShadEmptyMediaVariant.icon,
-                                            child: ShadIcon(
-                                              ShadIconData.search,
-                                            ),
-                                          ),
-                                          ShadEmptyTitle(
-                                            text: 'No matching widgets',
-                                          ),
-                                          ShadEmptyDescription(
-                                            text: 'Try clearing or changing your search query.',
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  )
-                                : Center(
-                                    child: ConstrainedBox(
-                                      constraints: BoxConstraints(
-                                        maxWidth:
-                                            _previewMaxWidth ?? double.infinity,
-                                      ),
-                                      child: LayoutBuilder(
-                                        builder: (context, constraints) {
-                                          final twoColumns =
-                                              constraints.maxWidth >= 900;
-                                          if (!twoColumns) {
-                                            return Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.stretch,
-                                              spacing: 16,
-                                              children: [
-                                                for (final entry in visible)
-                                                  ShowcaseSection(
-                                                    key: ValueKey(entry.id),
-                                                    entry: entry,
-                                                  ),
-                                              ],
-                                            );
-                                          }
-
-                                          final cardWidth =
-                                              (constraints.maxWidth - 16) / 2;
-                                          return Wrap(
-                                            spacing: 16,
-                                            runSpacing: 16,
-                                            children: [
-                                              for (final entry in visible)
-                                                SizedBox(
-                                                  width: cardWidth,
-                                                  child: ShowcaseSection(
-                                                    key: ValueKey(entry.id),
-                                                    entry: entry,
-                                                  ),
-                                                ),
-                                            ],
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -347,6 +454,7 @@ class _ZeroUiExampleAppState extends State<ZeroUiExampleApp> {
 
 class _TopToolbar extends StatelessWidget {
   const _TopToolbar({
+    required this.library,
     required this.viewportWidth,
     required this.visibleCount,
     required this.totalCount,
@@ -359,6 +467,7 @@ class _TopToolbar extends StatelessWidget {
     required this.onPreviewWidthChanged,
   });
 
+  final GalleryLibrary library;
   final double viewportWidth;
   final int visibleCount;
   final int totalCount;
@@ -390,7 +499,7 @@ class _TopToolbar extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               const ShadSidebarTrigger(),
-              const ShadLarge('Shadcn Gallery'),
+              ShadLarge(library.title),
               ShadBadge(
                 variant: ShadBadgeVariant.outline,
                 child: Text('$visibleCount / $totalCount'),
@@ -409,7 +518,7 @@ class _TopToolbar extends StatelessWidget {
               SizedBox(
                 width: 220,
                 child: ShadInput(
-                  placeholder: 'Search 66 widgets...',
+                  placeholder: 'Search $totalCount widgets...',
                   leading: const ShadIcon(ShadIconData.search, size: 14),
                   onChanged: onSearchChanged,
                 ),

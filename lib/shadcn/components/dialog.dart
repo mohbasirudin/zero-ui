@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'button.dart';
 
 /// Controller interface exposed via [ShadDialog.of] / [ShadDialog.maybeOf] for
@@ -78,11 +79,13 @@ Future<T?> showShadDialog<T>({
         child: Focus(
           autofocus: true,
           canRequestFocus: true,
-          child: SafeArea(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: builder(dialogContext),
+          child: ShadKeyboardInsets(
+            child: SafeArea(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: builder(dialogContext),
+                ),
               ),
             ),
           ),
@@ -333,18 +336,20 @@ class _ShadDialogState extends State<ShadDialog>
                 ),
               ),
               Positioned.fill(
-                child: SafeArea(
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: FadeTransition(
-                        opacity: curved,
-                        child: ScaleTransition(
-                          scale: Tween<double>(
-                            begin: 0.95,
-                            end: 1.0,
-                          ).animate(curved),
-                          child: contentWidget,
+                child: ShadKeyboardInsets(
+                  child: SafeArea(
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: FadeTransition(
+                          opacity: curved,
+                          child: ScaleTransition(
+                            scale: Tween<double>(
+                              begin: 0.95,
+                              end: 1.0,
+                            ).animate(curved),
+                            child: contentWidget,
+                          ),
                         ),
                       ),
                     ),
@@ -523,10 +528,14 @@ class ShadDialogContent extends StatelessWidget {
           if (i > 0) spaced.add(SizedBox(height: gap));
           spaced.add(items[i]);
         }
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: spaced,
+        // Scrolls only when the dialog is taller than the viewport (short
+        // phone screens, landscape, or with the keyboard open).
+        return SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: spaced,
+          ),
         );
       }
 
@@ -785,16 +794,11 @@ class ShadDialogFooter extends StatelessWidget {
         ),
     ];
 
-    final spaced = <Widget>[];
-    for (var i = 0; i < items.length; i++) {
-      if (i > 0) spaced.add(SizedBox(width: gap));
-      spaced.add(items[i]);
-    }
-
-    return Row(
+    // shadcn/ui: `flex-col-reverse gap-2 sm:flex-row sm:justify-end`.
+    return ShadResponsiveActions(
+      gap: gap,
       mainAxisAlignment: mainAxisAlignment,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: spaced,
+      children: items,
     );
   }
 }

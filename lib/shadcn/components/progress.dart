@@ -170,7 +170,8 @@ class ShadProgress extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         spacing: 8.0,
-        children: children!,
+        // Loose flex lets long labels shrink instead of overflowing.
+        children: [for (final c in children!) Flexible(child: c)],
       );
     } else if (label != null || valueLabel != null) {
       header = Row(
@@ -178,7 +179,10 @@ class ShadProgress extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         spacing: 8.0,
         children: [
-          if (label != null) label! else const SizedBox.shrink(),
+          if (label != null)
+            Flexible(child: label!)
+          else
+            const SizedBox.shrink(),
           ?valueLabel,
         ],
       );

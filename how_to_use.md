@@ -1,6 +1,6 @@
 # zero_ui — Complete Component & Usage Guide
 
-A comprehensive developer reference for **`zero_ui`**, covering theming, design tokens, shared utilities, and **all 66 pure-Flutter shadcn/ui components** in `lib/shadcn/`.
+A comprehensive developer reference for **`zero_ui`**, covering theming, design tokens, shared utilities, **all 66 pure-Flutter shadcn/ui components** in `lib/shadcn/`, and the **40 Untitled UI components** in `lib/untitled/`.
 
 Back to overview: [README.md](README.md)
 
@@ -20,6 +20,8 @@ import 'package:zero_ui/zero_ui.dart';
   - [ShadColorScheme](#shadcolorscheme)
   - [ShadTypographyTokens](#shadtypographytokens)
 - [Shared Utilities](#shared-utilities)
+  - [Responsive Breakpoints](#responsive-breakpoints)
+  - [Responsive Layout Helpers](#responsive-layout-helpers)
   - [ShadInteractive & Focus Rings](#shadinteractive--focus-rings)
   - [ShadIcon & ShadIconData](#shadicon--shadicondata)
   - [ShadPortal](#shadportal)
@@ -41,6 +43,7 @@ import 'package:zero_ui/zero_ui.dart';
   - [61. Toast](#61-toast) · [62. Toggle](#62-toggle) · [63. Toggle Group](#63-toggle-group) · [64. Tooltip](#64-tooltip) · [65. Trace](#65-trace)
   - [66. Typography](#66-typography)
 
+- [Untitled UI Components](#untitled-ui-components)
 ---
 
 ## Theming & Design Tokens
@@ -100,6 +103,47 @@ ShadTheme(
 
 ## Shared Utilities
 
+### Responsive Breakpoints
+
+**File:** [shad_breakpoints.dart](lib/shadcn/utils/shad_breakpoints.dart)
+
+- **Description:** Tailwind / shadcn/ui breakpoints (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536) that the components use to switch layouts on phones, tablets, desktop windows, and the web. Use them in your own layouts so they line up with the components.
+- **Public API:** `ShadBreakpoints` (`sm`, `md`, `lg`, `xl`, `xxl`), `enum ShadScreenSize` (`xs`..`xxl`, with `fromWidth(double)`, `of(BuildContext)`, `>=`, `<`), `context.shadScreenSize`, `context.shadIsSmUp`, `context.shadIsMobile`, `shadResponsiveValue<T>(context, {required T xs, T? sm, T? md, T? lg, T? xl, T? xxl})` (mobile-first fallback), and `ShadResponsiveBuilder({required builder, bool useWindowSize = false})` (container query by default).
+
+```dart
+final columns = shadResponsiveValue(context, xs: 1, md: 2, xl: 4);
+
+ShadResponsiveBuilder(
+  builder: (context, size) => size >= ShadScreenSize.md
+      ? const Row(children: [Sidebar(), Expanded(child: Body())])
+      : const Body(),
+)
+```
+
+### Responsive Layout Helpers
+
+**File:** [shad_responsive_layout.dart](lib/shadcn/utils/shad_responsive_layout.dart)
+
+- **`ShadResponsiveActions`** — shadcn's `flex flex-col-reverse gap-2 sm:flex-row sm:justify-end` footer used by dialogs: stacks full-width actions (primary on top) below `sm`, wraps instead of overflowing above it.
+- **`ShadKeyboardInsets`** — lifts modal content above the on-screen keyboard (`MediaQuery.viewInsets`).
+- **`ShadOverflowScroll`** — lets a row of controls scroll sideways instead of overflowing on narrow screens, without clipping focus rings while the content fits.
+
+### How components adapt to screen size
+
+| Behavior | Components |
+| --- | --- |
+| Flip to the opposite side, shift along the edge, and cap size to the visible viewport (safe areas, keyboard, 8px `collisionPadding`) | Popover, Tooltip, Hover Card, Select, Combobox, Dropdown Menu, Menubar, Navigation Menu, Native Select, Date Pickers (via `ShadPortal`) |
+| Content scrolls when taller than the screen | Dialog, Alert Dialog, Sheet & Drawer (sticky header/footer), Popover, Hover Card, Dropdown/Context/Menubar menus |
+| Moves above the on-screen keyboard | Dialog, Alert Dialog, Sheet, Drawer, Toaster |
+| Stacked actions below `sm` | `ShadDialogFooter`, `ShadAlertDialogFooter` |
+| Months stack vertically below `md` | `ShadCalendar` / `ShadDateRangePicker` with `numberOfMonths > 1` |
+| Icon-only previous/next below `sm` | `ShadPaginationPrevious`, `ShadPaginationNext` (`iconOnly: null`) |
+| Wrap instead of overflowing | `ShadItem` (actions wrap under content), `ShadItemActions`, `ShadCardFooter`, `ShadKbdGroup`, dialog footers |
+| Horizontal scroll instead of overflowing | `ShadPagination`, `ShadButtonGroup`, `ShadToggleGroup`, `ShadMenubar`, `ShadTabsList`, `ShadNavigationMenuList`, tables |
+| Scales down to fit | `ShadInputOTP` |
+| Sheet below `md` | `ShadSidebar` |
+| Safe-area aware | Toaster, Sheet, Drawer, Dialogs |
+
 ### ShadInteractive & Focus Rings
 
 **File:** [shad_focus_ring.dart](lib/shadcn/utils/shad_focus_ring.dart)
@@ -147,8 +191,8 @@ const ShadIcon(ShadIconData.terminal, size: 18, semanticLabel: 'Terminal')
 
 **File:** [shad_portal.dart](lib/shadcn/utils/shad_portal.dart)
 
-- **Description:** Anchored `OverlayPortal` positioning floating surfaces relative to a target widget via `LayerLink`, with viewport clamping, optional `matchTargetWidth`, RTL alignment mirroring, Escape dismissal, and paired `TapRegion` outside-tap dismissal.
-- **Public API:** `ShadPortal({required bool open, required Widget child, required WidgetBuilder overlayBuilder, ShadSide side = ShadSide.bottom, ShadAlign align = ShadAlign.center, double sideOffset = 4.0, double alignOffset = 0.0, VoidCallback? onDismiss, bool dismissOnTapOutside = true, bool dismissOnEscape = true, Object? groupId, bool matchTargetWidth = false})`, `ShadSide` (`top`, `right`, `bottom`, `left`), `ShadAlign` (`start`, `center`, `end`).
+- **Description:** Anchored `OverlayPortal` positioning floating surfaces relative to a target widget. With `avoidCollisions` (default) it flips to the opposite side when there is not enough room, shifts to stay on screen, and caps its size to the visible viewport (minus safe areas, the on-screen keyboard, and `collisionPadding`). Also supports optional `matchTargetWidth`, RTL alignment mirroring, Escape dismissal, and paired `TapRegion` outside-tap dismissal.
+- **Public API:** `ShadPortal({required bool open, required Widget child, required WidgetBuilder overlayBuilder, ShadSide side = ShadSide.bottom, ShadAlign align = ShadAlign.center, double sideOffset = 4.0, double alignOffset = 0.0, VoidCallback? onDismiss, bool dismissOnTapOutside = true, bool dismissOnEscape = true, Object? groupId, bool matchTargetWidth = false, bool avoidCollisions = true, double collisionPadding = 8.0})`, `ShadSide` (`top`, `right`, `bottom`, `left`), `ShadAlign` (`start`, `center`, `end`).
 
 ### ShadScrollFade
 
@@ -1571,7 +1615,7 @@ ShadNavigationMenu(
 
 **File:** [pagination.dart](lib/shadcn/components/pagination.dart)
 
-Horizontal page navigation landmark with active-page `outline` vs `ghost` link buttons, RTL-mirrored `Previous`/`Next` buttons (`iconOnly` option available), and page ellipsis marker (`ShadPaginationEllipsis`). Supports Enter/Space keyboard activation.
+Horizontal page navigation landmark with active-page `outline` vs `ghost` link buttons, RTL-mirrored `Previous`/`Next` buttons (`iconOnly`; by default labels hide below the `sm` breakpoint), horizontal scrolling instead of overflow on narrow screens,, and page ellipsis marker (`ShadPaginationEllipsis`). Supports Enter/Space keyboard activation.
 
 - **Widgets:** `ShadPagination`, `ShadPaginationContent`, `ShadPaginationItem`, `ShadPaginationLink`, `ShadPaginationPrevious`, `ShadPaginationNext`, `ShadPaginationEllipsis`.
 
@@ -2282,5 +2326,592 @@ Column(
       ],
     ),
   ],
+)
+```
+
+---
+
+## Untitled UI Components
+
+An unofficial Flutter port of the 40 free components of [Untitled UI React](https://github.com/untitleduico/react) (MIT), in `lib/untitled/`. Every class is prefixed with `Uui` and is exported from `package:zero_ui/zero_ui.dart`; you can also import `package:zero_ui/untitled/untitled.dart` on its own.
+
+[Theme & icons](#theme--icons) · [Avatars](#avatars) · [Badges & badge groups](#badges--badge-groups) · [Buttons & utility buttons](#buttons--utility-buttons) · [Button groups](#button-groups) · [Checkboxes, radio buttons & toggles](#checkboxes-radio-buttons--toggles) · [Context menus & dropdowns](#context-menus--dropdowns) · [Credit cards](#credit-cards) · [Featured icons & illustrations](#featured-icons--illustrations) · [Inputs, textareas & verification codes](#inputs-textareas--verification-codes) · [Mobile app store buttons & social buttons](#mobile-app-store-buttons--social-buttons) · [Progress & loading indicators](#progress--loading-indicators) · [QR codes](#qr-codes) · [Rating badge & stars](#rating-badge--stars) · [Select & multi-select](#select--multi-select) · [Sliders](#sliders) · [Tags](#tags) · [Tooltips](#tooltips) · [Activity gauges, pie & radar charts](#activity-gauges-pie--radar-charts) · [Line & bar charts](#line--bar-charts) · [Carousels](#carousels) · [Date pickers](#date-pickers) · [File uploaders](#file-uploaders) · [Sidebar & header navigation](#sidebar--header-navigation) · [Paginations](#paginations) · [Tables](#tables) · [Tabs](#tabs)
+
+### Theme & icons
+
+`UuiTheme` is optional; without it `UuiTheme.of(context)` follows the platform brightness. Colors come from `UuiTheme.of(context).colors`, and 84 line icons are available as `UuiIcons.*`. Typography uses **Inter**, which is not bundled; add it to your app's fonts for pixel-accurate text.
+
+```dart
+UuiTheme(
+  data: UuiThemeData.dark(), // UuiThemeData.light() is the default
+  child: Builder(
+    builder: (context) {
+      final c = UuiTheme.of(context).colors;
+      return ColoredBox(
+        color: c.bgPrimary,
+        child: const UuiIcon(UuiIcons.homeLine, size: 20),
+      );
+    },
+  ),
+)
+```
+
+### Avatars
+
+```dart
+Wrap(
+  spacing: 12,
+  children: [
+    const UuiAvatar(initials: 'OR', status: UuiAvatarStatus.online),
+    const UuiAvatar(size: UuiAvatarSize.lg, initials: 'PB', verified: true),
+    const UuiAvatarLabelGroup(
+      title: 'Olivia Rhye',
+      subtitle: 'olivia@untitledui.com',
+      initials: 'OR',
+    ),
+    UuiAvatarGroup(
+      avatars: const [
+        UuiAvatar(initials: 'A'),
+        UuiAvatar(initials: 'B'),
+        UuiAvatar(initials: 'C'),
+        UuiAvatar(initials: 'D'),
+      ],
+      max: 3,
+      onAdd: () {},
+    ),
+  ],
+)
+```
+
+### Badges & badge groups
+
+```dart
+Wrap(
+  spacing: 8,
+  children: [
+    const UuiBadge(color: UuiColor.brand, child: Text('Label')),
+    const UuiBadge.dot(color: UuiColor.success, child: Text('Online')),
+    const UuiBadge.icon(
+      type: UuiBadgeType.color,
+      iconLeading: UuiIcon(UuiIcons.arrowUp),
+      child: Text('12%'),
+    ),
+    UuiBadge.button(onButtonPressed: () {}, child: const Text('Removable')),
+    UuiBadgeGroup(
+      addonText: 'New feature',
+      onPressed: () {},
+      child: const Text('We just released something'),
+    ),
+  ],
+)
+```
+
+### Buttons & utility buttons
+
+```dart
+Wrap(
+  spacing: 8,
+  children: [
+    UuiButton(
+      iconLeading: const UuiIcon(UuiIcons.plus),
+      onPressed: () {},
+      child: const Text('New project'),
+    ),
+    UuiButton(
+      color: UuiButtonColor.secondary,
+      size: UuiButtonSize.lg,
+      onPressed: () {},
+      child: const Text('Cancel'),
+    ),
+    const UuiButton(isLoading: true, child: Text('Saving')),
+    UuiUtilityButton(
+      icon: const UuiIcon(UuiIcons.copy01),
+      tooltip: 'Copy',
+      onPressed: () {},
+    ),
+  ],
+)
+```
+
+### Button groups
+
+```dart
+UuiButtonGroup(
+  items: const [
+    UuiButtonGroupItem(id: 'day', label: Text('Day')),
+    UuiButtonGroupItem(id: 'week', label: Text('Week')),
+    UuiButtonGroupItem(id: 'month', label: Text('Month')),
+  ],
+  selectedKeys: const {'week'},
+  onSelectionChange: (keys) {},
+)
+```
+
+### Checkboxes, radio buttons & toggles
+
+```dart
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  spacing: 12,
+  children: [
+    UuiCheckbox(
+      value: true, // null renders the indeterminate state
+      onChanged: (v) {},
+      label: const Text('Remember me'),
+      hint: const Text('Save my login details for next time.'),
+    ),
+    UuiRadioGroup<String>(
+      value: 'basic',
+      onChanged: (v) {},
+      items: const [
+        UuiRadioItem(value: 'basic', label: Text('Basic plan')),
+        UuiRadioItem(value: 'pro', label: Text('Business plan')),
+      ],
+    ),
+    UuiToggle(value: true, onChanged: (v) {}, label: const Text('Notifications')),
+  ],
+)
+```
+
+### Context menus & dropdowns
+
+Overlays (dropdowns, selects, tooltips, date pickers, context menus) need an `Overlay` ancestor, which `WidgetsApp` provides.
+
+```dart
+Wrap(
+  spacing: 12,
+  children: [
+    UuiDropdown(
+      triggerBuilder: (context, toggle, open) =>
+          UuiDropdownDotsButton(onPressed: toggle),
+      entries: [
+        const UuiMenuHeader('Account'),
+        UuiMenuItem(
+          label: 'View profile',
+          icon: const UuiIcon(UuiIcons.user01),
+          addon: '⌘P',
+          onSelected: () {},
+        ),
+        const UuiMenuSeparator(),
+        UuiMenuItem(
+          label: 'Log out',
+          icon: const UuiIcon(UuiIcons.logOut01),
+          onSelected: () {},
+        ),
+      ],
+    ),
+    UuiContextMenu(
+      entries: [UuiMenuItem(label: 'Copy', onSelected: () {})],
+      child: const Text('Right-click or long-press me'),
+    ),
+  ],
+)
+```
+
+### Credit cards
+
+```dart
+const UuiCreditCard(
+  type: UuiCreditCardType.gradientStrip,
+  cardHolder: 'OLIVIA RHYE',
+  cardNumber: '1234 1234 1234 1234',
+  cardExpiration: '06/28',
+)
+```
+
+### Featured icons & illustrations
+
+```dart
+Wrap(
+  spacing: 12,
+  children: const [
+    UuiFeaturedIcon(
+      icon: UuiIcon(UuiIcons.checkCircle),
+      color: UuiFeaturedIconColor.success,
+      theme: UuiFeaturedIconTheme.light,
+    ),
+    UuiIllustration(type: UuiIllustrationType.cloud),
+  ],
+)
+```
+
+### Inputs, textareas & verification codes
+
+```dart
+Column(
+  crossAxisAlignment: CrossAxisAlignment.stretch,
+  spacing: 16,
+  children: [
+    UuiInput(
+      label: 'Email',
+      placeholder: 'olivia@untitledui.com',
+      hint: 'This is a hint text to help user.',
+      icon: const UuiIcon(UuiIcons.mail01),
+      isRequired: true,
+      onChanged: (value) {},
+    ),
+    const UuiInput(label: 'Password', isPassword: true),
+    const UuiTextarea(label: 'Description', placeholder: 'Enter a description...'),
+    UuiVerificationCodeInput(
+      length: 6,
+      separatorAfter: const {2},
+      onChanged: (code) {},
+    ),
+  ],
+)
+```
+
+### Mobile app store buttons & social buttons
+
+```dart
+Wrap(
+  spacing: 8,
+  children: [
+    UuiAppStoreButton(store: UuiAppStore.appStore, onPressed: () {}),
+    UuiAppStoreButton(
+      store: UuiAppStore.googlePlay,
+      outline: true,
+      onPressed: () {},
+    ),
+    UuiSocialButton(
+      social: UuiSocialProvider.google,
+      theme: UuiSocialButtonTheme.gray,
+      onPressed: () {},
+      child: const Text('Sign in with Google'),
+    ),
+  ],
+)
+```
+
+### Progress & loading indicators
+
+```dart
+Wrap(
+  spacing: 16,
+  children: const [
+    SizedBox(
+      width: 240,
+      child: UuiProgressBar(
+        value: 40,
+        labelPosition: UuiProgressLabelPosition.right,
+      ),
+    ),
+    UuiProgressCircle(value: 60, size: UuiProgressCircleSize.sm),
+    UuiProgressHalfCircle(value: 60),
+    UuiLoadingIndicator(
+      type: UuiLoadingIndicatorType.dotCircle,
+      label: 'Loading...',
+    ),
+  ],
+)
+```
+
+### QR codes
+
+```dart
+const UuiQrCode(
+  value: 'https://untitledui.com',
+  size: UuiQrCodeSize.lg,
+  errorCorrection: UuiQrErrorCorrection.high,
+  scanning: true,
+)
+```
+
+### Rating badge & stars
+
+```dart
+Wrap(
+  spacing: 16,
+  children: const [UuiRatingStars(rating: 4.5), UuiRatingBadge()],
+)
+```
+
+### Select & multi-select
+
+```dart
+Column(
+  crossAxisAlignment: CrossAxisAlignment.stretch,
+  spacing: 16,
+  children: [
+    UuiSelect<int>(
+      label: 'Team member',
+      value: 1,
+      onChanged: (v) {},
+      items: const [
+        UuiSelectItem(value: 1, label: 'Olivia Rhye', supportingText: '@olivia'),
+        UuiSelectItem(value: 2, label: 'Phoenix Baker'),
+      ],
+    ),
+    UuiMultiSelect<int>(
+      values: const {1, 2},
+      onChanged: (values) {},
+      items: const [
+        UuiSelectItem(value: 1, label: 'Design'),
+        UuiSelectItem(value: 2, label: 'Product'),
+        UuiSelectItem(value: 3, label: 'Engineering'),
+      ],
+    ),
+  ],
+)
+```
+
+### Sliders
+
+```dart
+UuiSlider(
+  values: const [20, 80], // one value = single thumb, two = range
+  onChanged: (values) {},
+  labelPosition: UuiSliderLabelPosition.bottom,
+)
+```
+
+### Tags
+
+```dart
+Wrap(
+  spacing: 8,
+  children: [
+    UuiTag(label: 'Label', onClose: () {}),
+    const UuiTag(label: 'Count', count: 5, dot: true),
+    UuiTag(
+      label: 'Selectable',
+      selectable: true,
+      isSelected: true,
+      onSelectedChange: (selected) {},
+    ),
+  ],
+)
+```
+
+### Tooltips
+
+```dart
+const UuiTooltip(
+  title: 'This is a tooltip',
+  description: 'Tooltips are used to describe or identify an element.',
+  arrow: true,
+  child: UuiIcon(UuiIcons.helpCircle),
+)
+```
+
+### Activity gauges, pie & radar charts
+
+```dart
+Wrap(
+  spacing: 24,
+  children: [
+    const UuiPieChart(
+      data: [
+        UuiChartDatum(name: 'Desktop', value: 200),
+        UuiChartDatum(name: 'Mobile', value: 350),
+        UuiChartDatum(name: 'Tablet', value: 100),
+      ],
+    ),
+    const UuiActivityGauge(
+      title: '1,000',
+      subtitle: 'Active users',
+      data: [
+        UuiChartDatum(name: 'Series 1', value: 800),
+        UuiChartDatum(name: 'Series 2', value: 600),
+      ],
+    ),
+    UuiRadarChart(
+      axes: const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      series: const [
+        UuiChartSeries(name: 'This week', values: [80, 60, 90, 70, 50]),
+      ],
+    ),
+  ],
+)
+```
+
+### Line & bar charts
+
+```dart
+Column(
+  spacing: 24,
+  children: const [
+    UuiLineChart(
+      labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+      yAxisLabel: 'Active users',
+      series: [
+        UuiChartSeries(name: 'Users', values: [600, 640, 700, 760], fillArea: true),
+      ],
+    ),
+    UuiBarChart(
+      labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+      layout: UuiBarChartLayout.grouped,
+      series: [
+        UuiChartSeries(name: '2025', values: [300, 320, 340, 360]),
+        UuiChartSeries(name: '2026', values: [380, 350, 400, 420]),
+      ],
+    ),
+  ],
+)
+```
+
+### Carousels
+
+Use a `GlobalKey<UuiCarouselState>` to call `scrollPrev()`, `scrollNext()` or `scrollTo(i)`.
+
+```dart
+UuiCarousel(
+  loop: true,
+  onIndexChanged: (index) {},
+  children: const [
+    ColoredBox(color: Color(0xFF7F56D9)),
+    ColoredBox(color: Color(0xFF155EEF)),
+    ColoredBox(color: Color(0xFF079455)),
+  ],
+)
+```
+
+### Date pickers
+
+`UuiDatePicker` and `UuiDateRangePicker` keep the selection as a draft until **Apply**, which calls `onChanged`; **Cancel** discards it. The range picker shows a presets sidebar from 1024px and two months from 768px.
+
+```dart
+Wrap(
+  spacing: 16,
+  children: [
+    UuiDatePicker(value: DateTime(2026, 1, 10), onChanged: (date) {}),
+    UuiDateRangePicker(
+      value: UuiDateRange(DateTime(2026, 1, 10), DateTime(2026, 1, 16)),
+      onChanged: (range) {},
+    ),
+    UuiCalendar(value: DateTime(2026, 1, 10), onChanged: (date) {}),
+  ],
+)
+```
+
+### File uploaders
+
+The package has no platform plugins. Connect `onUploadPressed` / `isDraggingOver` to the file picker and drag-and-drop package of your choice. `uuiReadableFileSize` and `uuiIsFileTypeAccepted` help with validation.
+
+```dart
+UuiFileUpload(
+  dropZone: UuiFileUploadDropZone(
+    hint: 'SVG, PNG, JPG or GIF (max. 800x400px)',
+    onUploadPressed: () {/* open your file picker */},
+  ),
+  files: [
+    UuiFileListItem(
+      name: 'Tech design requirements.pdf',
+      size: 200 * 1024,
+      progress: 40,
+      onDelete: () {},
+    ),
+    UuiFileListItem(
+      name: 'Prototype recording.fig',
+      size: 4 * 1024 * 1024,
+      progress: 80,
+      failed: true,
+      onRetry: () {},
+    ),
+  ],
+)
+```
+
+### Sidebar & header navigation
+
+Other sidebar variants: `.sectionDividers`, `.sectionSubheadings(sections:)`, `.dualTier` and `.slim`. Below 1024px, both navigations collapse into a `UuiMobileNavigationHeader` with a slide-in drawer. Pass a `UuiNavAccountCard` / `UuiNavAccountAvatarButton` as `account` to show the account menu.
+
+```dart
+UuiSidebarLayout(
+  mobileLogo: const Text('Untitled'),
+  sidebar: UuiSidebarNavigation.simple(
+    logo: const Text('Untitled'),
+    activeId: '/dashboard',
+    onNavigate: (id) {},
+    items: const [
+      UuiNavItem(id: '/', label: 'Home', icon: UuiIcon(UuiIcons.homeLine)),
+      UuiNavItem(
+        id: '/dashboard',
+        label: 'Dashboard',
+        icon: UuiIcon(UuiIcons.barChartSquare02),
+        badge: 10,
+      ),
+    ],
+  ),
+  body: UuiHeaderNavigation(
+    logo: const Text('Untitled'),
+    activeId: '/',
+    onNavigate: (id) {},
+    items: const [
+      UuiNavItem(id: '/', label: 'Home'),
+      UuiNavItem(id: '/projects', label: 'Projects'),
+    ],
+  ),
+)
+```
+
+### Paginations
+
+```dart
+Column(
+  spacing: 16,
+  children: [
+    UuiPagination(page: 5, total: 10, onPageChange: (page) {}),
+    UuiPaginationCardMinimal(
+      page: 1,
+      total: 10,
+      onPageChange: (page) {},
+      onPageSizeChange: (size) {},
+    ),
+    UuiPaginationDot(page: 2, total: 4, onPageChange: (page) {}),
+  ],
+)
+```
+
+### Tables
+
+When the columns' minimum widths don't fit, the table scrolls horizontally.
+
+```dart
+UuiTableCard(
+  title: 'Team members',
+  badge: '2 users',
+  child: UuiTable<(int, String, String)>(
+    rows: const [(1, 'Olivia Rhye', 'Designer'), (2, 'Phoenix Baker', 'PM')],
+    rowKey: (r) => r.$1,
+    selectionMode: UuiTableSelectionMode.multiple,
+    selectedKeys: const {2},
+    onSelectionChange: (keys) {},
+    sort: const UuiTableSort('name', UuiSortDirection.ascending),
+    onSortChange: (sort) {},
+    columns: [
+      UuiTableColumn(
+        id: 'name',
+        label: 'Name',
+        allowsSorting: true,
+        flex: 2,
+        cellBuilder: (context, r) => Text(r.$2),
+      ),
+      UuiTableColumn(
+        id: 'role',
+        label: 'Role',
+        cellBuilder: (context, r) => Text(r.$3),
+      ),
+      UuiTableColumn(
+        id: 'actions',
+        width: 72,
+        cellBuilder: (context, r) => const UuiTableRowActionsDropdown(),
+      ),
+    ],
+  ),
+)
+```
+
+### Tabs
+
+```dart
+UuiTabs(
+  type: UuiTabsType.underline,
+  items: const [
+    UuiTabItem(id: 'details', label: 'My details', icon: UuiIcon(UuiIcons.user01)),
+    UuiTabItem(id: 'team', label: 'Team', badge: '4'),
+    UuiTabItem(id: 'billing', label: 'Billing', isDisabled: true),
+  ],
+  panelBuilder: (context, id) => Text('Panel $id'),
 )
 ```

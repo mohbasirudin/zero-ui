@@ -7,6 +7,7 @@ import '../theme/shad_theme.dart';
 import '../utils/shad_focus_ring.dart';
 import '../utils/shad_icons.dart';
 import '../utils/shad_portal.dart';
+import '../utils/shad_responsive_layout.dart';
 import 'separator.dart';
 
 export '../utils/shad_portal.dart' show ShadAlign, ShadSide;
@@ -533,11 +534,14 @@ class _ShadMenubarState extends State<ShadMenubar> {
           ),
           boxShadow: widget.shadows ?? theme.shadows.xs,
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: widget.gap,
-          children: widget.children,
+        // Scrolls sideways instead of overflowing on narrow screens.
+        child: ShadOverflowScroll(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            spacing: widget.gap,
+            children: widget.children,
+          ),
         ),
       ),
     );
@@ -935,10 +939,13 @@ Widget _buildMenubarSurface(
         children: children!,
       );
 
+  // Always scrollable so the menu stays usable when the viewport (small
+  // phones, landscape, on-screen keyboard) is shorter than its content.
+  body = SingleChildScrollView(child: body);
   if (maxHeight != null) {
     body = ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),
-      child: SingleChildScrollView(child: body),
+      child: body,
     );
   }
 

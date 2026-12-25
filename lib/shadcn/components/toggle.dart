@@ -342,7 +342,6 @@ class _ShadToggleState extends State<ShadToggle> {
             constraints: constraints,
             padding: style.padding,
             decoration: _ShadToggleDecoration._from(style.decoration),
-            alignment: Alignment.center,
             child: DefaultTextStyle.merge(
               style: style.textStyle,
               maxLines: 1,
@@ -352,7 +351,13 @@ class _ShadToggleState extends State<ShadToggle> {
                   color: style.foregroundColor,
                   size: style.iconSize,
                 ),
-                child: content,
+                // Shrink-wrap like CSS `inline-flex` instead of filling
+                // the available width (Container.alignment would expand).
+                child: Align(
+                  widthFactor: 1.0,
+                  heightFactor: 1.0,
+                  child: content,
+                ),
               ),
             ),
           );

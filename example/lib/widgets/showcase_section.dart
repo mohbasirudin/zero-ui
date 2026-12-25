@@ -32,12 +32,16 @@ class ShowcaseSection extends StatelessWidget {
       header: ShadCardHeader(
         title: ShadCardTitle(child: Text(entry.title)),
         description: ShadCardDescription(child: Text(entry.description)),
-        action: ShadCardAction(
-          child: ShadBadge(
-            variant: ShadBadgeVariant.secondary,
-            child: Text(entry.id),
-          ),
-        ),
+        // The slug badge is decorative; drop it on phones so long ids never
+        // squeeze the title.
+        action: MediaQuery.sizeOf(context).width < 600
+            ? null
+            : ShadCardAction(
+                child: ShadBadge(
+                  variant: ShadBadgeVariant.secondary,
+                  child: Text(entry.id),
+                ),
+              ),
         showBorder: true,
       ),
       content: ShadCardContent(

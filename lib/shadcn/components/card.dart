@@ -547,7 +547,28 @@ class ShadCardFooter extends StatelessWidget {
         spaced.add(children![i]);
       }
 
-      if (direction == Axis.horizontal) {
+      final hasFlexChild = children!.any((c) => c is Flexible);
+      if (direction == Axis.horizontal && !hasFlexChild) {
+        // Wraps onto new lines instead of overflowing on narrow screens.
+        content = Wrap(
+          alignment: switch (mainAxisAlignment) {
+            MainAxisAlignment.start => WrapAlignment.start,
+            MainAxisAlignment.end => WrapAlignment.end,
+            MainAxisAlignment.center => WrapAlignment.center,
+            MainAxisAlignment.spaceBetween => WrapAlignment.spaceBetween,
+            MainAxisAlignment.spaceAround => WrapAlignment.spaceAround,
+            MainAxisAlignment.spaceEvenly => WrapAlignment.spaceEvenly,
+          },
+          crossAxisAlignment: switch (crossAxisAlignment) {
+            CrossAxisAlignment.start => WrapCrossAlignment.start,
+            CrossAxisAlignment.end => WrapCrossAlignment.end,
+            _ => WrapCrossAlignment.center,
+          },
+          spacing: gap,
+          runSpacing: gap,
+          children: children!,
+        );
+      } else if (direction == Axis.horizontal) {
         content = Row(
           mainAxisAlignment: mainAxisAlignment,
           crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
